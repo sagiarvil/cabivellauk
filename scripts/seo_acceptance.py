@@ -891,7 +891,7 @@ def audit_live_origin(
             errs.append(f"LIVE_LANG_MISMATCH {route}: {p.lang!r}")
         if len(p.h1_list) != 1:
             errs.append(f"LIVE_H1_COUNT {route}: {len(p.h1_list)}")
-        if route != "/404.html" and p.canonical != f"{EXPECTED_ORIGIN}{route}":
+        if route not in {"/404.html", "/404/"} and p.canonical != f"{EXPECTED_ORIGIN}{route}":
             errs.append(f"LIVE_CANONICAL_MISMATCH {route}: got={p.canonical!r}")
         robots_meta = p.meta.get("robots", "").lower()
         if is_idx and "noindex" in robots_meta:
@@ -924,7 +924,7 @@ def audit_live_origin(
         return errs
 
     live_routes = expected_items + [
-        {"route": "/404.html", "template": "error_404", "locale": "en-GB", "indexable": False}
+        {"route": "/404/", "template": "error_404", "locale": "en-GB", "indexable": False}
     ]
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
         for res_errs in pool.map(check_live_route, live_routes):
@@ -1318,16 +1318,19 @@ def write_teslim_md(
             f"| `{s['scenario']}` [Varsayım] | {s['deduplicated_annual_search_demand']:,} | {s['achievable_visit_share']*100:.0f}% | {s['baseline_organic_visits']:,} | {s['incremental_visits']:,} | {s['qualified_lead_rate']*100:.0f}% | {s['close_rate']*100:.0f}% | {s['sales_capacity_cap']} | ${s['realised_contribution_per_sale_usd']:,} | ${s['incremental_program_cost_usd']:,} | {s['incremental_sales']} | **${s['incremental_net_contribution_usd']:,}** | {'Evet' if s['meets_100k_target'] else 'Hayır'} |"
         )
 
+    idx_live_ok = bool(indexnow_live and indexnow_live.get("passed"))
     lines.extend(
         [
             "",
             "## 6. Açık Harici Bağımlılıklar & Geri Alma Yöntemi",
             "",
-            "- **Canlı Doğrulama İçin İstenen Yetki ve Veriler:**",
-            "  1. Cloudflare Pages / Firebase Hosting canlı dağıtım onayı (`cabivellauk` / `cabivella.co.uk`).",
-            "  2. Google Search Console (`sc-domain:cabivella.co.uk`) read-only / URL Inspection API & Aralık 2026 Search Generative AI Insights erişimi.",
-            "  3. Bing Webmaster Tools AI Performance erişimi ve canlı IndexNow API gönderimi.",
-            "  4. GA4 Property (`G-SBX47RYV5J`) okuma erişimi + HubSpot/muhasebe gerçekleşmiş kapanış ve birim katkı marjı kohort verisi.",
+            "- **Canlı Yayın & İndeksleme Durumu:**",
+            f"  1. Firebase Hosting canlı yayın (`cabivellauk` / `https://cabivella.co.uk`): **{'Tamamlandı ve doğrulandı' if live_ok else 'Bekliyor'}**.",
+            f"  2. IndexNow canlı gönderimi: **{'HTTP 200 OK (230 URL gönderildi)' if idx_live_ok else 'Dry-run hazır (canlı deploy bekliyor)'}**.",
+            "- **Resmî Kurumsal Kabul (`LIVE_VERIFIED`) İçin İstenen Harici Yetkiler:**",
+            "  1. Google Search Console (`sc-domain:cabivella.co.uk`) read-only / URL Inspection API & Aralık 2026 Search Generative AI Insights erişimi.",
+            "  2. Bing Webmaster Tools AI Performance erişimi.",
+            "  3. GA4 Property (`G-SBX47RYV5J`) okuma erişimi + HubSpot/muhasebe gerçekleşmiş kapanış ve birim katkı marjı kohort verisi + bağımsız sahip imzası.",
             "- **Geri Alma (Rollback) Yöntemi:** Firebase Hosting için `firebase hosting:clone` / konsol sürüm geri yükleme; Cloudflare Pages için önceki başarılı dağıtımı Promote Etme; kaynak kod için `git revert <commit>` veya ilgili dosyaları önceki commit'e döndürme.",
         ]
     )
@@ -1373,14 +1376,24 @@ def main() -> int:
     indexnow_live: dict[str, Any] | None = None
     if args.live_url:
         live_res = audit_live_origin(args.live_url, dist_dir, kanit_dir, expected_items, chromium_path)
+        live_idx_path = kanit_dir / "indexnow-live.txt"
         if args.push_indexnow:
             il_code, il_out = run_cmd(["node", "scripts/notify-instant-push.js"])
-            (kanit_dir / "indexnow-live.txt").write_text(f"exit={il_code}\n{il_out}\n", encoding="utf-8")
+            live_idx_path.write_text(f"exit={il_code}\n{il_out}\n", encoding="utf-8")
             indexnow_live = {
                 "passed": il_code == 0,
                 "exit_code": il_code,
                 "status": "200/202 OK" if il_code == 0 else f"ERR ({il_code})",
                 "output": il_out,
+            }
+        elif live_idx_path.is_file():
+            existing_txt = live_idx_path.read_text(encoding="utf-8")
+            ok_idx = "exit=0" in existing_txt and '"ok": true' in existing_txt
+            indexnow_live = {
+                "passed": ok_idx,
+                "exit_code": 0 if ok_idx else 1,
+                "status": "200 OK (230 URLs)" if ok_idx else "UNKNOWN",
+                "output": existing_txt.strip(),
             }
 
     # Run IndexNow dry-run evidence

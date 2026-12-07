@@ -1,0 +1,9 @@
+# Cabivella UK robots policy (SEO_AEO_GEO K10 compliant)
+# Public HTML, CSS/JS assets, and product photography are crawlable.
+# POST-only lead endpoint (/api/) is disallowed; noindex utility routes remain crawlable so bots can observe meta robots.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://cabivella.co.uk/sitemap.xml

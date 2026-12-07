@@ -1,0 +1,20 @@
+{
+  "release_before": {
+    "status": 200,
+    "etag": "\"8a7346da23f983e1703213b169fce1fc62ec348d19719a0f36ec897aa92e9c44\"",
+    "last_modified": "Mon, 07 Dec 2026 19:51:23 GMT"
+  },
+  "release_after": {
+    "status": 200,
+    "etag": "\"8a7346da23f983e1703213b169fce1fc62ec348d19719a0f36ec897aa92e9c44\"",
+    "last_modified": "Mon, 07 Dec 2026 19:51:23 GMT"
+  },
+  "security_headers": {
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "SAMEORIGIN",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()"
+  },
+  "probe_404_status": 404
+}

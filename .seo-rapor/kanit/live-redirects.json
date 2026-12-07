@@ -1,0 +1,44 @@
+[
+  {
+    "from": "/contact/",
+    "status": 301,
+    "location": "/enquire/",
+    "passed": true
+  },
+  {
+    "from": "/kitchens/",
+    "status": 301,
+    "location": "/collections/kitchens/",
+    "passed": true
+  },
+  {
+    "from": "/ar/",
+    "status": 301,
+    "location": "/",
+    "passed": true
+  },
+  {
+    "from": "/fr/",
+    "status": 301,
+    "location": "/",
+    "passed": true
+  },
+  {
+    "from": "/materials-supply/",
+    "status": 301,
+    "location": "/trade/",
+    "passed": true
+  },
+  {
+    "from": "/collections/shaker-kitchens/",
+    "status": 301,
+    "location": "/collections/kitchens/",
+    "passed": true
+  },
+  {
+    "from": "/collections/coffee-stations/caddebostan-architectural-barista-credenza/",
+    "status": 301,
+    "location": "/coffee-corners/",
+    "passed": true
+  }
+]

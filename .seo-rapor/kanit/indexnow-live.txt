@@ -1,0 +1,14 @@
+exit=0
+{
+  "dryRun": false,
+  "totalUrls": 230,
+  "results": [
+    {
+      "batchSize": 230,
+      "ok": true,
+      "statusCode": 200,
+      "attempts": 1,
+      "body": ""
+    }
+  ]
+}

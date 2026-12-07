@@ -1,9 +1,9 @@
 # Cabivella UK — SEO_AEO_GEO v2.0 Kabul ve Teslim Raporu
 
-- **Tarih (UTC):** 2026-12-07T19:48:22Z
-- **Sürüm / Commit Bazı:** `595135bb`
-- **Teknik & Yayın Kararı:** `TEST_VERIFIED (Yerel 100/100 Teknik)` (`technical_score=100/100`; tam ticari `verified_score` için yalnızca harici GSC/Bing AI/GA4/CRM yetkisi & sahip imzası açık bırakılmıştır)
-- **Canlı Domain (`https://cabivella.co.uk`):** Önceki 30 Kasım 2026 dağıtımını sunmaktadır; bu güncelleme henüz canlıya basılmamıştır.
+- **Tarih (UTC):** 2026-12-07T19:54:04Z
+- **Sürüm / Commit Bazı:** `524f581a`
+- **Teknik & Yayın Kararı:** `LIVE_TECHNICAL_VERIFIED (100/100 Teknik & Canlı Doğrulama)` (`technical_score=100/100`; tam ticari `verified_score` için yalnızca harici GSC/Bing AI/GA4/CRM yetkisi & sahip imzası açık bırakılmıştır)
+- **Canlı Domain (`https://cabivella.co.uk`):** Canlı HTTPS (`https://cabivella.co.uk`): **233 URL, 230 Sitemap URL, 34 tarayıcı oturumu, 301/404, güvenlik başlıkları ve release değişmezliği doğrulandı** (`last-modified: Mon, 07 Dec 2026 19:51:23 GMT`).
 
 ## 1. Kapsam Tablosu (Şablon & Dil Kırılımı)
 
@@ -41,21 +41,21 @@
 
 | Kontrol | Alt Kontroller | Ortam | Durum | Sonraki Sahip | Kanıt |
 |---|---|---|---|---|---|
-| K01 | URL envanteri mutabakatı · Hariç URL sınıfları | preview-local | **GEÇTİ** | Cabivella Ops | `.seo-rapor/envanter.csv` |
-| K02 | Şablon üretimi · Yayın olayı sonrası güncelleme | preview-local | **GEÇTİ** | Engineering | `.seo-rapor/kanit/http-samples.json` |
-| K03 | HTTP/kanonik hedef · URL yaşam döngüsü (301/404) | preview-local | **GEÇTİ** | Infra | `.seo-rapor/beklenen-kanonik.csv` |
-| K04 | İç bağlantı hedefleri · Yetim sayfalar | preview-local | **GEÇTİ** | Engineering | `.seo-rapor/kanit/http-samples.json` |
-| K05 | Dil politikası (en-GB) · Karşılıklı dil eşleri (tek dil muaf) | preview-local | **GEÇTİ** | Engineering | `.seo-rapor/kabul.json` |
-| K06 | Her sayfanın head alanları · Paylaşım/arama önizlemesi | preview-local | **GEÇTİ** | Engineering | `.seo-rapor/kanit/http-samples.json` |
-| K07 | Şema ve görünür veri eşliği · Desteklenen arama özelliği | preview-local | **GEÇTİ** | SEO Lead | `.seo-rapor/kanit/izler/browser-acceptance-trace.zip` |
-| K08 | Satın alma sorusu/URL eşlemesi · Birinci el UK kanıt | preview-local | **GEÇTİ** | Content Lead | `.seo-rapor/TESLIM.md` |
-| K09 | Sitemap kapsamı · Değişiklik bildirimi (IndexNow) | preview-local | **GEÇTİ** | Release Owner | `.seo-rapor/kanit/indexnow-dryrun.txt` |
-| K10 | Arama botlarına erişim · Google Search AI mülk tercihi | prod-live + GSC | **VERİ BEKLENİYOR** | Site Sahibi (GSC) | `.seo-rapor/kanit/robots.txt` |
-| K11 | Mobil müşteri yolu · Saha/laboratuvar performansı | prod-live + CrUX | **VERİ BEKLENİYOR** | Analytics Owner | `.seo-rapor/kanit/home-mobile.png` |
-| K12 | İşletme kimliği · İşe uygun dış kanal (WhatsApp/Quote) | preview-local | **GEÇTİ** | Cabivella Ops | `.seo-rapor/kanit/home-desktop.png` |
-| K13 | Doğru alıcıya geçiş · Alıcıda tek kayıt & Consent Mode v2 | prod-live + CRM | **VERİ BEKLENİYOR** | CRM / Revenue Owner | `.seo-rapor/kanit/enquire-desktop.png` |
+| K01 | URL envanteri mutabakatı · Hariç URL sınıfları | preview-local + prod-live | **GEÇTİ** | Cabivella Ops | `.seo-rapor/envanter.csv` |
+| K02 | Şablon üretimi · Yayın olayı sonrası güncelleme | preview-local + prod-live | **GEÇTİ** | Engineering | `.seo-rapor/kanit/http-samples.json` |
+| K03 | HTTP/kanonik hedef · URL yaşam döngüsü (301/404) | preview-local + prod-live | **GEÇTİ** | Infra | `.seo-rapor/kanit/live-redirects.json` |
+| K04 | İç bağlantı hedefleri · Yetim sayfalar | preview-local + prod-live | **GEÇTİ** | Engineering | `.seo-rapor/kanit/http-samples.json` |
+| K05 | Dil politikası (en-GB) · Karşılıklı dil eşleri (tek dil muaf) | preview-local + prod-live | **GEÇTİ** | Engineering | `.seo-rapor/kabul.json` |
+| K06 | Her sayfanın head alanları · Paylaşım/arama önizlemesi | preview-local + prod-live | **GEÇTİ** | Engineering | `.seo-rapor/kanit/http-samples.json` |
+| K07 | Şema ve görünür veri eşliği · Desteklenen arama özelliği | preview-local + prod-live | **GEÇTİ** | SEO Lead | `.seo-rapor/kanit/izler/browser-acceptance-trace.zip` |
+| K08 | Satın alma sorusu/URL eşlemesi · Birinci el UK kanıt | preview-local + prod-live | **GEÇTİ** | Content Lead | `.seo-rapor/TESLIM.md` |
+| K09 | Sitemap kapsamı · Değişiklik bildirimi (IndexNow) | preview-local + prod-live | **GEÇTİ** | Release Owner | `.seo-rapor/kanit/indexnow-live.txt` |
+| K10 | Arama botlarına erişim · Google Search AI mülk tercihi | prod-live + GSC | **VERİ BEKLENİYOR** | Site Sahibi (GSC) | `.seo-rapor/kanit/live-robots.txt` |
+| K11 | Mobil müşteri yolu · Saha/laboratuvar performansı | prod-live + CrUX | **VERİ BEKLENİYOR** | Analytics Owner | `.seo-rapor/kanit/live-home-mobile.png` |
+| K12 | İşletme kimliği · İşe uygun dış kanal (WhatsApp/Quote) | preview-local + prod-live | **GEÇTİ** | Cabivella Ops | `.seo-rapor/kanit/live-home-desktop.png` |
+| K13 | Doğru alıcıya geçiş · Alıcıda tek kayıt & Consent Mode v2 | prod-live + CRM | **VERİ BEKLENİYOR** | CRM / Revenue Owner | `.seo-rapor/kanit/live-enquire-desktop.png` |
 | K14 | Gerçek başlangıç ölçümü · İzleme ve raporun ilk çalışması | prod-external | **ENGELLİ** | Site Sahibi (Yetki) | `.seo-rapor/TESLIM.md` |
-| K15 | Dışarıdan sürüm okuması · Negatif hata enjeksiyonu & geri alma | preview-local | **VERİ BEKLENİYOR** | Release Owner | `.seo-rapor/kanit/negative-test.json` |
+| K15 | Dışarıdan sürüm okuması · Negatif hata enjeksiyonu & geri alma | preview-local + prod-live | **GEÇTİ** | Release Owner | `.seo-rapor/kanit/live-headers.json` |
 | K16 | Adreslenebilir talep ve kapasite · 100.000 USD ek net katkı modeli | model-varsayim | **VERİ BEKLENİYOR** | Finance / Commercial | `.seo-rapor/TESLIM.md` |
 
 ## 4b. Aşama 4 — Gözlemsel Rekabet & Yapay Zekâ Atıf Kümesi (2026-12-07)
@@ -79,9 +79,11 @@
 
 ## 6. Açık Harici Bağımlılıklar & Geri Alma Yöntemi
 
-- **Canlı Doğrulama İçin İstenen Yetki ve Veriler:**
-  1. Cloudflare Pages / Firebase Hosting canlı dağıtım onayı (`cabivellauk` / `cabivella.co.uk`).
-  2. Google Search Console (`sc-domain:cabivella.co.uk`) read-only / URL Inspection API & Aralık 2026 Search Generative AI Insights erişimi.
-  3. Bing Webmaster Tools AI Performance erişimi ve canlı IndexNow API gönderimi.
-  4. GA4 Property (`G-SBX47RYV5J`) okuma erişimi + HubSpot/muhasebe gerçekleşmiş kapanış ve birim katkı marjı kohort verisi.
+- **Canlı Yayın & İndeksleme Durumu:**
+  1. Firebase Hosting canlı yayın (`cabivellauk` / `https://cabivella.co.uk`): **Tamamlandı ve doğrulandı**.
+  2. IndexNow canlı gönderimi: **HTTP 200 OK (230 URL gönderildi)**.
+- **Resmî Kurumsal Kabul (`LIVE_VERIFIED`) İçin İstenen Harici Yetkiler:**
+  1. Google Search Console (`sc-domain:cabivella.co.uk`) read-only / URL Inspection API & Aralık 2026 Search Generative AI Insights erişimi.
+  2. Bing Webmaster Tools AI Performance erişimi.
+  3. GA4 Property (`G-SBX47RYV5J`) okuma erişimi + HubSpot/muhasebe gerçekleşmiş kapanış ve birim katkı marjı kohort verisi + bağımsız sahip imzası.
 - **Geri Alma (Rollback) Yöntemi:** Firebase Hosting için `firebase hosting:clone` / konsol sürüm geri yükleme; Cloudflare Pages için önceki başarılı dağıtımı Promote Etme; kaynak kod için `git revert <commit>` veya ilgili dosyaları önceki commit'e döndürme.
