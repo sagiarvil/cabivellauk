@@ -30,6 +30,8 @@ routes.unshift('/');
 console.log(`[SEO-AUDIT] Commencing verification of ${routes.length} static routes...`);
 
 let mainRoutesFailed = false;
+const indexableTitles = new Map();
+const indexableDescriptions = new Map();
 
 for (const route of routes) {
   const filePath = route === '/' 
@@ -44,30 +46,52 @@ for (const route of routes) {
 
   const html = fs.readFileSync(filePath, 'utf-8');
 
-  // Verify critical pages
-  const isMaterialsSupply = route.startsWith('/materials-supply/');
-  
-  const h1Matches = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/gi);
+  const h1Matches = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi);
   if (!h1Matches || h1Matches.length === 0) {
-    if (!isMaterialsSupply) {
-      console.error(`❌ Route ${route} is missing an <h1> tag.`);
-      mainRoutesFailed = true;
-    }
+    console.error(`❌ Route ${route} is missing an <h1> tag.`);
+    mainRoutesFailed = true;
+  } else if (h1Matches.length > 1) {
+    console.error(`❌ Route ${route} has ${h1Matches.length} <h1> tags (must be 1).`);
+    mainRoutesFailed = true;
   }
 
   const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-  if (!titleMatch || !titleMatch[1].trim()) {
-    if (!isMaterialsSupply) {
-      console.error(`❌ Route ${route} has an empty or missing <title>.`);
-      mainRoutesFailed = true;
-    }
+  const titleText = titleMatch ? titleMatch[1].trim() : '';
+  if (!titleText) {
+    console.error(`❌ Route ${route} has an empty or missing <title>.`);
+    mainRoutesFailed = true;
   }
 
-  const canonicalMatch = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/i);
+  const descMatch = html.match(/<meta[^>]+name=["']description["'][^>]*content=["']([^"']*)["']/i) || html.match(/<meta[^>]+content=["']([^"']*)["'][^>]*name=["']description["']/i);
+  const descText = descMatch ? descMatch[1].trim() : '';
+
+  const canonicalMatch = html.match(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["'][^>]*>/i) || html.match(/<link[^>]+href=["']([^"']+)["'][^>]*rel=["']canonical["'][^>]*>/i);
   if (!canonicalMatch) {
-    if (!isMaterialsSupply) {
-      console.error(`❌ Route ${route} is missing a canonical link.`);
+    console.error(`❌ Route ${route} is missing a canonical link.`);
+    mainRoutesFailed = true;
+  } else if (canonicalMatch[1] !== `https://cabivella.co.uk${route}` && !route.startsWith('/404')) {
+    console.error(`❌ Route ${route} canonical mismatch: ${canonicalMatch[1]}`);
+    mainRoutesFailed = true;
+  }
+
+  const isNoindex = /<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
+  if (!isNoindex) {
+    if (titleText) {
+      if (indexableTitles.has(titleText)) {
+        console.error(`❌ Duplicate title across indexable routes: "${titleText}" (${indexableTitles.get(titleText)} vs ${route})`);
+        mainRoutesFailed = true;
+      } else {
+        indexableTitles.set(titleText, route);
+      }
+    }
+    if (!descText) {
+      console.error(`❌ Indexable route ${route} missing meta description.`);
       mainRoutesFailed = true;
+    } else if (indexableDescriptions.has(descText)) {
+      console.error(`❌ Duplicate description across indexable routes: (${indexableDescriptions.get(descText)} vs ${route})`);
+      mainRoutesFailed = true;
+    } else {
+      indexableDescriptions.set(descText, route);
     }
   }
 }

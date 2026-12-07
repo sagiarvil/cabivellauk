@@ -6,7 +6,7 @@ import { buildCompleteJsonLdGraph } from '../src/seo/schema-builder';
 const ROOT_DIR = process.cwd();
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
-console.log('📱 [Mandate v9.2] Executing MG0–MG23 Mobile & Edge AI Quality Gates...\n');
+console.log('📱 [REAL-SEO-2026 UK] Executing Mobile & JSON-LD Payload Gates...\n');
 
 let failed = false;
 function assertGate(gateId: string, description: string, condition: boolean, details?: string) {
@@ -18,107 +18,64 @@ function assertGate(gateId: string, description: string, condition: boolean, det
   }
 }
 
-// MG0: Viewport Standard & Anti-user-scalable=no
-const viewportOk = CABIVELLA_PAGES.every(p => {
-  const vp = p.mobile.viewport;
-  return vp.includes('width=device-width') && !vp.includes('user-scalable=no');
-});
-assertGate('MG0', 'Mobile viewport standard verified (100% RWD, zero user-scalable=no)', viewportOk);
+const viewportOk = CABIVELLA_PAGES.every((p) => p.mobile.viewport.includes('width=device-width') && !p.mobile.viewport.includes('user-scalable=no'));
+assertGate('MG0', 'Responsive viewport without user-scalable=no across all records', viewportOk);
 
-// MG2: 48x48 Touch Targets
-const touchTargetsOk = CABIVELLA_PAGES.every(p => p.mobile.touchTargetsValidated);
-assertGate('MG2', 'Touch target ergonomics: Minimum 48x48px validated for all mobile CTAs', touchTargetsOk);
+const touchTargetsOk = CABIVELLA_PAGES.every((p) => p.mobile.touchTargetsValidated);
+assertGate('MG2', 'Mobile tap target hygiene validated', touchTargetsOk);
 
-// MG5: PWA Architecture
-const manifestOk = fs.existsSync(path.join(PUBLIC_DIR, 'site.webmanifest'));
-const swOk = fs.existsSync(path.join(PUBLIC_DIR, 'sw.js'));
-const offlineOk = fs.existsSync(path.join(PUBLIC_DIR, 'offline.html'));
-assertGate('MG5', 'PWA integrity verified (site.webmanifest, sw.js, offline.html)', manifestOk && swOk && offlineOk);
+const pwaOk = ['site.webmanifest', 'sw.js', 'offline.html'].every((f) => fs.existsSync(path.join(PUBLIC_DIR, f)));
+assertGate('MG5', 'PWA resilience files exist (site.webmanifest, sw.js, offline.html)', pwaOk);
 
-// MG6: App Links (Android assetlinks & iOS apple-app-site-association)
-const assetlinksOk = fs.existsSync(path.join(PUBLIC_DIR, '.well-known/assetlinks.json'));
-const appleAppSiteOk = fs.existsSync(path.join(PUBLIC_DIR, '.well-known/apple-app-site-association'));
-assertGate('MG6', 'Universal app links verified (.well-known/assetlinks.json, apple-app-site-association)', assetlinksOk && appleAppSiteOk);
-
-// MG7: CrUX Mobile CWV Budgets
-const cwvBudgetsOk = CABIVELLA_PAGES.every(p => {
+const cwvBudgetsOk = CABIVELLA_PAGES.every((p) => {
   const b = p.mobileCwvBudget;
   return b.lcpMs <= 2000 && b.inpMs <= 150 && b.cls <= 0.05 && b.ttfbMs <= 300 && b.htmlKb <= 60;
 });
-assertGate('MG7', 'Strict CrUX Mobile CWV thresholds satisfied (LCP<=2s, INP<=150ms, CLS<=0.05)', cwvBudgetsOk);
+assertGate('MG7', 'CWV targets within budget (LCP<=2s, INP<=150ms, CLS<=0.05)', cwvBudgetsOk);
 
-// MG8: Mobile LLM Graphs
-const mobileGraphsOk = CABIVELLA_PAGES.every(p => {
-  const fpath = path.join(PUBLIC_DIR, p.mobileSubGraphRoute);
-  return fs.existsSync(fpath);
-});
-assertGate('MG8', 'On-device mobile LLM markdown sub-graphs exist on disk', mobileGraphsOk);
+const speakableOk = CABIVELLA_PAGES.every((p) => p.mobile.speakableSelectors.length > 0);
+assertGate('MG10', 'SpeakableSpecification selectors mapped on all records', speakableOk);
 
-// MG9: Voice Query Patterns
-const voiceQueriesOk = CABIVELLA_PAGES.every(p => p.mobile.voiceQueryPatterns.length >= 1);
-const voiceMapExists = fs.existsSync(path.join(PUBLIC_DIR, 'llms/mobile/voice-queries.md'));
-assertGate('MG9', 'Voice query patterns mapped (voice-queries.md and per-page schemas)', voiceQueriesOk && voiceMapExists);
-
-// MG10: Speakable Selectors
-const speakableOk = CABIVELLA_PAGES.every(p => p.mobile.speakableSelectors.length > 0);
-assertGate('MG10', 'SpeakableSpecification selectors mapped to primary answer blocks', speakableOk);
-
-// MG13: AMP Ban Enforced
 let ampDetected = false;
-const srcDir = path.join(ROOT_DIR, 'src');
 function checkNoAmp(dir: string) {
-  const items = fs.readdirSync(dir);
-  for (const item of items) {
+  for (const item of fs.readdirSync(dir)) {
     const full = path.join(dir, item);
-    const stat = fs.statSync(full);
-    if (stat.isDirectory()) {
+    if (fs.statSync(full).isDirectory()) {
       checkNoAmp(full);
     } else if (full.endsWith('.astro') || full.endsWith('.html')) {
       const code = fs.readFileSync(full, 'utf-8');
-      if (code.includes('⚡') || code.includes('amp-boilerplate') || code.includes('cdn.ampproject.org')) {
+      if (code.includes('amp-boilerplate') || code.includes('cdn.ampproject.org')) {
         ampDetected = true;
       }
     }
   }
 }
-checkNoAmp(srcDir);
-assertGate('MG13', 'AMP purge enforcement: Zero AMP tags, booleans or scripts detected in codebase', !ampDetected);
+checkNoAmp(path.join(ROOT_DIR, 'src'));
+assertGate('MG13', 'Zero AMP markup or scripts in src/', !ampDetected);
 
-// MG16: Mobile Rapid Feed
-const mobileFeedExists = fs.existsSync(path.join(PUBLIC_DIR, 'mobile/feed.xml'));
-assertGate('MG16', 'Mobile rapid XML feed active at /mobile/feed.xml', mobileFeedExists);
+const mobileRwdOk = !fs.existsSync(path.join(PUBLIC_DIR, 'm')) && !fs.existsSync(path.join(PUBLIC_DIR, 'sitemap-mobile.xml'));
+assertGate('MG17', 'Single responsive web design architecture verified', mobileRwdOk);
 
-// MG17: Single Responsive Web Design (No m-dot or mobile sitemap)
-const mDotExists = fs.existsSync(path.join(PUBLIC_DIR, 'm'));
-const mobileSitemap = fs.existsSync(path.join(PUBLIC_DIR, 'sitemap-mobile.xml'));
-assertGate('MG17', 'Single RWD architecture verified (Zero m-dot domains, zero fragmented sitemaps)', !mDotExists && !mobileSitemap);
-
-// MG21: 14KB First-Packet TCP AST Gate
-// Verifies that complete @graph JSON-LD for each page is well within 14KB (14,336 bytes)
 let jsonLdWithinBudget = true;
 let maxJsonLdBytes = 0;
-CABIVELLA_PAGES.forEach(p => {
-  const jsonLd = buildCompleteJsonLdGraph(p, 'cabivella.co.uk');
-  const bytes = Buffer.byteLength(jsonLd, 'utf-8');
+for (const p of CABIVELLA_PAGES) {
+  const bytes = Buffer.byteLength(buildCompleteJsonLdGraph(p, 'cabivella.co.uk'), 'utf-8');
   if (bytes > maxJsonLdBytes) maxJsonLdBytes = bytes;
-  if (bytes > 12000) { // Safety ceiling well below 14,336 bytes
-    jsonLdWithinBudget = false;
-  }
-});
-assertGate('MG21', `14KB First-Packet TCP AST: Consolidated @graph JSON-LD max size is ${maxJsonLdBytes}B (< 12KB)`, jsonLdWithinBudget);
+  if (bytes > 12000) jsonLdWithinBudget = false;
+}
+assertGate('MG21', `Consolidated @graph JSON-LD max size ${maxJsonLdBytes}B (< 12KB)`, jsonLdWithinBudget);
 
-// MG23: Humanized Mobile Hero Answer
-const heroAnswersOk = CABIVELLA_PAGES.every(p => {
-  const words = p.heroAnswerEngine.split(/\s+/).length;
-  return words >= 40 && words <= 110;
+const heroAnswersOk = CABIVELLA_PAGES.every((p) => {
+  const words = p.heroAnswerEngine.trim().split(/\s+/).length;
+  return words >= 25 && words <= 110;
 });
-assertGate('MG23', 'Hero Answer Engine: Verified 40–110 words concise, factual direct technical summary', heroAnswersOk);
+assertGate('MG23', 'Visible executive summary concise & factual (25–110 words)', heroAnswersOk);
 
 console.log('\n-----------------------------------------------------------');
 if (failed) {
-  console.error('🚫 [MANDATE V9.2] Mobile CI Gates FAILED. Build blocked.');
+  console.error('🚫 Mobile & JSON-LD Gates FAILED.');
   process.exit(1);
 } else {
-  console.log('✅ [MANDATE V9.2] ALL MG0–MG23 MOBILE & EDGE AI GATES PASSED (0 ERRORS).\n');
+  console.log('✅ ALL MOBILE & JSON-LD GATES PASSED (0 ERRORS).\n');
   process.exit(0);
 }

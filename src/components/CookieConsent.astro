@@ -24,16 +24,31 @@
     banner.removeAttribute('hidden');
   }
 
+  window.addEventListener('cabivella:open-cookie-banner', () => {
+    if (banner) {
+      banner.removeAttribute('hidden');
+      acceptBtn?.focus();
+    }
+  });
+
   if (acceptBtn && banner) {
     acceptBtn.addEventListener('click', () => {
-      localStorage.setItem('cabivella_cookie_consent', 'accepted');
+      if (typeof (window as any).cabivellaUpdateConsent === 'function') {
+        (window as any).cabivellaUpdateConsent(true);
+      } else {
+        localStorage.setItem('cabivella_cookie_consent', 'accepted');
+      }
       banner.setAttribute('hidden', '');
     });
   }
 
   if (rejectBtn && banner) {
     rejectBtn.addEventListener('click', () => {
-      localStorage.setItem('cabivella_cookie_consent', 'rejected');
+      if (typeof (window as any).cabivellaUpdateConsent === 'function') {
+        (window as any).cabivellaUpdateConsent(false);
+      } else {
+        localStorage.setItem('cabivella_cookie_consent', 'rejected');
+      }
       banner.setAttribute('hidden', '');
     });
   }

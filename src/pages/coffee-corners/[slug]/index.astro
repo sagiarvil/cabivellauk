@@ -29,11 +29,13 @@ export interface Props {
 const { model, prevModel, nextModel, siblingModels } = Astro.props;
 
 const breadcrumbItems = [
+  { name: 'Home', url: '/' },
   { name: 'Coffee Corners', url: '/coffee-corners/' },
   { name: `${model.name} (${model.dims})`, url: `/coffee-corners/${model.slug}/` }
 ];
 
 const breadcrumbSchema = getBreadcrumbSchema(breadcrumbItems);
+const shortColor = model.color.replace(/\s*MDF$/i, '');
 
 const modelFaqs = [
   {
@@ -54,31 +56,23 @@ const structuredData = [
   breadcrumbSchema,
   {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    '@id': `https://cabivella.co.uk/coffee-corners/${model.slug}/#product`,
-    name: `Cabivella UK ${model.name} — ${model.subtitle} (${model.dims})`,
-    sku: model.code.replace('–', '-'),
-    mpn: `CAB-${model.code.replace('–', '-')}`,
-    description: `${model.storyLead} ${model.desc}`,
-    image: model.images.map((img) => `https://cabivella.co.uk${img.src}`),
-    brand: {
-      '@type': 'Brand',
-      name: 'Cabivella UK'
-    },
-    material: '18 mm Grade-A Full MDF & Tempered Glass',
-    color: model.color,
-    width: { '@type': 'QuantitativeValue', value: Number(model.widthCm), unitCode: 'CMT' },
-    depth: { '@type': 'QuantitativeValue', value: Number(model.depthCm), unitCode: 'CMT' },
-    height: { '@type': 'QuantitativeValue', value: Number(model.heightCm), unitCode: 'CMT' },
-    offers: {
-      '@type': 'Offer',
-      url: `https://cabivella.co.uk/coffee-corners/${model.slug}/`,
-      priceCurrency: 'GBP',
-      availability: 'https://schema.org/InStock',
-      itemCondition: 'https://schema.org/NewCondition',
-      seller: {
-        '@type': 'Organization',
-        name: 'Cabivella UK'
+    '@type': 'ItemPage',
+    '@id': `https://cabivella.co.uk/coffee-corners/${model.slug}/#itempage`,
+    url: `https://cabivella.co.uk/coffee-corners/${model.slug}/`,
+    name: `Bespoke ${model.widthCm} cm ${shortColor} MDF Coffee Corner (${model.name})`,
+    mainEntity: {
+      '@type': 'Service',
+      '@id': `https://cabivella.co.uk/coffee-corners/${model.slug}/#service`,
+      name: `Made-to-Order ${model.name} Home Coffee Corner (${model.dims})`,
+      serviceType: 'Bespoke Home Coffee Station Joinery & UK Supply',
+      description: `${model.storyLead} ${model.desc}`,
+      image: model.images.map((img) => `https://cabivella.co.uk${img.src}`),
+      provider: {
+        '@id': 'https://cabivella.co.uk/#organization'
+      },
+      areaServed: {
+        '@type': 'Country',
+        name: 'United Kingdom'
       }
     }
   },
@@ -97,8 +91,8 @@ const structuredData = [
   }
 ];
 
-const metaTitle = `${model.name} (${model.dims}) Bespoke ${model.color} Coffee Corner | Cabivella UK`;
-const metaDescription = `Explore ${model.name} (${model.code}), a ${model.dims} 18mm full-MDF home coffee corner in ${model.color.toLowerCase()} with LED lighting & UK delivery.`;
+const metaTitle = `${model.widthCm}cm ${shortColor.replace(' & Timber Worktop', ' & Timber')} Coffee Corner (${model.name}) | Cabivella`;
+const metaDescription = `Bespoke ${model.dims} 18mm full-MDF coffee corner in ${shortColor.toLowerCase()} (${model.name}) with sensor LED lighting & UK delivery.`;
 ---
 
 <SiteLayout
@@ -166,10 +160,10 @@ const metaDescription = `Explore ${model.name} (${model.code}), a ${model.dims} 
             <span class="cc-material-pill">18 mm Grade-A Full MDF</span>
           </div>
 
-          <h1 class="cc-title">{model.name} — <span>{model.subtitle}</span></h1>
+          <h1 class="cc-title">Bespoke {model.widthCm} cm {shortColor} MDF Coffee Corner — <span>{model.name} ({model.subtitle})</span></h1>
           <p class="cc-finish-line">{model.finish}</p>
 
-          <p id="hero-answer-engine" class="cc-lead-summary" data-answer-capsule="true">
+          <p id="hero-answer-engine" class="cc-lead-summary">
             {model.desc}
           </p>
 

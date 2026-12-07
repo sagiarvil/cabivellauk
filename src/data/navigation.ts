@@ -20,25 +20,27 @@ export const siteConfig = {
 };
 
 export const mainNav: NavItem[] = [
+  { label: 'Coffee Corners', href: '/coffee-corners/' },
   { label: 'Kitchens', href: '/collections/kitchens/' },
   { label: 'Bathrooms', href: '/collections/bathrooms/' },
-  { label: 'Coffee Stations', href: '/collections/coffee-stations/' },
-  { label: 'Kitchen Doors', href: '/collections/kitchen-doors/' },
-  { label: 'Our Story', href: '/our-story/' },
+  { label: 'Fitted Storage', href: '/collections/fitted-storage/' },
+  { label: 'Pantry & Larder', href: '/collections/pantry-larder/' },
   { label: 'Trade', href: '/trade/' }
 ];
 
 export const footerNav = {
   explore: [
+    { label: 'Coffee Corners (32 Models)', href: '/coffee-corners/' },
     { label: 'Kitchens', href: '/collections/kitchens/' },
     { label: 'Bathrooms', href: '/collections/bathrooms/' },
     { label: 'Pantry & Larder', href: '/collections/pantry-larder/' },
-    { label: 'Coffee Stations', href: '/collections/coffee-stations/' }
+    { label: 'Integrated Coffee Stations', href: '/collections/coffee-stations/' }
   ],
   moreSpaces: [
     { label: 'Fitted Storage', href: '/collections/fitted-storage/' },
     { label: 'Kitchen Doors', href: '/collections/kitchen-doors/' },
     { label: 'Materials & Finishes', href: '/materials/' },
+    { label: 'UK Joinery Guides', href: '/guides/' },
     { label: 'Image Information', href: '/image-credits/' }
   ],
   cabivella: [

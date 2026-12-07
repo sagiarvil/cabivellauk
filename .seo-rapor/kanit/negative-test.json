@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "caught_sitemap_diff": true,
+  "caught_canonical_mismatch": true,
+  "errors_observed": [
+    "SITEMAP_DIFF_E_MINUS_S: ['/collections/kitchens/'] (total 1)",
+    "CANONICAL_MISMATCH /collections/kitchens/wimbledon-village-in-frame-shaker/: got='https://cabivella.co.uk/' expected='https://cabivella.co.uk/collections/kitchens/wimbledon-village-in-frame-shaker/'"
+  ]
+}

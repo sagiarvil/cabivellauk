@@ -8,6 +8,66 @@ export interface Props {
   items: BreadcrumbItem[];
 }
 
-const { items: _items } = Astro.props;
+const { items } = Astro.props;
+const normalisedItems: BreadcrumbItem[] =
+  items.length > 0 && items[0].url === '/'
+    ? items
+    : [{ name: 'Home', url: '/' }, ...items];
 ---
-<!-- Breadcrumb navigation visually hidden per user mandate -->
+
+<nav class="cb-breadcrumbs wrap" aria-label="Breadcrumb">
+  <ol class="cb-crumb-list">
+    {normalisedItems.map((item, idx) => {
+      const isLast = idx === normalisedItems.length - 1;
+      return (
+        <li class="cb-crumb-item">
+          {isLast ? (
+            <span aria-current="page">{item.name}</span>
+          ) : (
+            <a href={item.url}>{item.name}</a>
+          )}
+          {!isLast && <span class="cb-crumb-sep" aria-hidden="true">/</span>}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+
+<style>
+  .cb-breadcrumbs {
+    padding-top: 16px;
+    padding-bottom: 12px;
+  }
+  .cb-crumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #5d665f;
+  }
+  .cb-crumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cb-crumb-item a {
+    color: #29463c;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .cb-crumb-item a:hover {
+    text-decoration: underline;
+  }
+  .cb-crumb-item [aria-current="page"] {
+    color: #5d665f;
+    font-weight: 600;
+  }
+  .cb-crumb-sep {
+    color: #a9a295;
+  }
+</style>

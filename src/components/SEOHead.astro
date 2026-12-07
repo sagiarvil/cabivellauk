@@ -12,77 +12,230 @@ export interface Props extends SEOProps {
 const { title, description, canonicalPath, image, type = 'website', noindex = false, structuredData } = Astro.props;
 const currentPath = canonicalPath || Astro.url.pathname;
 
-// Check SSOT registry for authoritative SERP metadata + full 14KB @graph
 const pageRecord = getPageRecord(currentPath);
 const effectiveTitle = pageRecord ? pageRecord.title : title;
 const effectiveDescription = pageRecord ? pageRecord.metaDescription : description;
+const effectiveImage = image || pageRecord?.image || '/assets/img/homepage-hero-approved.webp';
 const meta = buildMetaTags({
   title: effectiveTitle,
   description: effectiveDescription,
   canonicalPath: currentPath,
-  image,
+  image: effectiveImage,
   type,
   noindex
 });
-let graphJsonLd = '';
 
+let extraItemList: Record<string, any> | null = null;
+if (structuredData) {
+  const arr = Array.isArray(structuredData) ? structuredData : [structuredData];
+  const colNode = arr.find((n) => n && n['@type'] === 'CollectionPage' && n.mainEntity);
+  if (colNode) extraItemList = colNode.mainEntity;
+}
+
+let graphJsonLd = '';
 if (pageRecord) {
-  graphJsonLd = buildCompleteJsonLdGraph(pageRecord, 'cabivella.co.uk');
+  graphJsonLd = buildCompleteJsonLdGraph(pageRecord, 'cabivella.co.uk', extraItemList, meta.imageUrl);
 } else {
   const orgSchema = getOrganizationSchema();
   const siteSchema = getWebSiteSchema();
-  const fallbackSchemas: Record<string, any>[] = [orgSchema, siteSchema];
+  delete (orgSchema as Record<string, any>)['@context'];
+  delete (siteSchema as Record<string, any>)['@context'];
+
+  const extraNodes: Record<string, any>[] = [];
   if (structuredData) {
-    if (Array.isArray(structuredData)) {
-      fallbackSchemas.push(...structuredData);
-    } else {
-      fallbackSchemas.push(structuredData);
+    const items = Array.isArray(structuredData) ? structuredData : [structuredData];
+    for (const node of items) {
+      if (!node) continue;
+      const copy = { ...node };
+      delete copy['@context'];
+      if (copy['@type'] === 'BreadcrumbList' && !copy['@id']) {
+        copy['@id'] = `${meta.canonicalUrl}#breadcrumb`;
+      }
+      extraNodes.push(copy);
     }
   }
-  graphJsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': fallbackSchemas });
+
+  const hasBreadcrumb = extraNodes.some((n) => n['@type'] === 'BreadcrumbList');
+  const primaryAboutNode = extraNodes.find(
+    (n) => n['@type'] === 'CollectionPage' || n['@type'] === 'ItemPage' || n['@type'] === 'Service'
+  );
+  const aboutId =
+    primaryAboutNode?.mainEntity?.['@id'] || primaryAboutNode?.['@id'] || 'https://cabivella.co.uk/#organization';
+
+  const webPageNode: Record<string, any> = {
+    '@type': 'WebPage',
+    '@id': `${meta.canonicalUrl}#webpage`,
+    url: meta.canonicalUrl,
+    name: meta.title,
+    description: meta.description,
+    isPartOf: { '@id': 'https://cabivella.co.uk/#website' },
+    about: { '@id': aboutId },
+    primaryImageOfPage: meta.imageUrl,
+    inLanguage: 'en-GB'
+  };
+  if (hasBreadcrumb) {
+    webPageNode.breadcrumb = { '@id': `${meta.canonicalUrl}#breadcrumb` };
+  }
+
+  graphJsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [orgSchema, siteSchema, webPageNode, ...extraNodes]
+  });
 }
 
-// Generate canonical hreflang tags
 const hreflangs = buildHreflangTags(currentPath);
 ---
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SBX47RYV5J"></script>
+<!-- Google Consent Mode v2 + PII-free Analytics Telemetry -->
 <script is:inline>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-SBX47RYV5J');
+  (function () {
+    var GA_ID = 'G-SBX47RYV5J';
+    var CONSENT_KEY = 'cabivella_cookie_consent';
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+
+    var storedConsent = null;
+    try {
+      storedConsent = window.localStorage.getItem(CONSENT_KEY);
+    } catch (_) {}
+
+    var analyticsGranted = storedConsent === 'accepted';
+
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: analyticsGranted ? 'granted' : 'denied',
+      wait_for_update: 500
+    });
+
+    function loadGtagScript() {
+      if (window.__cabivellaGtagLoaded) return;
+      window.__cabivellaGtagLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+      document.head.appendChild(s);
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID, {
+        anonymize_ip: true,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+    }
+
+    if (analyticsGranted) {
+      loadGtagScript();
+    }
+
+    window.cabivellaUpdateConsent = function (accepted) {
+      var mode = accepted ? 'granted' : 'denied';
+      try {
+        window.localStorage.setItem(CONSENT_KEY, accepted ? 'accepted' : 'rejected');
+      } catch (_) {}
+
+      window.gtag('consent', 'update', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: mode
+      });
+
+      if (accepted) {
+        loadGtagScript();
+      } else {
+        // Remove any analytics cookies if user withdraws consent
+        try {
+          document.cookie.split(';').forEach(function (c) {
+            var name = c.split('=')[0].trim();
+            if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid') {
+              document.cookie = name + '=; Max-Age=0; path=/; domain=.' + window.location.hostname;
+              document.cookie = name + '=; Max-Age=0; path=/';
+            }
+          });
+        } catch (_) {}
+      }
+    };
+
+    var PII_KEYS = {
+      name: true,
+      email: true,
+      phone: true,
+      tel: true,
+      postcode: true,
+      address: true,
+      message: true,
+      text: true,
+      notes: true,
+      quotecart: true,
+      payload: true,
+      user_data: true
+    };
+
+    window.cabivellaTrack = function (eventName, params, dedupKey) {
+      if (!eventName || typeof eventName !== 'string') return false;
+      if (dedupKey) {
+        try {
+          var seenKey = 'cabivella_evt_' + String(dedupKey);
+          if (window.sessionStorage.getItem(seenKey) === '1') return false;
+          window.sessionStorage.setItem(seenKey, '1');
+        } catch (_) {}
+      }
+
+      var clean = { page_path: window.location.pathname };
+      if (params && typeof params === 'object') {
+        Object.keys(params).forEach(function (k) {
+          var lower = k.toLowerCase();
+          if (PII_KEYS[lower]) return;
+          var val = params[k];
+          if (val === undefined || val === null) return;
+          if (typeof val === 'string') {
+            if (val.indexOf('@') !== -1 || val.indexOf('?text=') !== -1) return;
+            clean[k] = val.slice(0, 120);
+          } else if (typeof val === 'number' || typeof val === 'boolean') {
+            clean[k] = val;
+          }
+        });
+      }
+
+      var accepted = false;
+      try {
+        accepted = window.localStorage.getItem(CONSENT_KEY) === 'accepted';
+      } catch (_) {}
+
+      if (accepted) {
+        loadGtagScript();
+        window.gtag('event', eventName, clean);
+      }
+      return true;
+    };
+  })();
 </script>
 
 <meta charset="utf-8" />
-<!-- Mobile-First Mandate v9.2 Viewport & Device Meta -->
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#182320" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
 <title>{meta.title}</title>
 <meta name="description" content={meta.description} />
 <link rel="canonical" href={meta.canonicalUrl} />
 
-<!-- Bi-Directional Hreflang Canonical Annotations -->
 {hreflangs.map((h) => (
   <link rel="alternate" hreflang={h.lang} href={h.url} />
 ))}
 
 {meta.noindex ? (
-  <meta name="robots" content="noindex,nofollow" />
+  <meta name="robots" content="noindex,follow" />
 ) : (
   <meta name="robots" content="index,follow,max-image-preview:large" />
 )}
 
-<!-- Preconnect & Typography -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-<!-- Open Graph / Social -->
 <meta property="og:type" content={meta.type} />
 <meta property="og:locale" content={meta.locale} />
 <meta property="og:site_name" content="Cabivella UK" />
@@ -91,22 +244,17 @@ const hreflangs = buildHreflangTags(currentPath);
 <meta property="og:url" content={meta.canonicalUrl} />
 <meta property="og:image" content={meta.imageUrl} />
 
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={meta.title} />
 <meta name="twitter:description" content={meta.description} />
 <meta name="twitter:image" content={meta.imageUrl} />
 
-<!-- Favicon & Touch Icons (Google 48px Multiple Multipliers Mandate v9.2) -->
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="format-detection" content="telephone=no" />
 
-<!-- 14KB TCP-Compliant Consolidated @graph JSON-LD -->
 <script type="application/ld+json" set:html={graphJsonLd} />

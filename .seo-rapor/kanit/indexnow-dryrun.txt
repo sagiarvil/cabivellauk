@@ -1,0 +1,15 @@
+exit=0
+{
+  "dryRun": true,
+  "host": "cabivella.co.uk",
+  "keyLocation": "https://cabivella.co.uk/9d980417475ac56c8ad72ef2c743e1e5.txt",
+  "totalUrls": 230,
+  "batches": 1,
+  "sampleUrls": [
+    "https://cabivella.co.uk/",
+    "https://cabivella.co.uk/cookies/",
+    "https://cabivella.co.uk/enquire/",
+    "https://cabivella.co.uk/guides/",
+    "https://cabivella.co.uk/guides/bespoke-alcove-cupboards-fitted-storage-uk/"
+  ]
+}

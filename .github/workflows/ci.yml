@@ -28,6 +28,9 @@ jobs:
       - name: Build static production site
         run: npm run build
 
+      - name: Run SEO, Mobile & Humanizer CI gates
+        run: npm run gate:all
+
       - name: Run SEO audit script
         run: npm run audit:seo
 

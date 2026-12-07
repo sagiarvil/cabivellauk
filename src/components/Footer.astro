@@ -139,15 +139,23 @@ footer.site-footer .foot-links-list {
   gap: 8px !important;
 }
 
-footer.site-footer .foot-links-list a {
+footer.site-footer .foot-links-list a,
+footer.site-footer .foot-links-list .foot-link-btn {
   display: block !important;
   font-size: 13px !important;
   color: #afbfb4 !important;
   line-height: 1.5 !important;
   text-decoration: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
   transition: color 0.2s ease, transform 0.2s ease !important;
 }
-footer.site-footer .foot-links-list a:hover {
+footer.site-footer .foot-links-list a:hover,
+footer.site-footer .foot-links-list .foot-link-btn:hover {
   color: #ffffff !important;
   transform: translateX(2px) !important;
 }
@@ -188,11 +196,13 @@ footer.site-footer .foot-bottom {
   <div class="foot-top">
     <!-- Brand Column -->
     <div class="foot-brand-col">
-      <a href="/" class="foot-brand-header" aria-label="Cabivella home">
+      <a href="/" class="foot-brand-header">
         <img 
           src="/assets/img/cabivella-crest-transparent.webp" 
-          alt="Cabivella Crest" 
+          alt="Cabivella UK Home" 
           class="foot-crest-img"
+          width="64"
+          height="60"
           loading="lazy"
         />
         <div class="foot-brand-titles">
@@ -234,6 +244,7 @@ footer.site-footer .foot-bottom {
         <a href="/collections/fitted-storage/">Fitted Storage</a>
         <a href="/collections/kitchen-doors/">Kitchen Doors</a>
         <a href="/materials/">Materials &amp; Finishes</a>
+        <a href="/guides/">UK Joinery Guides</a>
         <a href="/image-credits/">Image Information</a>
       </div>
     </div>
@@ -250,6 +261,7 @@ footer.site-footer .foot-bottom {
         <a href="/enquire/">Enquire About a Project</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/cookies/">Cookie Policy</a>
+        <button type="button" id="cabivella-cookie-prefs-btn" class="foot-link-btn" onclick="window.dispatchEvent(new CustomEvent('cabivella:open-cookie-banner'))">Cookie Preferences</button>
       </div>
     </div>
   </div>

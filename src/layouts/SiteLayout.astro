@@ -16,52 +16,61 @@ const { title, description, canonicalPath, image, type, noindex, structuredData 
 const currentPath = Astro.url.pathname;
 const resolvedPath = canonicalPath || currentPath;
 const pageRecord = getPageRecord(resolvedPath);
-const showSpecBrief = Boolean(pageRecord && pageRecord.role !== 'legal');
+const showSpecBrief = Boolean(pageRecord && pageRecord.role !== 'legal' && !noindex);
+const visibleFaqs = pageRecord?.faqs && pageRecord.faqs.length > 0 ? pageRecord.faqs : null;
 ---
 
 <!DOCTYPE html>
 <html lang="en-GB">
   <head>
-    <SEOHead 
-      title={title} 
-      description={description} 
-      canonicalPath={resolvedPath} 
-      image={image} 
-      type={type} 
-      noindex={noindex} 
-      structuredData={structuredData} 
+    <SEOHead
+      title={title}
+      description={description}
+      canonicalPath={resolvedPath}
+      image={image}
+      type={type}
+      noindex={noindex}
+      structuredData={structuredData}
     />
   </head>
   <body>
     <a class="skip" href="#main">Skip to main content</a>
-    <!-- Header Navigation -->
     <Header currentPath={currentPath} />
 
-    <!-- Main Content Area -->
     <main id="main">
       <slot />
 
       {showSpecBrief && pageRecord && (
-        <aside
-          id="hero-answer-engine"
-          class="hero-answer-engine cb-sr-grounding"
-          aria-label="Specification summary"
-        >
-          <p>{pageRecord.heroAnswerEngine}</p>
-        </aside>
+        <section class="cb-grounding-band" aria-labelledby="cb-spec-summary-heading">
+          <div class="wrap cb-grounding-inner">
+            <div class="cb-answer-card" id="hero-answer-engine">
+              <span class="cb-answer-eyebrow">CABIVELLA UK SPECIFICATION SUMMARY</span>
+              <h2 id="cb-spec-summary-heading">{pageRecord.primaryEntity.name}</h2>
+              <p>{pageRecord.heroAnswerEngine}</p>
+            </div>
+
+            {visibleFaqs && (
+              <div class="cb-faq-box" id="cb-visible-faq">
+                <h2 class="cb-faq-heading">Frequently Asked Questions</h2>
+                <div class="cb-faq-list">
+                  {visibleFaqs.map((faq) => (
+                    <details class="cb-faq-item" open>
+                      <summary>{faq.question}</summary>
+                      <p>{faq.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
       )}
     </main>
 
-    <!-- Footer -->
     <Footer />
-
-    <!-- Premium Floating WhatsApp Concierge -->
     <WhatsAppButton floating={true} />
-
-    <!-- Cookie Consent Banner -->
     <CookieConsent />
 
-    <!-- Next-Gen Proactive Motion Architecture (Instant & Fluid Stagger) -->
     <script>
       function initScrollReveal() {
         document.documentElement.classList.add('motion-ready');
@@ -69,13 +78,11 @@ const showSpecBrief = Boolean(pageRecord && pageRecord.role !== 'legal');
         const reveals = document.querySelectorAll('[data-reveal]');
         if (!reveals.length) return;
 
-        // If prefers-reduced-motion is active, reveal immediately
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           reveals.forEach((el) => el.classList.add('is-revealed'));
           return;
         }
 
-        // Proactive viewport observer: triggers 240px ahead of scroll
         const observerOptions = {
           root: null,
           rootMargin: '240px 0px 80px 0px',
@@ -90,9 +97,8 @@ const showSpecBrief = Boolean(pageRecord && pageRecord.role !== 'legal');
               if (group) {
                 const siblings = Array.from(group.querySelectorAll('[data-reveal]'));
                 const index = siblings.indexOf(el);
-                // Crisp 45ms row-based domino cascade
                 const delay = Math.min((index % 4) * 45, 180);
-                el.style.transitionDelay = delay + "ms";
+                el.style.transitionDelay = delay + 'ms';
               }
               el.classList.add('is-revealed');
               observer.unobserve(el);
@@ -100,7 +106,6 @@ const showSpecBrief = Boolean(pageRecord && pageRecord.role !== 'legal');
           });
         }, observerOptions);
 
-        // Immediate check: items already within or close to initial screen reveal without waiting
         const initialThreshold = window.innerHeight + 160;
         reveals.forEach((element) => {
           const el = element as HTMLElement;
@@ -110,7 +115,7 @@ const showSpecBrief = Boolean(pageRecord && pageRecord.role !== 'legal');
             if (group) {
               const siblings = Array.from(group.querySelectorAll('[data-reveal]'));
               const index = siblings.indexOf(el);
-              el.style.transitionDelay = Math.min((index % 4) * 45, 180) + "ms";
+              el.style.transitionDelay = Math.min((index % 4) * 45, 180) + 'ms';
             }
             el.classList.add('is-revealed');
           } else {
@@ -125,25 +130,99 @@ const showSpecBrief = Boolean(pageRecord && pageRecord.role !== 'legal');
         initScrollReveal();
       }
 
-      // Offline-First Service Worker Registration
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(() => {});
+          navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {});
         });
       }
+
+      document.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement | null;
+        const anchor = target?.closest?.('a[href*="wa.me/"]') as HTMLAnchorElement | null;
+        if (!anchor) return;
+        const surface = anchor.id || anchor.dataset.leadSurface || (anchor.closest('header') ? 'header_whatsapp' : anchor.closest('footer') ? 'footer_whatsapp' : 'page_whatsapp');
+        if (typeof (window as any).cabivellaTrack === 'function') {
+          (window as any).cabivellaTrack('whatsapp_click', {
+            lead_surface: surface,
+            transport: 'wa.me'
+          });
+        }
+      });
     </script>
 
     <style>
-      .cb-sr-grounding {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
+      .cb-grounding-band {
+        background: #f5f2eb;
+        border-top: 1px solid #e2ddd2;
+        padding: 48px 0;
+      }
+      .cb-grounding-inner {
+        display: grid;
+        gap: 28px;
+        max-width: 1120px;
+      }
+      .cb-answer-card {
+        background: #ffffff;
+        border: 1px solid #dfd9cd;
+        border-left: 3px solid #96764b;
+        border-radius: 6px;
+        padding: 24px 28px;
+      }
+      .cb-answer-eyebrow {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #5d4a2c;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .cb-answer-card h2 {
+        font-size: 20px;
+        margin: 0 0 10px;
+        color: #16221b;
+      }
+      .cb-answer-card p {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: #3f4740;
+      }
+      .cb-faq-box {
+        background: #ffffff;
+        border: 1px solid #dfd9cd;
+        border-radius: 6px;
+        padding: 24px 28px;
+      }
+      .cb-faq-heading {
+        font-size: 20px;
+        margin: 0 0 16px;
+        color: #16221b;
+      }
+      .cb-faq-list {
+        display: grid;
+        gap: 12px;
+      }
+      .cb-faq-item {
+        border-top: 1px solid #ece7dc;
+        padding-top: 12px;
+      }
+      .cb-faq-item:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .cb-faq-item summary {
+        font-weight: 600;
+        font-size: 15px;
+        color: #173028;
+        cursor: pointer;
+        line-height: 1.45;
+      }
+      .cb-faq-item p {
+        margin: 8px 0 0;
+        font-size: 14px;
+        line-height: 1.65;
+        color: #465048;
       }
     </style>
   </body>

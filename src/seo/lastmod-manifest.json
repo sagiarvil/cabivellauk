@@ -1,0 +1,922 @@
+{
+  "/": {
+    "contentHash": "95263b880655b8e8",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/": {
+    "contentHash": "b62f128a833a7c55",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/arco-dore-170-white/": {
+    "contentHash": "bf4a7d6b4f96fbbc",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/arco-nero-170-white/": {
+    "contentHash": "9d38856f5eeadd1c",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/bianca-140-raised/": {
+    "contentHash": "6aab88035dc899c9",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/bianca-93-plinth/": {
+    "contentHash": "f717fb86cf441ae6",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/bianca-93-raised/": {
+    "contentHash": "a64782273bc13912",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/claro-130-left-white/": {
+    "contentHash": "9eb89f4bf970401d",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/claro-130-right-white/": {
+    "contentHash": "3af66044dc41cd7f",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/claro-170-white/": {
+    "contentHash": "46117c8a895e3cb3",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/claro-90-white/": {
+    "contentHash": "7289a0d0863cae20",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/duna-130-left-sand-beige/": {
+    "contentHash": "abfd622abbadefa1",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/duna-130-right-sand-beige/": {
+    "contentHash": "fd13dd356258bd4e",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/duna-170-sand-beige/": {
+    "contentHash": "435e111b1b2cd1e4",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/duna-90-sand-beige/": {
+    "contentHash": "80d4e7db237d699a",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/fiore-140-raised/": {
+    "contentHash": "bec7c30cffbca73c",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/ionia-140/": {
+    "contentHash": "a4ff46fe8cfa8b9f",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/ionia-93/": {
+    "contentHash": "36498ec89af2c1c9",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/natura-130-left-oak/": {
+    "contentHash": "ac0ea3b7baa8f75f",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/natura-130-right-oak/": {
+    "contentHash": "ea48fdcb5545c794",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/natura-170-oak/": {
+    "contentHash": "6d2b6f20ae83b444",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/natura-90-oak/": {
+    "contentHash": "62ff867db8da57de",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/pura-170-handleless-white/": {
+    "contentHash": "d8fe74cc1b4df000",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/riva-130-left-sand-beige/": {
+    "contentHash": "b0e971aa46a609be",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/riva-130-right-sand-beige/": {
+    "contentHash": "9a32bc4b887faf47",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/riva-170-sand-beige/": {
+    "contentHash": "fb8679af8daa8446",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/riva-90-sand-beige/": {
+    "contentHash": "e6e0325d71a5b322",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/terra-130-left-sand-beige/": {
+    "contentHash": "d5069d8321007ebd",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/terra-130-right-sand-beige/": {
+    "contentHash": "78096cf2f077057b",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/terra-170-sand-beige/": {
+    "contentHash": "ff3e8a5b1954344e",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/terra-90-sand-beige/": {
+    "contentHash": "131ced500b394bcf",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/toscana-140/": {
+    "contentHash": "48fe70c6542dbc43",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/toscana-93-plinth/": {
+    "contentHash": "2369738164ae00a2",
+    "lastmod": "2026-12-07"
+  },
+  "/coffee-corners/toscana-93-raised/": {
+    "contentHash": "15ca48ece337273f",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/": {
+    "contentHash": "e57a3bb80a8c2456",
+    "lastmod": "2026-12-01"
+  },
+  "/collections/aquashield-vanities/": {
+    "contentHash": "2a50e7499470379c",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/artisan-timber-fluted/": {
+    "contentHash": "277b84c93d3efe11",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/": {
+    "contentHash": "e925dcf08d281617",
+    "lastmod": "2026-12-01"
+  },
+  "/collections/bathrooms/aldwych-monolith-architectural-vanity-suite/": {
+    "contentHash": "e9ec2092110422b7",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/barnes-artisan-joinery-vanity-suite/": {
+    "contentHash": "01e3e0d82e2c5a1a",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/battersea-artisan-joinery-vanity-suite/": {
+    "contentHash": "b2b6ba0629863498",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/bayswater-sculptural-organic-vanity-suite/": {
+    "contentHash": "c4e2824a382f43e1",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/bedford-monolith-architectural-vanity-suite/": {
+    "contentHash": "154d753fc4aebe9e",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/belgravia-architectural-towel-console/": {
+    "contentHash": "aec85abed28d9926",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/belsize-monolith-architectural-vanity-suite/": {
+    "contentHash": "fdbdcbbef31f3d72",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/blackheath-monolith-architectural-vanity-suite/": {
+    "contentHash": "5b8f1cab3853c0b5",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/blenheim-artisan-joinery-vanity-suite/": {
+    "contentHash": "5bbc7f5bd86c1d8c",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/bloomsbury-utility-laundry-armoire/": {
+    "contentHash": "5505f973c48be831",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/borough-monolith-architectural-vanity-suite/": {
+    "contentHash": "ca75746dd41d364f",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/camden-linear-minimalist-vanity-suite/": {
+    "contentHash": "456dd46289e77f39",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/canary-sculptural-organic-vanity-suite/": {
+    "contentHash": "d7c5c3aab695f741",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/canary-wharf-monolith-architectural-vanity-suite/": {
+    "contentHash": "9e6c16806b01e8fd",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/cavendish-cupboard-basin-vanity-suite/": {
+    "contentHash": "587d1b31286efee3",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/chelsea-ergonomic-pure-vanity-suite/": {
+    "contentHash": "93f382e72df0fb6a",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/chiswick-linear-minimalist-vanity-suite/": {
+    "contentHash": "0f3c438412a9a9b0",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/clapham-utility-laundry-armoire/": {
+    "contentHash": "df30fe8fcfd1643d",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/clerkenwell-utility-laundry-armoire/": {
+    "contentHash": "d578d8060a347c8c",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/cotswold-ergonomic-pure-vanity-suite/": {
+    "contentHash": "4c9804b739d4aa73",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/covent-garden-artisan-joinery-vanity-suite/": {
+    "contentHash": "ba6543c95875909e",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/dulwich-linear-minimalist-vanity-suite/": {
+    "contentHash": "fb5c29ad8a08f490",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/dulwich-village-monolith-architectural-vanity-suite/": {
+    "contentHash": "931697c24705ef99",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/ealing-dual-laundry-dryer-suite/": {
+    "contentHash": "fafa34b4071b6d70",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/fitzrovia-linear-minimalist-vanity-suite/": {
+    "contentHash": "1d1502505ebe7ce5",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/fulham-linear-minimalist-vanity-suite/": {
+    "contentHash": "24fab0713430fabd",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/gordon-artisan-joinery-vanity-suite/": {
+    "contentHash": "747319d125cc3deb",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/green-park-monolith-architectural-vanity-suite/": {
+    "contentHash": "eed90b842324cf3b",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/greenwich-ergonomic-pure-vanity-suite/": {
+    "contentHash": "0dd96a9f15393389",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/greenwich-reach-ergonomic-pure-vanity-suite/": {
+    "contentHash": "54ecf55fbc168a91",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/grosvenor-sculptural-organic-vanity-suite/": {
+    "contentHash": "c78cf4885e8438aa",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/hampstead-monolith-architectural-vanity-suite/": {
+    "contentHash": "f8f749268394d365",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/harrow-linear-minimalist-vanity-suite/": {
+    "contentHash": "898ef9614ab9e46f",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/highgate-monolith-architectural-vanity-suite/": {
+    "contentHash": "ba7ca8c91b4e21b2",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/holborn-architectural-bathroom-vanity-suite/": {
+    "contentHash": "7ccf12ea6bc9d8b7",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/holland-park-monolith-architectural-vanity-suite/": {
+    "contentHash": "ef4b78c112785e85",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/hyde-park-architectural-bathroom-vanity-suite/": {
+    "contentHash": "9199b743b4dbb88c",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/islington-deep-drawer-vanity-suite/": {
+    "contentHash": "680d0170053e953a",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/kensington-ergonomic-pure-vanity-suite/": {
+    "contentHash": "bd9f67ae076c35f2",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/kew-deep-drawer-vanity-suite/": {
+    "contentHash": "1d8c5c7b3635c75e",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/kingston-monolith-architectural-vanity-suite/": {
+    "contentHash": "3ba510d357dccdc6",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/knightsbridge-architectural-bathroom-vanity-suite/": {
+    "contentHash": "e5cd6d0acc1ffc83",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/marlborough-monolith-architectural-vanity-suite/": {
+    "contentHash": "df8f7aa71c2d94c9",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/marylebone-artisan-joinery-vanity-suite/": {
+    "contentHash": "7454002e1601f811",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/mayfair-artisan-joinery-vanity-suite/": {
+    "contentHash": "0dc6ced7e6b7b902",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/montague-monolith-architectural-vanity-suite/": {
+    "contentHash": "4175b193bf617242",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/notting-hill-ergonomic-pure-vanity-suite/": {
+    "contentHash": "de6ab67b826fcb68",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/oxfordshire-architectural-bathroom-vanity-suite/": {
+    "contentHash": "4fc0695b3aa70340",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/paddington-architectural-bathroom-vanity-suite/": {
+    "contentHash": "b097e78b36a1fd86",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/piccadilly-dual-laundry-dryer-suite/": {
+    "contentHash": "99ac85ffe28888d5",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/pimlico-cupboard-basin-vanity-suite/": {
+    "contentHash": "578deb1c80b5a854",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/pimlico-square-ergonomic-pure-vanity-suite/": {
+    "contentHash": "cb768bc022733557",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/primrose-monolith-architectural-vanity-suite/": {
+    "contentHash": "4aa8294bcbcd018c",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/putney-architectural-bathroom-vanity-suite/": {
+    "contentHash": "78e32bc89026e4ec",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/regent-monolith-architectural-vanity-suite/": {
+    "contentHash": "3714bbbff575631a",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/richmond-ergonomic-pure-vanity-suite/": {
+    "contentHash": "5c42a7e4d2f5d063",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/russell-sculptural-organic-vanity-suite/": {
+    "contentHash": "a3508f0a661da6e7",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/shoreditch-sculptural-organic-vanity-suite/": {
+    "contentHash": "bbe7b559e1e1a92c",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/soho-sculptural-organic-vanity-suite/": {
+    "contentHash": "bd8fafebd4a680f8",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/somerset-utility-broom-supply-armoire/": {
+    "contentHash": "95d3fe2646951e06",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/southwark-sculptural-organic-vanity-suite/": {
+    "contentHash": "bcaa7c16319b4dd0",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/spitalfields-monolith-architectural-vanity-suite/": {
+    "contentHash": "3731b9f6ee4e57a4",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/st-james-deep-drawer-vanity-suite/": {
+    "contentHash": "352346929735b557",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/st-pancras-ergonomic-pure-vanity-suite/": {
+    "contentHash": "b041b94484ec079e",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/strand-linear-minimalist-vanity-suite/": {
+    "contentHash": "6031d351a636e110",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/tavistock-monolith-architectural-vanity-suite/": {
+    "contentHash": "e62b77a59983bd2a",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/temple-monolith-architectural-vanity-suite/": {
+    "contentHash": "ef5ec3670adb502d",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/twickenham-linear-minimalist-vanity-suite/": {
+    "contentHash": "52c26aaaaf7ac640",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/victoria-monolith-architectural-vanity-suite/": {
+    "contentHash": "b32093bf769cfc6c",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/wandsworth-sculptural-organic-vanity-suite/": {
+    "contentHash": "3bf83b1921d72f3d",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/wapping-architectural-bathroom-vanity-suite/": {
+    "contentHash": "8aeee63118e6f050",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/wapping-wharf-linear-minimalist-vanity-suite/": {
+    "contentHash": "7241efbdc2ffe5f4",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/wellington-monolith-architectural-vanity-suite/": {
+    "contentHash": "289c66045188f94a",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/westminster-abbey-deep-drawer-vanity-suite/": {
+    "contentHash": "5fffdb0e727f5836",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/westminster-linear-minimalist-vanity-suite/": {
+    "contentHash": "64086216b8100f81",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/wimbledon-sculptural-organic-vanity-suite/": {
+    "contentHash": "424db2dbac7ca883",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/windsor-artisan-joinery-vanity-suite/": {
+    "contentHash": "24dc10c1747cabb3",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/bathrooms/woburn-artisan-joinery-vanity-suite/": {
+    "contentHash": "032203f2fac13d4e",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/coffee-stations/": {
+    "contentHash": "df6509ccec0fd8ec",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/coffee-stations/belgravia-fluted-beverage/": {
+    "contentHash": "0e960ccfa0269049",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/coffee-stations/chelsea-vitrine-coffee-station/": {
+    "contentHash": "9ee06875ff8e4dae",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/coffee-stations/cotswold-heritage-pocket-armoire/": {
+    "contentHash": "ba79a97c1ce625d9",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/coffee-stations/kensington-integrated-barista/": {
+    "contentHash": "1f90624e65eea9b6",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/coffee-stations/knightsbridge-minimalist-niche/": {
+    "contentHash": "2e62579c50229fa1",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/coffee-stations/marylebone-culinary-espresso-credenza/": {
+    "contentHash": "28711511c777b363",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/coffee-stations/mayfair-architectural-credenza/": {
+    "contentHash": "d41eb8c352b17f68",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/coffee-stations/mayfair-artisan-espresso-beverage-armoire/": {
+    "contentHash": "307feaa58e29664a",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/coffee-stations/richmond-compact-urban-station/": {
+    "contentHash": "73501444ae869317",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/coffee-stations/st-james-fluted-beverage-armoire/": {
+    "contentHash": "6f7bd8993dda3ddb",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/coffee-stations/westminster-barista-armoire/": {
+    "contentHash": "1a4bd81465c9d869",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/ergonomic-cloakroom/": {
+    "contentHash": "cb1a8627d79d43ad",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/": {
+    "contentHash": "ff1d7e5b1cf2bc3f",
+    "lastmod": "2026-12-01"
+  },
+  "/collections/fitted-storage/belgravia-bevelled-elegance-wardrobe/": {
+    "contentHash": "82bac782b9298a01",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/belgravia-bevelled-shaker-wardrobe/": {
+    "contentHash": "e3d459cf20a8b303",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/bloomsbury-contemporary-slab-wardrobe/": {
+    "contentHash": "2c3dc710896a9f24",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/bloomsbury-reeded-glass-wardrobe/": {
+    "contentHash": "9d9944e4a00f6ee7",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/chelsea-quadrant-panel-wardrobe/": {
+    "contentHash": "cf8420ac162f7845",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/chelsea-statement-monolith-wardrobe/": {
+    "contentHash": "c63b7ef52b788b0e",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/cotswold-architectural-panelled-wardrobe/": {
+    "contentHash": "ff5f621efdb99b9e",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/cotswold-classic-shaker-fitted-wardrobe/": {
+    "contentHash": "ff4771b02e5f3373",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/fitzrovia-industrial-loft-wardrobe/": {
+    "contentHash": "2c703257579b089a",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/fitzrovia-louvred-accent-wardrobe/": {
+    "contentHash": "f13a984ab378c3ec",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/hampstead-sliding-glide-wardrobe-suite/": {
+    "contentHash": "6a487350cacd6333",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/hampstead-sliding-glide-wardrobe/": {
+    "contentHash": "436a610d7e176f37",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/highgate-bespoke-walk-in-dressing-room/": {
+    "contentHash": "969a938c31bb28c7",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/highgate-bespoke-walkin-dressing-suite/": {
+    "contentHash": "dc0831280309b918",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/islington-bespoke-corner-wardrobe-suite/": {
+    "contentHash": "c2c947cccc8b98be",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/islington-corner-alcove-wardrobe/": {
+    "contentHash": "d88a7ca294d05079",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/kensington-heritage-moulded-wardrobe/": {
+    "contentHash": "2afa70d214f0bf6f",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/kensington-reeded-fluted-wardrobe/": {
+    "contentHash": "de9c2b18b3f2b326",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/knightsbridge-dual-tone-wardrobe/": {
+    "contentHash": "0689aef4e10093ad",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/knightsbridge-stepped-edge-wardrobe/": {
+    "contentHash": "9b580befbdcf0c9f",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/marylebone-contemporary-slab-wardrobe/": {
+    "contentHash": "2e2ee35fc685cb5e",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/mayfair-linear-handleless-wardrobe/": {
+    "contentHash": "18e0307c22bafcfe",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/mayfair-linear-minimalist-wardrobe/": {
+    "contentHash": "a383f3e4a3ddd17c",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/richmond-framed-mirror-wardrobe/": {
+    "contentHash": "db5bc450c9dd1282",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/richmond-nordic-fluted-wardrobe/": {
+    "contentHash": "35910cdbe947bdc4",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/st-james-beaded-classic-wardrobe/": {
+    "contentHash": "670889bc824caeea",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/st-james-gloss-monolith-wardrobe/": {
+    "contentHash": "c6fb50cb77364078",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/fitted-storage/westminster-two-tone-wardrobe/": {
+    "contentHash": "d08c2ed153681b1d",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchen-doors/": {
+    "contentHash": "04943a0f7e632d91",
+    "lastmod": "2026-12-01"
+  },
+  "/collections/kitchen-doors/axis-shadow-fronts/": {
+    "contentHash": "e9950b559038b038",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchen-doors/chillingham-timber-shaker/": {
+    "contentHash": "dffe8bb32271fb98",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchen-doors/fluted-wave-panels/": {
+    "contentHash": "76d8f5c160ba341a",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchen-doors/handleless-cabinet-fronts/": {
+    "contentHash": "427ffe059b616b02",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchen-doors/lea-framed-fronts/": {
+    "contentHash": "beea68a90374231b",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchen-doors/paint-ready-raw-mdf/": {
+    "contentHash": "6105a90bef82e802",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchen-doors/shaker-replacement-doors/": {
+    "contentHash": "fba06b71278a8cd7",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchen-doors/slimline-micro-shaker-fronts/": {
+    "contentHash": "123f027d76430e2a",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchen-doors/vera-silk-slab/": {
+    "contentHash": "d5698c3a29eda766",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/": {
+    "contentHash": "5b4c8e225312ae10",
+    "lastmod": "2026-12-01"
+  },
+  "/collections/kitchens/battersea-urban-practical/": {
+    "contentHash": "28a2bbb4427ec167",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/belgravia-handleless/": {
+    "contentHash": "71889d3bde24225e",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/blenheim-grand-manor/": {
+    "contentHash": "56ccd5fe1457d346",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/bloomsbury-pure-geometric/": {
+    "contentHash": "e1bfb751516d953a",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/cavendish-classical-shaker/": {
+    "contentHash": "6730292e0bc84f27",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/chelsea-architectural-glass/": {
+    "contentHash": "6790fae3bfb2face",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/chiswick-modernist-frame/": {
+    "contentHash": "80044c39621042d2",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/cotswold-linear-grooved/": {
+    "contentHash": "0e8ff0c40a8d9458",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/dulwich-open-horizon/": {
+    "contentHash": "3dc33ffac277bcb0",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/fitzrovia-organic-minimalist/": {
+    "contentHash": "9336d37936389000",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/greenwich-harmonic-proportions/": {
+    "contentHash": "bb8b3d73d96855c2",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/grosvenor-contemporary-shaker/": {
+    "contentHash": "acf9e7787ca4e946",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/hampstead-quartzite-timber/": {
+    "contentHash": "ae1fb109b1f2105c",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/highgate-pure-vision/": {
+    "contentHash": "53f9e5940612e967",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/kensington-fluted-island/": {
+    "contentHash": "6d300c3679bbe1c1",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/knightsbridge-soft-touch/": {
+    "contentHash": "196c53346f420a26",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/marylebone-executive-gloss/": {
+    "contentHash": "483085d400288bf9",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/mayfair-minimalist-metallic/": {
+    "contentHash": "6f8d24d813c90ada",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/oxfordshire-heritage-country/": {
+    "contentHash": "4e998fc1bcbcdaaf",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/pimlico-volcanic-texture/": {
+    "contentHash": "b73717dedacf044a",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/richmond-monolith-suite/": {
+    "contentHash": "88e85656d1f92860",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/somerset-period-manor/": {
+    "contentHash": "76e2103aa35eebfa",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/st-james-asymmetric-suite/": {
+    "contentHash": "6b8b23946e9a972c",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/westminster-integrated-jpull/": {
+    "contentHash": "cc24ab8ecc797e31",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/wimbledon-linear-urban/": {
+    "contentHash": "0b04a47e217b2f8f",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/kitchens/wimbledon-village-in-frame-shaker/": {
+    "contentHash": "275cc9f70a1d5325",
+    "lastmod": "2026-12-01"
+  },
+  "/collections/kitchens/windsor-classical-estate/": {
+    "contentHash": "34e5a489dc753aa2",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/linear-proportions/": {
+    "contentHash": "79f5e33e57818dfc",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/monolith-minimalism/": {
+    "contentHash": "0d086245fba64664",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/": {
+    "contentHash": "39c2a8d0360410c6",
+    "lastmod": "2026-12-01"
+  },
+  "/collections/pantry-larder/belgravia-pocket-hideaway-working-pantry/": {
+    "contentHash": "1f45c2bbbccf0081",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/carousel-blind-corner/": {
+    "contentHash": "f24ae28b319ac954",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/chefs-double-armoire/": {
+    "contentHash": "41aca6777c18367e",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/corner-pantry-storage/": {
+    "contentHash": "57f38b9ad82fd959",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/cotswold-artisan-glass-front-sideboard/": {
+    "contentHash": "89750891b7a23a9e",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/kensington-walk-in-larder-room-suite/": {
+    "contentHash": "7b842f0f9edefe38",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/lemans-corner-swivel/": {
+    "contentHash": "e672129052f53fa7",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/mayfair-precision-appliance-garage-cabinet/": {
+    "contentHash": "bea577279476cdc4",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/pullout-larder-tower/": {
+    "contentHash": "ada347ea3f5f6b30",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/somerset-cellar-reserve-wine-suite/": {
+    "contentHash": "f325a43a55a19839",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/tall-larder-cupboards/": {
+    "contentHash": "e6b341eebd3aedcc",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/tandem-tall-larder/": {
+    "contentHash": "ad0c788edc3d794b",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/walkin-step-pantry/": {
+    "contentHash": "e0890d5035fe2d5c",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/pantry-larder/windsor-sommelier-cocktail-armoire/": {
+    "contentHash": "bc24e78741d6f384",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/sculptural-contours/": {
+    "contentHash": "c14ad33c5d3ce993",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/signature-suites/": {
+    "contentHash": "a0a9d5a90dd40c60",
+    "lastmod": "2026-12-07"
+  },
+  "/collections/utility-laundry-housing/": {
+    "contentHash": "7dba352a87f13b4b",
+    "lastmod": "2026-12-07"
+  },
+  "/cookies/": {
+    "contentHash": "f2465732998c575c",
+    "lastmod": "2026-12-01"
+  },
+  "/enquire/": {
+    "contentHash": "c675d0c079bbbf22",
+    "lastmod": "2026-12-07"
+  },
+  "/guides/": {
+    "contentHash": "fa6da341880b360e",
+    "lastmod": "2026-12-01"
+  },
+  "/guides/bespoke-alcove-cupboards-fitted-storage-uk/": {
+    "contentHash": "52b8661d92a4b099",
+    "lastmod": "2026-12-01"
+  },
+  "/guides/bespoke-kitchen-cost-guide-uk/": {
+    "contentHash": "bb50682965c20744",
+    "lastmod": "2026-12-01"
+  },
+  "/guides/direct-workshop-delivery-uk-customs-fitting/": {
+    "contentHash": "3e90d8314a267b4a",
+    "lastmod": "2026-12-01"
+  },
+  "/image-credits/": {
+    "contentHash": "aaf6100e764398e0",
+    "lastmod": "2026-12-01"
+  },
+  "/international-delivery/": {
+    "contentHash": "ef3804971ee5fbf2",
+    "lastmod": "2026-12-07"
+  },
+  "/materials/": {
+    "contentHash": "303e90292b06967e",
+    "lastmod": "2026-12-01"
+  },
+  "/our-story/": {
+    "contentHash": "4506fedb405c33cc",
+    "lastmod": "2026-12-01"
+  },
+  "/our-team/": {
+    "contentHash": "4da69527fd223149",
+    "lastmod": "2026-12-07"
+  },
+  "/privacy/": {
+    "contentHash": "86a67884f83a5420",
+    "lastmod": "2026-12-01"
+  },
+  "/trade/": {
+    "contentHash": "ebfcbac90bc4d8d6",
+    "lastmod": "2026-12-01"
+  },
+  "/trade/europe/": {
+    "contentHash": "a344f9c5cad6b1a2",
+    "lastmod": "2026-12-07"
+  }
+}

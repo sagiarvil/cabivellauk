@@ -35,22 +35,25 @@ import DynamicWatermark from '../../components/DynamicWatermark.astro';
         Cookies are small text files placed on your device by websites you visit. They are widely used to make websites work properly, provide a secure user experience, and supply statistical information to site owners.
       </p>
 
-      <h2>Categories of Cookies We Use</h2>
+      <h2>Categories of Storage &amp; Cookies We Use</h2>
       <ul>
         <li>
-          <strong>Strictly Necessary:</strong> Essential for core website functionality, including edge routing via Cloudflare, CSRF protection, and recording your cookie preferences. These do not require consent under UK PECR.
+          <strong>Strictly Necessary Hosting &amp; Cache:</strong> Essential browser caching and service-worker offline fallback used by Firebase Hosting to serve pages reliably across the UK. These do not track users or require consent under UK PECR.
         </li>
         <li>
-          <strong>Form & Security:</strong> Used by Cloudflare Turnstile to verify that form submissions are from human visitors rather than automated spam bots.
+          <strong>Local Storage (Quote List &amp; Preferences):</strong> Stores your selected cabinetry models in your browser's local storage so you can compile an itemised UK bespoke joinery enquiry without losing your shortlist between pages.
         </li>
         <li>
-          <strong>Analytics (Optional):</strong> Measures aggregate site visits, page loading speed, and popular cabinetry categories to help us improve user experience. These are activated only upon your explicit consent.
+          <strong>Analytics (Optional):</strong> Measures aggregate site visits, page loading speed, and popular cabinetry categories only when explicitly enabled with your consent.
         </li>
       </ul>
 
       <h2>Managing Your Preferences</h2>
       <p>
-        You can change or withdraw your cookie preferences at any time by clearing your browser cache or clicking "Decline Non-Essential" on our cookie banner.
+        You can change or withdraw your cookie preferences at any time by clearing your browser cache, clicking "Decline Non-Essential" on our cookie banner, or reopening your consent settings below:
+      </p>
+      <p style="margin: 14px 0 22px;">
+        <button type="button" class="btn btn-secondary" onclick="window.dispatchEvent(new CustomEvent('cabivella:open-cookie-banner'))">Update Cookie Preferences</button>
       </p>
       <p>
         For further questions, email our team at: <a href={`mailto:${siteConfig.email}`} style="color: var(--green); font-weight: 600;">{siteConfig.email}</a>.

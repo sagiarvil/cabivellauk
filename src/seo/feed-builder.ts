@@ -1,8 +1,17 @@
 import type { SeoPageRecord } from './registry.types';
 
+function getLatestModifiedDate(pages: SeoPageRecord[]): Date {
+  const timestamps = pages
+    .filter((p) => p.indexDirective === 'index, follow')
+    .map((p) => new Date(p.modifiedAt || p.publishedAt).getTime())
+    .filter((ms) => Number.isFinite(ms));
+  if (timestamps.length === 0) return new Date('2026-12-01T12:00:00+00:00');
+  return new Date(Math.max(...timestamps));
+}
+
 export function buildRssFeed(pages: SeoPageRecord[], domain = 'cabivella.co.uk'): string {
   const origin = `https://${domain}`;
-  const now = new Date().toUTCString();
+  const latestDate = getLatestModifiedDate(pages).toUTCString();
 
   const items = pages
     .filter(p => p.indexDirective === 'index, follow')
@@ -24,7 +33,7 @@ export function buildRssFeed(pages: SeoPageRecord[], domain = 'cabivella.co.uk')
     <atom:link href="${origin}/feed.xml" rel="self" type="application/rss+xml" />
     <description>Official syndication feed for Cabivella UK made-to-measure cabinetry, kitchens, bathrooms, pantry and architectural storage suites.</description>
     <language>en-gb</language>
-    <lastBuildDate>${now}</lastBuildDate>
+    <lastBuildDate>${latestDate}</lastBuildDate>
 ${items}
   </channel>
 </rss>`;
@@ -32,7 +41,7 @@ ${items}
 
 export function buildAtomFeed(pages: SeoPageRecord[], domain = 'cabivella.co.uk'): string {
   const origin = `https://${domain}`;
-  const now = new Date().toISOString();
+  const latestIso = getLatestModifiedDate(pages).toISOString();
 
   const entries = pages
     .filter(p => p.indexDirective === 'index, follow')
@@ -53,7 +62,7 @@ export function buildAtomFeed(pages: SeoPageRecord[], domain = 'cabivella.co.uk'
   <id>${origin}/</id>
   <link href="${origin}/" />
   <link href="${origin}/atom.xml" rel="self" type="application/atom+xml" />
-  <updated>${now}</updated>
+  <updated>${latestIso}</updated>
   <subtitle>Bespoke British architectural cabinetry and joinery specifications.</subtitle>
 ${entries}
 </feed>`;
@@ -90,7 +99,7 @@ export function buildJsonFeed(pages: SeoPageRecord[], domain = 'cabivella.co.uk'
 
 export function buildMobileFeed(pages: SeoPageRecord[], domain = 'cabivella.co.uk'): string {
   const origin = `https://${domain}`;
-  const now = new Date().toUTCString();
+  const latestDate = getLatestModifiedDate(pages).toUTCString();
 
   const items = pages
     .filter(p => p.indexDirective === 'index, follow')
@@ -110,7 +119,7 @@ export function buildMobileFeed(pages: SeoPageRecord[], domain = 'cabivella.co.u
     <link>${origin}/mobile/</link>
     <description>Fast mobile and on-device ingestion endpoint for voice queries and AI search.</description>
     <language>en-gb</language>
-    <lastBuildDate>${now}</lastBuildDate>
+    <lastBuildDate>${latestDate}</lastBuildDate>
 ${items}
   </channel>
 </rss>`;

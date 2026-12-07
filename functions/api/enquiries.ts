@@ -15,17 +15,35 @@ interface Env {
   LEAD_NOTIFICATION_EMAIL?: string;
 }
 
+const CUSTOMER_TYPE_MAP: Record<string, 'homeowner' | 'trade' | 'architect' | 'interior_designer'> = {
+  homeowner: 'homeowner',
+  'homeowner / private residence': 'homeowner',
+  trade: 'trade',
+  'trade / builder': 'trade',
+  architect: 'architect',
+  interior_designer: 'interior_designer',
+  'interior designer': 'interior_designer'
+};
+
 const EnquirySchema = z.object({
   idempotencyKey: z.string().min(8).max(128).optional(),
-  customerType: z.enum(['homeowner', 'trade', 'architect', 'interior_designer']).default('homeowner'),
-  name: z.string().min(2, 'Name is required').max(100),
-  email: z.string().email('Valid email is required'),
-  phone: z.string().min(7, 'Valid phone number is required').max(30),
-  postcode: z.string().max(20).optional(),
-  collection: z.string().max(100).optional(),
-  modelId: z.string().max(100).optional(),
-  roomDimensions: z.string().max(200).optional(),
-  message: z.string().min(5, 'Please provide brief details about your project').max(2000),
+  customerType: z.string().max(80).default('homeowner').transform((val) => {
+    const normalized = CUSTOMER_TYPE_MAP[val.trim().toLowerCase()];
+    return normalized || 'homeowner';
+  }),
+  name: z.string().trim().min(2, 'Name is required').max(100),
+  email: z.string().trim().email('Valid email is required'),
+  phone: z.string().trim().min(7, 'Valid phone number is required').max(30),
+  postcode: z.string().trim().max(20).optional(),
+  collection: z.string().trim().max(100).optional(),
+  modelId: z.string().trim().max(100).optional(),
+  roomDimensions: z.string().trim().max(200).optional(),
+  finishPreference: z.string().trim().max(160).optional(),
+  deliveryTimeline: z.string().trim().max(160).optional(),
+  propertyAccess: z.string().trim().max(160).optional(),
+  swatchRequest: z.string().trim().max(160).optional(),
+  quoteCart: z.array(z.any()).max(50).optional(),
+  message: z.string().trim().min(5, 'Please provide brief details about your project').max(2000),
   marketingConsent: z.boolean().default(false),
   turnstileToken: z.string().optional(),
   sourcePath: z.string().default('/enquire/')
@@ -104,6 +122,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           return new Response(JSON.stringify({
             status: 'success',
             leadId: existing.lead_id,
+            deduplicated: true,
             message: 'Enquiry previously received and registered.'
           }), {
             status: 200,
@@ -170,8 +189,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       }
     }
 
-    // Postmark / Transactional Notification Email to barisbagirlar@gmail.com
-    const notificationEmail = env.LEAD_NOTIFICATION_EMAIL || 'barisbagirlar@gmail.com';
+    // Transactional Notification Email (defaults to official enquiries desk)
+    const notificationEmail = env.LEAD_NOTIFICATION_EMAIL || 'enquiries@cabivella.co.uk';
     if (env.POSTMARK_SERVER_TOKEN) {
       try {
         await fetch('https://api.postmarkapp.com/email', {

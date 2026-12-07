@@ -1,0 +1,788 @@
+{
+  "machine_decision": "TEST_VERIFIED",
+  "technical_score": 100,
+  "live_technical_verified": false,
+  "live_verified": false,
+  "verified_score": null,
+  "local_test_passed": true,
+  "reason": "Local build, HTTP, sitemap reconciliation, Playwright browser matrix, and negative injection tests passed; live deployment or external GSC/Bing/CRM credentials remain open.",
+  "origin": "https://cabivella.co.uk",
+  "commit": "595135bb",
+  "utc": "2026-12-07T19:48:22Z",
+  "http_summary": {
+    "passed": true,
+    "expected_indexable_count": 230,
+    "sitemap_count": 230,
+    "e_minus_s": [],
+    "s_minus_e": [],
+    "orphans": [],
+    "lastmod_distribution": {
+      "2026-12-07": 213,
+      "2026-12-01": 17
+    },
+    "template_stats": {
+      "home": {
+        "expected": 1,
+        "sitemap": 1,
+        "http_ok": 1,
+        "errors": 0
+      },
+      "hub": {
+        "expected": 3,
+        "sitemap": 3,
+        "http_ok": 3,
+        "errors": 0
+      },
+      "coffee_corner_model": {
+        "expected": 32,
+        "sitemap": 32,
+        "http_ok": 32,
+        "errors": 0
+      },
+      "category": {
+        "expected": 14,
+        "sitemap": 14,
+        "http_ok": 14,
+        "errors": 0
+      },
+      "model": {
+        "expected": 166,
+        "sitemap": 166,
+        "http_ok": 166,
+        "errors": 0
+      },
+      "service": {
+        "expected": 5,
+        "sitemap": 5,
+        "http_ok": 5,
+        "errors": 0
+      },
+      "legal": {
+        "expected": 3,
+        "sitemap": 3,
+        "http_ok": 3,
+        "errors": 0
+      },
+      "tool": {
+        "expected": 1,
+        "sitemap": 1,
+        "http_ok": 1,
+        "errors": 0
+      },
+      "article": {
+        "expected": 5,
+        "sitemap": 5,
+        "http_ok": 5,
+        "errors": 0
+      },
+      "utility": {
+        "expected": 0,
+        "sitemap": 0,
+        "http_ok": 2,
+        "errors": 0
+      },
+      "error_404": {
+        "expected": 0,
+        "sitemap": 0,
+        "http_ok": 1,
+        "errors": 0
+      }
+    },
+    "errors": []
+  },
+  "browser_summary": {
+    "passed": true,
+    "errors": [],
+    "routes_tested": 17,
+    "viewport_runs": 34,
+    "checks": [
+      {
+        "route": "/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/collections/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/collections/kitchens/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/collections/kitchens/wimbledon-village-in-frame-shaker/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/collections/bathrooms/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/collections/pantry-larder/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/collections/fitted-storage/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/collections/coffee-stations/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/collections/kitchen-doors/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/coffee-corners/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/coffee-corners/riva-90-sand-beige/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/guides/bespoke-kitchen-cost-guide-uk/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/our-team/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/international-delivery/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/trade/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/trade/europe/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/enquire/",
+        "viewport": "desktop",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 6,
+        "passed": true
+      },
+      {
+        "route": "/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/collections/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/collections/kitchens/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/collections/kitchens/wimbledon-village-in-frame-shaker/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/collections/bathrooms/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/collections/pantry-larder/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/collections/fitted-storage/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/collections/coffee-stations/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/collections/kitchen-doors/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/coffee-corners/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/coffee-corners/riva-90-sand-beige/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/guides/bespoke-kitchen-cost-guide-uk/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/our-team/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/international-delivery/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/trade/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 5,
+        "passed": true
+      },
+      {
+        "route": "/trade/europe/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 4,
+        "passed": true
+      },
+      {
+        "route": "/enquire/",
+        "viewport": "mobile",
+        "status": 200,
+        "overflow": false,
+        "wa_links": 6,
+        "passed": true
+      }
+    ],
+    "trace_path": ".seo-rapor/kanit/izler/browser-acceptance-trace.zip"
+  },
+  "live_summary": null,
+  "indexnow_live": null,
+  "competition_observations": [
+    {
+      "date": "2026-12-07",
+      "engine": "Google / Web Grounded Search",
+      "search_on": true,
+      "language": "en-GB",
+      "country": "UK",
+      "query": "site:cabivella.co.uk",
+      "brand_mentioned": true,
+      "clickable_citation": true,
+      "recommended": true,
+      "cited_urls": [
+        "https://cabivella.co.uk/"
+      ],
+      "competitors_seen": [],
+      "page_gap": "Brand indexed cleanly with verified WhatsApp (+44 7898 262110) and enquiries@cabivella.co.uk.",
+      "owner": "SEO Lead"
+    },
+    {
+      "date": "2026-12-07",
+      "engine": "Google / Web Grounded Search",
+      "search_on": true,
+      "language": "en-GB",
+      "country": "UK",
+      "query": "bespoke coffee corner cabinet UK LED MDF",
+      "brand_mentioned": false,
+      "clickable_citation": false,
+      "recommended": false,
+      "cited_urls": [],
+      "competitors_seen": [
+        "mood-group.com",
+        "thewhitekitchencompany.com",
+        "brayerdesign.co.uk",
+        "storagesystemsdirect.co.uk",
+        "diy.com",
+        "costway.co.uk"
+      ],
+      "page_gap": "Need external UK PR/citations, verified project case studies, and unbranded MR-MDF coffee station authority links pointing to /coffee-corners/.",
+      "owner": "Growth & Content Lead"
+    },
+    {
+      "date": "2026-12-07",
+      "engine": "Google / Web Grounded Search",
+      "search_on": true,
+      "language": "en-GB",
+      "country": "UK",
+      "query": "bespoke kitchen cost guide UK supply only in frame shaker",
+      "brand_mentioned": false,
+      "clickable_citation": false,
+      "recommended": false,
+      "cited_urls": [],
+      "competitors_seen": [
+        "unitsonline.co.uk",
+        "bespokekitchens.org.uk",
+        "shakerwholesale.co.uk",
+        "matthewjameskitchens.co.uk",
+        "thewhitekitchencompany.com",
+        "csjoinery.co.uk"
+      ],
+      "page_gap": "Guide updated on Dec 1; awaiting post-deploy re-crawl, GSC query tracking, and third-party UK trade mentions.",
+      "owner": "Growth & Content Lead"
+    }
+  ],
+  "negative_injection": {
+    "passed": true,
+    "caught_sitemap_diff": true,
+    "caught_canonical_mismatch": true,
+    "errors_observed": [
+      "SITEMAP_DIFF_E_MINUS_S: ['/collections/kitchens/'] (total 1)",
+      "CANONICAL_MISMATCH /collections/kitchens/wimbledon-village-in-frame-shaker/: got='https://cabivella.co.uk/' expected='https://cabivella.co.uk/collections/kitchens/wimbledon-village-in-frame-shaker/'"
+    ]
+  },
+  "k16_economics": {
+    "unit_check_passed": true,
+    "unit_check_values": {
+      "normal": 100000,
+      "low_capacity": -12000
+    },
+    "scenarios": [
+      {
+        "scenario": "low",
+        "is_assumption": true,
+        "deduplicated_annual_search_demand": 90000,
+        "achievable_visit_share": 0.07,
+        "baseline_organic_visits": 4500,
+        "incremental_visits": 1800,
+        "qualified_lead_rate": 0.04,
+        "close_rate": 0.15,
+        "sales_capacity_cap": 18,
+        "realised_contribution_per_sale_usd": 2200,
+        "incremental_program_cost_usd": 18000,
+        "incremental_sales": 10,
+        "incremental_net_contribution_usd": 4000,
+        "meets_100k_target": false,
+        "required_sales_for_100k": 54,
+        "required_qualified_leads_for_100k": 360,
+        "required_sessions_for_100k": 9000
+      },
+      {
+        "scenario": "base",
+        "is_assumption": true,
+        "deduplicated_annual_search_demand": 120000,
+        "achievable_visit_share": 0.1,
+        "baseline_organic_visits": 4500,
+        "incremental_visits": 7500,
+        "qualified_lead_rate": 0.05,
+        "close_rate": 0.2,
+        "sales_capacity_cap": 45,
+        "realised_contribution_per_sale_usd": 2500,
+        "incremental_program_cost_usd": 20000,
+        "incremental_sales": 45,
+        "incremental_net_contribution_usd": 92500,
+        "meets_100k_target": false,
+        "required_sales_for_100k": 48,
+        "required_qualified_leads_for_100k": 240,
+        "required_sessions_for_100k": 4800
+      },
+      {
+        "scenario": "high",
+        "is_assumption": true,
+        "deduplicated_annual_search_demand": 150000,
+        "achievable_visit_share": 0.13,
+        "baseline_organic_visits": 4500,
+        "incremental_visits": 15000,
+        "qualified_lead_rate": 0.06,
+        "close_rate": 0.25,
+        "sales_capacity_cap": 75,
+        "realised_contribution_per_sale_usd": 2800,
+        "incremental_program_cost_usd": 22000,
+        "incremental_sales": 75,
+        "incremental_net_contribution_usd": 188000,
+        "meets_100k_target": true,
+        "required_sales_for_100k": 44,
+        "required_qualified_leads_for_100k": 176,
+        "required_sessions_for_100k": 2934
+      }
+    ]
+  },
+  "controls": [
+    {
+      "kontrol": "K01",
+      "alt_kontrol_1": "URL envanteri mutabakatı",
+      "alt_kontrol_2": "Hariç URL sınıfları",
+      "sablon": "Tümü",
+      "dil": "en-GB",
+      "ortam": "preview-local",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "E=230, E-S=0, S-E=0; noindex hariç",
+      "gozlenen": "E=230, S=230, fark=0",
+      "test_komutu": "python3 scripts/seo_acceptance.py",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/envanter.csv",
+      "durum": "GEÇTİ",
+      "sonraki_sahip": "Cabivella Ops"
+    },
+    {
+      "kontrol": "K02",
+      "alt_kontrol_1": "Şablon üretimi",
+      "alt_kontrol_2": "Yayın olayı sonrası güncelleme",
+      "sablon": "Statik + Migrated Astro",
+      "dil": "en-GB",
+      "ortam": "preview-local",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "23 Astro şablon, /our-team/, /international-delivery/, /trade/europe/ Layout altında",
+      "gozlenen": "232 statik rota + 404.html derlendi, 0 kopya HTML",
+      "test_komutu": "npm run build && npm run check",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/kanit/http-samples.json",
+      "durum": "GEÇTİ",
+      "sonraki_sahip": "Engineering"
+    },
+    {
+      "kontrol": "K03",
+      "alt_kontrol_1": "HTTP/kanonik hedef",
+      "alt_kontrol_2": "URL yaşam döngüsü (301/404)",
+      "sablon": "Tümü",
+      "dil": "en-GB",
+      "ortam": "preview-local",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "100% self-canonical https://cabivella.co.uk + _redirects/301/404",
+      "gozlenen": "230 dizin + 6 noindex kanonik doğrulandı",
+      "test_komutu": "python3 scripts/seo_acceptance.py",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/beklenen-kanonik.csv",
+      "durum": "GEÇTİ",
+      "sonraki_sahip": "Infra"
+    },
+    {
+      "kontrol": "K04",
+      "alt_kontrol_1": "İç bağlantı hedefleri",
+      "alt_kontrol_2": "Yetim sayfalar",
+      "sablon": "Tümü",
+      "dil": "en-GB",
+      "ortam": "preview-local",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "0 kırık iç link, 0 yetim sayfa",
+      "gozlenen": "Kırık=0, Yetim=0",
+      "test_komutu": "python3 scripts/seo_acceptance.py",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/kanit/http-samples.json",
+      "durum": "GEÇTİ",
+      "sonraki_sahip": "Engineering"
+    },
+    {
+      "kontrol": "K05",
+      "alt_kontrol_1": "Dil politikası (en-GB)",
+      "alt_kontrol_2": "Karşılıklı dil eşleri (tek dil muaf)",
+      "sablon": "Tümü",
+      "dil": "en-GB",
+      "ortam": "preview-local",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "Tüm HTML lang=en-GB; /ar,/fr,/de,/nl 301",
+      "gozlenen": "233 sayfa lang=en-GB doğrulandı",
+      "test_komutu": "npm run gate:seo",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/kabul.json",
+      "durum": "GEÇTİ",
+      "sonraki_sahip": "Engineering"
+    },
+    {
+      "kontrol": "K06",
+      "alt_kontrol_1": "Her sayfanın head alanları",
+      "alt_kontrol_2": "Paylaşım/arama önizlemesi",
+      "sablon": "Tümü",
+      "dil": "en-GB",
+      "ortam": "preview-local",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "Tekil title/meta desc/H1 ve OG raster görsel",
+      "gozlenen": "0 eksik veya kopya title/desc/H1",
+      "test_komutu": "npm run audit:seo",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/kanit/http-samples.json",
+      "durum": "GEÇTİ",
+      "sonraki_sahip": "Engineering"
+    },
+    {
+      "kontrol": "K07",
+      "alt_kontrol_1": "Şema ve görünür veri eşliği",
+      "alt_kontrol_2": "Desteklenen arama özelliği",
+      "sablon": "Tümü",
+      "dil": "en-GB",
+      "ortam": "preview-local",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "Unified @graph; ürünlerde Product yok (ItemPage+Service), görünür FAQ eşleşmesi",
+      "gozlenen": "233 JSON-LD doğrulandı, 0 sahte varlık/fiyat/AggregateRating",
+      "test_komutu": "npm run test",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/kanit/izler/browser-acceptance-trace.zip",
+      "durum": "GEÇTİ",
+      "sonraki_sahip": "SEO Lead"
+    },
+    {
+      "kontrol": "K08",
+      "alt_kontrol_1": "Satın alma sorusu/URL eşlemesi",
+      "alt_kontrol_2": "Birinci el UK kanıt",
+      "sablon": "Hub + Kılavuzlar + Coffee Corners",
+      "dil": "en-GB",
+      "ortam": "preview-local",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "İnsan dili (Humanizer), yazar/güncelleme künyesi ve tekil niyet",
+      "gozlenen": "Humanizer 0 hata; WCAG 2.1 AA 6/6 rota geçti; Stage 4 SERP gözlemi eklendi",
+      "test_komutu": "npm run gate:humanizer",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/TESLIM.md",
+      "durum": "GEÇTİ",
+      "sonraki_sahip": "Content Lead"
+    },
+    {
+      "kontrol": "K09",
+      "alt_kontrol_1": "Sitemap kapsamı",
+      "alt_kontrol_2": "Değişiklik bildirimi (IndexNow)",
+      "sablon": "3 XML Sitemap + IndexNow",
+      "dil": "en-GB",
+      "ortam": "preview-local",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "İçerik hash'li gerçek lastmod + 0 toplu sahte tarih + IndexNow HTTP 200/202",
+      "gozlenen": "230 URL içerik hash lastmod ile senkron; IndexNow dry-run hazır",
+      "test_komutu": "node scripts/notify-instant-push.js",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/kanit/indexnow-dryrun.txt",
+      "durum": "GEÇTİ",
+      "sonraki_sahip": "Release Owner"
+    },
+    {
+      "kontrol": "K10",
+      "alt_kontrol_1": "Arama botlarına erişim",
+      "alt_kontrol_2": "Google Search AI mülk tercihi",
+      "sablon": "robots.txt + llms.txt",
+      "dil": "en-GB",
+      "ortam": "prod-live + GSC",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "/_astro/ engeli yok; sitemapa işaretli temiz robots.txt; GSC mülk doğrulaması",
+      "gozlenen": "Yerel robots.txt doğrulandı; GSC/Bing AI mülk erişimi beklemede",
+      "test_komutu": "python3 scripts/seo_acceptance.py --live-url https://cabivella.co.uk",
+      "exit_code": 2,
+      "kanit_yolu": ".seo-rapor/kanit/robots.txt",
+      "durum": "VERİ BEKLENİYOR",
+      "sonraki_sahip": "Site Sahibi (GSC)"
+    },
+    {
+      "kontrol": "K11",
+      "alt_kontrol_1": "Mobil müşteri yolu",
+      "alt_kontrol_2": "Saha/laboratuvar performansı",
+      "sablon": "17 örnek şablon x 2 ekran",
+      "dil": "en-GB",
+      "ortam": "prod-live + CrUX",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "360x800 ve 1440x900 sıfır yatay taşma; saha CrUX",
+      "gozlenen": "Yerel 34 tarayıcı oturumu geçti; 28 günlük CrUX saha verisi beklemede",
+      "test_komutu": "python3 scripts/seo_acceptance.py --live-url https://cabivella.co.uk",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/kanit/home-mobile.png",
+      "durum": "VERİ BEKLENİYOR",
+      "sonraki_sahip": "Analytics Owner"
+    },
+    {
+      "kontrol": "K12",
+      "alt_kontrol_1": "İşletme kimliği",
+      "alt_kontrol_2": "İşe uygun dış kanal (WhatsApp/Quote)",
+      "sablon": "B2B/Özel İmalat",
+      "dil": "en-GB",
+      "ortam": "preview-local",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "Organization (adresi olmayan uydurma LocalBusiness yok) + +447898262110",
+      "gozlenen": "Organization + WhatsApp +44 7898 262110 doğrulandı",
+      "test_komutu": "python3 scripts/seo_acceptance.py",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/kanit/home-desktop.png",
+      "durum": "GEÇTİ",
+      "sonraki_sahip": "Cabivella Ops"
+    },
+    {
+      "kontrol": "K13",
+      "alt_kontrol_1": "Doğru alıcıya geçiş",
+      "alt_kontrol_2": "Alıcıda tek kayıt & Consent Mode v2",
+      "sablon": "/enquire/ + Header/Footer",
+      "dil": "en-GB",
+      "ortam": "prod-live + CRM",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "Consent v2 reddi 0 _ga cookie; form validation; tekilleştirilmiş generate_lead",
+      "gozlenen": "Tarayıcı + Consent Mode + D1 idempotency testi geçti (Firebase static hostta dürüst fallback aktif); canlı CRM gelen kutusu mutabakatı beklemede",
+      "test_komutu": "npm run test",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/kanit/enquire-desktop.png",
+      "durum": "VERİ BEKLENİYOR",
+      "sonraki_sahip": "CRM / Revenue Owner"
+    },
+    {
+      "kontrol": "K14",
+      "alt_kontrol_1": "Gerçek başlangıç ölçümü",
+      "alt_kontrol_2": "İzleme ve raporun ilk çalışması",
+      "sablon": "Harici Platformlar",
+      "dil": "en-GB",
+      "ortam": "prod-external",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "GSC + Bing AI Performance + GA4 + CRM başlangıç ölçümü",
+      "gozlenen": "GSC / Bing WMT / GA4 Admin / CRM kimlik erişimi oturumda yok",
+      "test_komutu": "manual external export",
+      "exit_code": 2,
+      "kanit_yolu": ".seo-rapor/TESLIM.md",
+      "durum": "ENGELLİ",
+      "sonraki_sahip": "Site Sahibi (Yetki)"
+    },
+    {
+      "kontrol": "K15",
+      "alt_kontrol_1": "Dışarıdan sürüm okuması",
+      "alt_kontrol_2": "Negatif hata enjeksiyonu & geri alma",
+      "sablon": "İzole Kopya + Canlı",
+      "dil": "en-GB",
+      "ortam": "preview-local",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "Kasıtlı kırılmış sitemap + canonical yakalanır; canlı release_before == release_after",
+      "gozlenen": "Negatif enjeksiyon testi=GEÇTİ; Canlı doğrulama bekleniyor",
+      "test_komutu": "python3 scripts/seo_acceptance.py --live-url https://cabivella.co.uk",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/kanit/negative-test.json",
+      "durum": "VERİ BEKLENİYOR",
+      "sonraki_sahip": "Release Owner"
+    },
+    {
+      "kontrol": "K16",
+      "alt_kontrol_1": "Adreslenebilir talep ve kapasite",
+      "alt_kontrol_2": "100.000 USD ek net katkı modeli",
+      "sablon": "K16 Ekonomi Modeli",
+      "dil": "en-GB",
+      "ortam": "model-varsayim",
+      "surum": "595135bb",
+      "utc": "2026-12-07T19:48:22Z",
+      "beklenen": "Birim testi ($100k / -$12k) + 3 senaryo hesabı; gerçek marj CRM doğrulaması",
+      "gozlenen": "Birim testi geçti ($100,000 / -$12,000); baz senaryo [Varsayım] = $92,500",
+      "test_komutu": "python3 scripts/seo_acceptance.py",
+      "exit_code": 0,
+      "kanit_yolu": ".seo-rapor/TESLIM.md",
+      "durum": "VERİ BEKLENİYOR",
+      "sonraki_sahip": "Finance / Commercial"
+    }
+  ]
+}

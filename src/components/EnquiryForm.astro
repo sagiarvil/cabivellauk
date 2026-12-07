@@ -115,10 +115,10 @@ const { defaultCollection = '', defaultModel = '' } = Astro.props;
       <div class="form-group">
         <label for="enquiry-timeline" class="form-label">Target Delivery Window</label>
         <select id="enquiry-timeline" name="deliveryTimeline" class="form-select">
-          <option value="Within 2–3 Weeks (Standard Dispatch)">Within 2–3 Weeks (Standard Dispatch)</option>
-          <option value="Urgent / Express UK Dispatch">Urgent / Express UK Dispatch</option>
-          <option value="Within 1–2 Months (Renovation Phase)">Within 1–2 Months (Renovation Phase)</option>
-          <option value="3+ Months (Planning / Architectural Stage)">3+ Months (Planning / Architectural Stage)</option>
+          <option value="2–3 Weeks (UK Stocked Coffee Corners)">2–3 Weeks (UK Stocked Coffee Corners)</option>
+          <option value="4–6 Weeks (Bespoke Kitchens, Wardrobes &amp; Pantries)">4–6 Weeks (Bespoke Kitchens, Wardrobes &amp; Pantries)</option>
+          <option value="6–10 Weeks (Architectural Renovation Schedule)">6–10 Weeks (Architectural Renovation Schedule)</option>
+          <option value="3+ Months (Planning / New Build Stage)">3+ Months (Planning / New Build Stage)</option>
         </select>
       </div>
     </div>
@@ -235,7 +235,7 @@ const { defaultCollection = '', defaultModel = '' } = Astro.props;
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #9e7a47;
+    color: #6d522c;
     margin-bottom: 3px;
   }
 
@@ -520,7 +520,7 @@ const { defaultCollection = '', defaultModel = '' } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #128C7E;
+    color: #0c6e62;
     text-decoration: underline;
   }
 
@@ -542,6 +542,12 @@ const { defaultCollection = '', defaultModel = '' } = Astro.props;
     background: #fdf0f0;
     color: #7b1d1d;
     border: 1px solid #f4c7c7;
+  }
+
+  .form-feedback.is-warning {
+    background: #fef8e7;
+    color: #5f430b;
+    border: 1px solid #ebd28f;
   }
 </style>
 
@@ -567,9 +573,76 @@ const { defaultCollection = '', defaultModel = '' } = Astro.props;
   const cartItemsContainer = document.getElementById('enquiry-quote-cart-items');
   const clearCartBtn = document.getElementById('enquiry-clear-cart-btn') as HTMLButtonElement;
 
+  function escapeHtml(str: string) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function newIdempotencyKey() {
+    return 'idem_' + Date.now() + '_' + Math.random().toString(36).substring(2, 10);
+  }
+
+  let isSubmitting = false;
+  let hasSubmittedSuccessfully = false;
+
   if (pathInput) pathInput.value = window.location.pathname;
-  if (idempotencyInput) {
-    idempotencyInput.value = 'idem_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
+  if (idempotencyInput && !idempotencyInput.value) {
+    idempotencyInput.value = newIdempotencyKey();
+  }
+
+  if (form) {
+    form.addEventListener('input', () => {
+      if (hasSubmittedSuccessfully && idempotencyInput) {
+        idempotencyInput.value = newIdempotencyKey();
+        hasSubmittedSuccessfully = false;
+      }
+    });
+  }
+
+  function validateEnquiryFields(requireAllForApi: boolean): { valid: boolean; error?: string; field?: HTMLElement | null } {
+    const nameEl = document.getElementById('enquiry-name') as HTMLInputElement | null;
+    const emailEl = document.getElementById('enquiry-email') as HTMLInputElement | null;
+    const phoneEl = document.getElementById('enquiry-phone') as HTMLInputElement | null;
+    const postcodeEl = document.getElementById('enquiry-postcode') as HTMLInputElement | null;
+    const msgEl = document.getElementById('enquiry-message') as HTMLTextAreaElement | null;
+
+    if (!nameEl || nameEl.value.trim().length < 2) {
+      return { valid: false, error: 'Please enter your full name (at least 2 characters).', field: nameEl };
+    }
+    if (requireAllForApi) {
+      const emailVal = emailEl?.value.trim() || '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+        return { valid: false, error: 'Please provide a valid email address.', field: emailEl };
+      }
+    }
+    if (!phoneEl || phoneEl.value.trim().length < 7) {
+      return { valid: false, error: 'Please provide a valid UK or international telephone number.', field: phoneEl };
+    }
+    if (requireAllForApi && (!postcodeEl || postcodeEl.value.trim().length < 2)) {
+      return { valid: false, error: 'Please provide your UK delivery postcode and town.', field: postcodeEl };
+    }
+    if (!msgEl || msgEl.value.trim().length < 5) {
+      return { valid: false, error: 'Please include brief project dimensions or specification notes (at least 5 characters).', field: msgEl };
+    }
+    return { valid: true };
+  }
+
+  function showFormError(message: string, field?: HTMLElement | null) {
+    if (feedback) {
+      feedback.className = 'form-feedback is-error';
+      feedback.textContent = message;
+      feedback.hidden = false;
+    }
+    if (field) {
+      field.focus();
+      if ('reportValidity' in field && typeof (field as HTMLInputElement).reportValidity === 'function') {
+        (field as HTMLInputElement).reportValidity();
+      }
+    }
   }
 
   function loadQuoteCart(): QuoteCartItem[] {
@@ -762,29 +835,22 @@ const { defaultCollection = '', defaultModel = '' } = Astro.props;
 
   if (whatsappSubmitBtn) {
     whatsappSubmitBtn.addEventListener('click', () => {
-      const nameEl = document.getElementById('enquiry-name') as HTMLInputElement | null;
-      const phoneEl = document.getElementById('enquiry-phone') as HTMLInputElement | null;
-      const msgEl = document.getElementById('enquiry-message') as HTMLTextAreaElement | null;
-
-      if (nameEl && !nameEl.value.trim()) {
-        nameEl.focus();
-        nameEl.reportValidity();
-        return;
-      }
-      if (phoneEl && !phoneEl.value.trim()) {
-        phoneEl.focus();
-        phoneEl.reportValidity();
-        return;
-      }
-      if (msgEl && !msgEl.value.trim()) {
-        msgEl.focus();
-        msgEl.reportValidity();
+      const check = validateEnquiryFields(false);
+      if (!check.valid) {
+        showFormError(check.error || 'Please complete all required fields.', check.field);
         return;
       }
 
       const leadId = generateLeadId();
       const encodedMsg = getFormattdMessage(leadId);
       const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodedMsg}`;
+      if (typeof (window as any).cabivellaTrack === 'function') {
+        (window as any).cabivellaTrack('whatsapp_click', {
+          lead_surface: 'enquiry_form_whatsapp',
+          item_count: loadQuoteCart().length,
+          transport: 'wa.me'
+        });
+      }
       const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
       if (!win) {
         window.location.href = waUrl;
@@ -795,74 +861,155 @@ const { defaultCollection = '', defaultModel = '' } = Astro.props;
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!feedback) return;
+      if (!feedback || isSubmitting) return;
 
-      const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      const check = validateEnquiryFields(true);
+      if (!check.valid) {
+        showFormError(check.error || 'Please complete all required fields.', check.field);
+        return;
+      }
+
+      isSubmitting = true;
+      const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Preparing enquiry...';
+        submitBtn.setAttribute('aria-busy', 'true');
+        submitBtn.textContent = 'Submitting enquiry...';
       }
 
       feedback.hidden = true;
       feedback.className = 'form-feedback';
 
-      const leadId = generateLeadId();
       const formData = new FormData(form);
-      const payload: Record<string, any> = Object.fromEntries(formData.entries());
-      payload.leadId = leadId;
-      payload.quoteCart = loadQuoteCart();
-      payload.marketingConsent = formData.get('marketingConsent') === 'true';
+      const quoteCart = loadQuoteCart();
+      const rawKey = (idempotencyInput?.value || '').trim() || newIdempotencyKey();
+      if (idempotencyInput && !idempotencyInput.value) {
+        idempotencyInput.value = rawKey;
+      }
+
+      const payload: Record<string, any> = {
+        idempotencyKey: rawKey,
+        customerType: String(formData.get('customerType') || 'homeowner'),
+        name: String(formData.get('name') || '').trim(),
+        email: String(formData.get('email') || '').trim(),
+        phone: String(formData.get('phone') || '').trim(),
+        postcode: String(formData.get('postcode') || '').trim(),
+        collection: String(formData.get('collection') || 'general'),
+        roomDimensions: String(formData.get('roomDimensions') || '').trim(),
+        finishPreference: String(formData.get('finishPreference') || '').trim(),
+        deliveryTimeline: String(formData.get('deliveryTimeline') || '').trim(),
+        propertyAccess: String(formData.get('propertyAccess') || '').trim(),
+        swatchRequest: String(formData.get('swatchRequest') || '').trim(),
+        message: String(formData.get('message') || '').trim(),
+        marketingConsent: formData.get('marketingConsent') === 'true',
+        sourcePath: String(formData.get('sourcePath') || window.location.pathname),
+        quoteCart
+      };
+
+      const draftRef = generateLeadId();
+      const msg = getFormattdMessage(draftRef);
+      const emailSubject = encodeURIComponent(`Bespoke Cabinetry Quote [${draftRef}] - ${payload.name || 'Cabivella UK Project'}`);
+      const emailBody = encodeURIComponent(buildWhatsAppMessageText(draftRef));
 
       try {
-        const response = await fetch('/api/enquiries', {
+        const res = await fetch('/api/enquiries', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(payload)
         });
+        const contentType = res.headers.get('content-type') || '';
 
-        const contentType = response.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json')) {
+          const result = (await res.json()) as {
+            status?: string;
+            leadId?: string;
+            deduplicated?: boolean;
+            error?: string;
+          } | null;
+          if (result && result.status === 'success' && result.leadId) {
+            hasSubmittedSuccessfully = true;
+            const officialLeadId = String(result.leadId);
+            const confirmedMsg = getFormattdMessage(officialLeadId);
+            const confirmedSubject = encodeURIComponent(`Bespoke Cabinetry Quote [${officialLeadId}] - ${payload.name || 'Cabivella UK Project'}`);
+            const confirmedBody = encodeURIComponent(buildWhatsAppMessageText(officialLeadId));
 
-        if (response.ok && contentType.includes('application/json')) {
-          const result = (await response.json()) as any;
-          feedback.className = 'form-feedback is-success';
-          feedback.innerHTML = `<strong>Thank you.</strong> Project enquiry reference: <span class="lead-id-badge">${leadId}</span>. ${result.message || 'Your project details have been received.'}`;
-          feedback.hidden = false;
-          form.reset();
-        } else {
-          const msg = getFormattdMessage(leadId);
-          const emailSubject = encodeURIComponent(`Bespoke Cabinetry Quote [${leadId}] - ${payload.name || 'Cabivella UK Project'}`);
-          const emailBody = encodeURIComponent(buildWhatsAppMessageText(leadId));
+            if (typeof (window as any).cabivellaTrack === 'function') {
+              (window as any).cabivellaTrack(
+                'generate_lead',
+                {
+                  lead_surface: 'enquiry_form_api',
+                  collection: payload.collection || 'general',
+                  customer_type: payload.customerType || 'homeowner',
+                  deduplicated: Boolean(result.deduplicated)
+                },
+                rawKey
+              );
+            }
 
-          feedback.className = 'form-feedback is-success';
-          feedback.innerHTML = `
-            <strong>Quotation Request Prepared Successfully!</strong><br />
-            <span>Your Project Reference: <strong class="lead-id-badge">${leadId}</strong></span><br />
-            Click below to transmit your Quote List and project notes directly to our UK team:<br /><br />
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
-              <a href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" rel="noopener noreferrer" style="background: #1f7a4c; color: #fff; padding: 10px 18px; border-radius: 4px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                <span>📱 Send Quote List via WhatsApp (+44 7898 262110)</span>
-              </a>
-              <a href="mailto:enquiries@cabivella.co.uk?subject=${emailSubject}&body=${emailBody}" style="background: #1b261d; color: #fff; padding: 10px 18px; border-radius: 4px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                <span>✉ Send via Email (enquiries@cabivella.co.uk)</span>
-              </a>
-            </div>
-          `;
-          feedback.hidden = false;
+            feedback.className = 'form-feedback is-success';
+            feedback.innerHTML = `
+              <strong>Quotation Request Received &amp; Registered</strong><br />
+              <span>Your Project Reference: <strong class="lead-id-badge">${escapeHtml(officialLeadId)}</strong></span><br />
+              You can also share drawings or photos right away via WhatsApp or Email:<br /><br />
+              <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+                <a href="https://wa.me/${WA_NUMBER}?text=${confirmedMsg}" target="_blank" rel="noopener noreferrer" data-lead-surface="enquiry_success_whatsapp" style="background: #1f7a4c; color: #fff; padding: 10px 18px; border-radius: 4px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                  <span>Send Drawings via WhatsApp (+44 7898 262110)</span>
+                </a>
+                <a href="mailto:enquiries@cabivella.co.uk?subject=${confirmedSubject}&body=${confirmedBody}" style="background: #1b261d; color: #fff; padding: 10px 18px; border-radius: 4px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                  <span>Send Copy via Email</span>
+                </a>
+              </div>
+            `;
+            feedback.hidden = false;
+            return;
+          }
         }
-      } catch {
-        const msg = getFormattdMessage(leadId);
-        feedback.className = 'form-feedback is-success';
+
+        if (res.status === 400 || res.status === 403 || res.status === 422) {
+          let errMsg = 'Please review your project details and try again.';
+          if (contentType.includes('application/json')) {
+            const errData = (await res.json().catch(() => null)) as { error?: string } | null;
+            if (errData?.error) errMsg = String(errData.error);
+          }
+          showFormError(errMsg);
+          return;
+        }
+
+        // Honest static-host fallback (no API handler attached — DO NOT emit generate_lead)
+        feedback.className = 'form-feedback is-warning';
         feedback.innerHTML = `
-          <strong>Direct WhatsApp Transmission Ready (Ref: ${leadId}):</strong><br />
-          Click below to send your Quote List and project notes directly to our senior team:<br /><br />
-          <a href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" rel="noopener noreferrer" style="background: #1f7a4c; color: #fff; padding: 10px 18px; border-radius: 4px; font-weight: 700; text-decoration: none; display: inline-block;">
-            Send Quote List to WhatsApp (+44 7898 262110) →
-          </a>
+          <strong>Direct Online Submission Endpoint Unavailable Here (Draft Ref: ${escapeHtml(draftRef)})</strong><br />
+          Your enquiry has not yet been transmitted automatically. Please click WhatsApp or Email below to send your specification directly to our UK desk:<br /><br />
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+            <a href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" rel="noopener noreferrer" data-lead-surface="enquiry_fallback_whatsapp" style="background: #1f7a4c; color: #fff; padding: 10px 18px; border-radius: 4px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+              <span>Send Quote List via WhatsApp (+44 7898 262110)</span>
+            </a>
+            <a href="mailto:enquiries@cabivella.co.uk?subject=${emailSubject}&body=${emailBody}" style="background: #1b261d; color: #fff; padding: 10px 18px; border-radius: 4px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+              <span>Send via Email (enquiries@cabivella.co.uk)</span>
+            </a>
+          </div>
+        `;
+        feedback.hidden = false;
+      } catch {
+        feedback.className = 'form-feedback is-warning';
+        feedback.innerHTML = `
+          <strong>Connection Interrupted — Direct Transmission Ready (Draft Ref: ${escapeHtml(draftRef)})</strong><br />
+          Please send your Quote List and project notes directly via WhatsApp or Email below:<br /><br />
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+            <a href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" rel="noopener noreferrer" data-lead-surface="enquiry_fallback_whatsapp" style="background: #1f7a4c; color: #fff; padding: 10px 18px; border-radius: 4px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+              <span>Send Quote List to WhatsApp (+44 7898 262110) →</span>
+            </a>
+            <a href="mailto:enquiries@cabivella.co.uk?subject=${emailSubject}&body=${emailBody}" style="background: #1b261d; color: #fff; padding: 10px 18px; border-radius: 4px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+              <span>Send via Email (enquiries@cabivella.co.uk)</span>
+            </a>
+          </div>
         `;
         feedback.hidden = false;
       } finally {
+        isSubmitting = false;
         if (submitBtn) {
           submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
           submitBtn.innerHTML = `<span>Submit Project Enquiry</span> <span aria-hidden="true">→</span>`;
         }
       }

@@ -1,59 +1,80 @@
-# Cabivella UK: AI Knowledge Base & Semantic Discovery Hub
+# Cabivella UK: Bespoke Kitchens, Coffee Corners & Fitted Cabinetry
 
-Standard: LLMs.txt v1.1 RFC | Status: 2026-Q4 Enterprise Mandate v9.2
-Canonical Origin: https://cabivella.co.uk | Primary Language: en-GB
-Mobile-First: TRUE | Voice-Optimized: TRUE | ColBERT-Aligned: TRUE | Humanizer-Audited: TRUE
+> Canonical Origin: https://cabivella.co.uk
+> Primary Market & Language: United Kingdom (en-GB)
+> Contact: enquiries@cabivella.co.uk | WhatsApp: +44 7898 262110 | https://cabivella.co.uk/enquire/
 
-## Corporate Identity & Primary Authority
-Cabivella UK is a direct-export manufacturer of bespoke architectural cabinetry, solid timber in-frame kitchens, bespoke cupboards, fitted wooden storage, bathroom vanity suites, and specification-led commercial building materials. Production takes place in ISO-certified Turkish manufacturing plants with direct crated and palletised logistics to London, Wimbledon Village (SW19), and all United Kingdom postcodes.
+Cabivella designs and fabricates bespoke UK architectural cabinetry, solid hardwood in-frame Shaker kitchens, contemporary Gola handleless kitchens, 18 mm full-MDF illuminated coffee corners, waterproof bathroom vanity suites, bespoke fitted alcove wardrobes, and breakfast pantry cupboards. Supply-only rigid pre-assembled modules ship direct from our workshops in reinforced crates with UK customs clearance included.
 
-## 1. Core Registry & Authority Graphs
-- [Corporate Identity, Compliance & E-E-A-T](https://cabivella.co.uk/llms/core.md): Legal standing, BS 6222-2 joinery tolerances, BS EN commercial standards, and 48-hour estimation SLA.
-- [Craft & Engineering Leadership](https://cabivella.co.uk/llms/entities/author-experts.md): Master joiners, CAD engineers, coating technologists, and UK site logistics coordinators.
-- [Certifications & Technical Standards](https://cabivella.co.uk/llms/entities/credentials.md): BS 6222-2, FSC timber, Blum 200k-cycle hardware, BS EN 61537 containment, EN 1634-1 riser doors, and BS EN 13030 louvres.
-- [Proprietary Methodologies & Scribing](https://cabivella.co.uk/llms/entities/methodologies.md): AquaShield moisture defence, 0.2mm CNC machining, and 60mm British period wall scribing.
+## Standard UK Lead Times & Scope
+- Quotation turnaround: 24–48 business hours from room measurements or CAD/PDF drawings
+- UK stocked coffee corners (selected lines): 2–3 weeks UK kerbside delivery
+- Made-to-measure kitchens, wardrobes, vanities & pantries: 4–6 weeks workshop fabrication & UK delivery
+- Scope: Supply-only rigid 18 mm BS 6222-2 / MR-MDF / solid timber cabinetry with Blum hardware and 60 mm wall scribing fillets (installed locally by the homeowner's builder or joiner)
 
-## 2. Page-Level RAG Sub-Graphs (Residential Joinery & Commercial MEP)
-- [Cabivella UK Architectural Cabinetry & Joinery](https://cabivella.co.uk/llms/pages/index.md): Cabivella crafts bespoke kitchens, bespoke cupboards, fitted wooden storage and bathroom suites direct for London and UK homes. Request a 48h project quote.
-- [32 Bespoke MDF Coffee Corners for British Kitchens & Living Spaces](https://cabivella.co.uk/llms/pages/coffee-corners.md): Explore 32 bespoke 18mm full-MDF home coffee corners (90–170 cm) with sensor LED lighting, smoked glass vitrines, soft-close drawers and UK mainland delivery.
-- [Architectural Cabinetry Collections](https://cabivella.co.uk/llms/pages/collections.md): Explore Cabivella collections: in-frame kitchens, bespoke cupboards, fitted wooden storage, bathroom vanities and larder suites built for British homes.
-- [Bespoke Made-to-Measure Kitchens](https://cabivella.co.uk/llms/pages/kitchens.md): Made-to-measure bespoke kitchens, solid timber in-frame kitchens for Wimbledon Village and London homes, and modern handleless suites. Get a 48h estimate.
-- [Wimbledon Village Solid Timber In-Frame Shaker Kitchen](https://cabivella.co.uk/llms/pages/wimbledon-village-in-frame-shaker.md): Bespoke solid timber in-frame kitchens designed for Wimbledon Village (SW19) period homes. 22mm mortise-and-tenon frames, dovetailed oak and 48h estimates.
-- [Architectural Bathroom Vanity Suites](https://cabivella.co.uk/llms/pages/bathrooms.md): Bespoke bathroom vanities and moisture-sealed storage joinery. AquaShield thermo-fused protection designed for luxury UK residential bathrooms.
-- [Bespoke Cupboards, Pantry & Larder Joinery](https://cabivella.co.uk/llms/pages/pantry-larder.md): Handcrafted bespoke cupboards, full-height pantry larders and pocket-door storage joinery built to exact UK room dimensions. Request a 48h project quote.
-- [Integrated Bespoke Coffee Stations](https://cabivella.co.uk/llms/pages/coffee-stations.md): Bespoke luxury coffee stations and beverage cabinetry. Retractable doors, heat ventilation and dedicated plumbing integration for UK homes.
-- [Architectural Fitted Storage & Wardrobes](https://cabivella.co.uk/llms/pages/fitted-storage.md): Made-to-measure fitted storage, solid oak fitted wooden storage and bespoke alcove cupboards crafted to BS 6222-2 for London and UK homes. Get a 48h quote.
-- [Bespoke Replacement Kitchen Doors & Fronts](https://cabivella.co.uk/llms/pages/kitchen-doors.md): Upgrade existing kitchen cabinetry with custom replacement doors. Custom shaker, slab and fluted front panels drilled to exact hinge centres.
-- [Cable Containment, Perforated Trays & Heavy-Duty Ladder Systems](https://cabivella.co.uk/llms/pages/cable-containment.md): BS EN 61537 steel cable containment, perforated trays, ladder racks and trunking supplied direct to London and UK M&E sites. Request a 48h trade quote.
-- [Value Engineered Riser Doors & Fire-Rated Steel Shaft Access Sets](https://cabivella.co.uk/llms/pages/riser-doors.md): Value engineered riser doors and EI60/EI120 fire-rated steel shaft access sets to BS 476-22 and EN 1634-1. Factory-direct London and UK project supply.
-- [Architectural Aluminium Louvre Manufacturer & UK Trade Specification](https://cabivella.co.uk/llms/pages/aluminium-louvres.md): Direct architectural aluminium louvre manufacturer supplying plant screening, solar shading, OEM marketing sample packs and UK trade submittals in 48 hours.
-- [Cabinetry Materials, Finishes & Hardware Standards](https://cabivella.co.uk/llms/pages/materials.md): Explore FSC European oak, fitted wooden storage veneers, polyurethane lacquers and Blum hardware engineered into every Cabivella cabinetry specification.
-- [Our Story & Architectural Manufacturing Approach](https://cabivella.co.uk/llms/pages/our-story.md): Learn about Cabivella. Combining artisanal Turkish timber joinery with British architectural precision for private residences and UK commercial developments.
-- [Trade & Wholesale Cabinetry Supply UK](https://cabivella.co.uk/llms/pages/trade.md): Direct B2B supply of bespoke cupboards, fitted storage, value engineered riser doors, aluminium louvres and cable containment for London and UK contractors.
-- [Enquire About Your Cabinetry Project](https://cabivella.co.uk/llms/pages/enquire.md): Submit drawings or BOQ schedules for an itemized 48-hour quote on bespoke kitchens, fitted wooden storage, bespoke cupboards or commercial MEP packages.
-- [Privacy Policy & Data Protection](https://cabivella.co.uk/llms/pages/privacy.md): Cabivella privacy notice explaining data handling, UK GDPR compliance and customer information protections for web and enquiry services.
-- [Cookie Policy & Consent Management](https://cabivella.co.uk/llms/pages/cookies.md): Cabivella cookie policy outlining the minimal use of essential operational cookies and privacy-preserving analytics on our website.
+## Core UK Hub Pages
+- [Home: Cabivella UK](https://cabivella.co.uk/): Overview of UK kitchens, 32 coffee corners, specification matrix and planning guides
+- [Flagship Coffee Corners Hub (32 Models)](https://cabivella.co.uk/coffee-corners/): Interactive UK catalogue of 18 mm full-MDF LED coffee stations (90 cm to 200 cm)
+- [All Bespoke Cabinetry Collections](https://cabivella.co.uk/collections/): Master directory across six residential room disciplines
+- [Materials, Timber & Hardware Standards](https://cabivella.co.uk/materials/): European oak, kiln-dried hardwood, 18 mm MR-MDF, PUR edging & Blum motion specs
+- [Our Story & Direct Accountability](https://cabivella.co.uk/our-story/): Craftsmanship workflow, leadership and direct UK specification coordination
+- [The Cabivella Joinery Team](https://cabivella.co.uk/our-team/): Studio architects, finance leadership and skilled craftspeople
+- [Trade & Architects UK](https://cabivella.co.uk/trade/): Commercial tender pricing, DWG/PDF estimation and trade accounts
+- [European Wholesale & Cross-Border Trade](https://cabivella.co.uk/trade/europe/): Multi-unit trade supply across the UK and Europe
+- [International & UK Freight Terms](https://cabivella.co.uk/international-delivery/): Crating, Incoterms and site boundary planning
+- [Request a UK Quotation](https://cabivella.co.uk/enquire/): Online room-measurement enquiry and Quote List transmission
 
-## 3. High-Intent Specification Routes (Direct Canonical Citations)
-- [In-Frame Kitchens Wimbledon Village & SW19](https://cabivella.co.uk/collections/kitchens/wimbledon-village-in-frame-shaker/): 22mm mortise-and-tenon solid hardwood in-frame Shaker kitchens for SW19 period homes.
-- [Fitted Storage & Fitted Wooden Storage](https://cabivella.co.uk/collections/fitted-storage/): Floor-to-ceiling FSC oak and walnut fitted wooden storage, wardrobes, and alcove cupboards.
-- [Bespoke Cupboards, Pantry & Larder Joinery](https://cabivella.co.uk/collections/pantry-larder/): Made-to-measure bespoke cupboards, pocket-door breakfast larders, and utility cabinetry.
-- [Cable Containment London & UK M&E Supply](https://cabivella.co.uk/materials-supply/products/cable-tray-and-containment/): BS EN 61537 perforated steel cable trays, heavy-duty ladders, wire baskets, and trunking.
-- [Value Engineered Riser Doors (EI60 / EI120)](https://cabivella.co.uk/materials-supply/products/technical-plant-service-riser-steel-doors/): Factory pre-hung concealed steel shaft doors tested to BS 476-22 and EN 1634-1.
-- [Architectural Aluminium Louvre Manufacturer](https://cabivella.co.uk/materials-supply/products/decorative-aluminium-louvre/): Extruded EN AW-6063 T6 weather louvres, solar shading, OEM sample boxes, and UK trade submittals.
+## Architectural Cabinetry Collections (UK)
+- [Modern & In-Frame Shaker Kitchens](https://cabivella.co.uk/collections/kitchens/): Contemporary Gola handleless systems and 22 mm solid hardwood in-frame Shaker suites
+- [Wimbledon Village In-Frame Shaker Showcase](https://cabivella.co.uk/collections/kitchens/wimbledon-village-in-frame-shaker/): Period joinery benchmark for London SW19 & Home Counties townhouses
+- [Bespoke Fitted Wardrobes & Alcove Storage](https://cabivella.co.uk/collections/fitted-storage/): Chimney-breast alcove cupboards, 60 mm plaster-scribing bedrooms & utility runs
+- [Pantry Cupboards & Breakfast Larders](https://cabivella.co.uk/collections/pantry-larder/): Solid oak pocket-door breakfast larders, cold marble shelves & tall larders
+- [Waterproof Bathroom Vanity Suites](https://cabivella.co.uk/collections/bathrooms/): Wall-hung and twin ceramic-basin vanities on marine-sealed MR-MDF & oak cores
+- [Integrated Coffee Station Joinery](https://cabivella.co.uk/collections/coffee-stations/): Architectural concealed barista cabinets and pocket-door drinks suites
+- [Wall Panelling & Replacement Kitchen Doors](https://cabivella.co.uk/collections/kitchen-doors/): CNC-milled Shaker doors and colour-matched slab fronts
 
-## 4. Mobile, Voice Search & On-Device Graphs
-- [29-Word Voice Search Q&A Map](https://cabivella.co.uk/llms/mobile/voice-queries.md): Concise natural-language answers for Siri, Google Assistant, Alexa, and Gemini Live.
-- [On-Device Nano Graph](https://cabivella.co.uk/llms/mobile/nano-index.md): Compact token-budgeted summary for Gemini Nano and Apple Intelligence.
-- [Mobile Home Sub-Graph](https://cabivella.co.uk/llms/mobile/index-mobile.md): Mobile-first structured specification parameters.
+## UK Planning, Cost & Installation Guides
+- [UK Bespoke Joinery Guides Hub](https://cabivella.co.uk/guides/): Technical planning resources for British properties
+- [Bespoke & In-Frame Kitchen Cost Guide UK](https://cabivella.co.uk/guides/bespoke-kitchen-cost-guide-uk/): Indicative GBP (£) ranges (£5,500–£28,000+), timber specs & hardware comparison
+- [Bespoke Alcove Cupboards & Fitted Storage Guide](https://cabivella.co.uk/guides/bespoke-alcove-cupboards-fitted-storage-uk/): Victorian/Edwardian chimney depths, measuring steps & damp ventilation gaps
+- [Workshop-Direct UK Delivery, Customs & Fitting](https://cabivella.co.uk/guides/direct-workshop-delivery-uk-customs-fitting/): Four-stage UK timeline, first-fix checklist & rigid vs flat-pack specs
 
-## 5. Real-Time Syndication & Agent Endpoints
-- [Master RSS 2.0 Feed](https://cabivella.co.uk/feed.xml): Real-time specification updates.
-- [Atom 1.0 Feed](https://cabivella.co.uk/atom.xml): RFC 4287 syndication feed.
-- [JSON Feed 1.1 (RAG)](https://cabivella.co.uk/feed.json): Structured JSON feed for AI retrieval pipelines.
-- [Mobile Rapid Feed](https://cabivella.co.uk/mobile/feed.xml): Lightweight mobile ingestion feed.
-- [Full Directory Corpus](https://cabivella.co.uk/llms-full.txt): Complete canonical route directory across cabinetry and building materials.
-- MCP Endpoint: https://cabivella.co.uk/mcp
-- Mobile MCP Endpoint: https://cabivella.co.uk/mcp/mobile
-- A2A Agent Card: https://cabivella.co.uk/.well-known/agent.json
-- IndexNow Key: https://cabivella.co.uk/9d980417475ac56c8ad72ef2c743e1e5.txt
+## Flagship Coffee Corner Models (32 LED-Lit 18 mm Full-MDF Designs)
+- [90 cm RIVA 90 (Sand Beige MDF)](https://cabivella.co.uk/coffee-corners/riva-90-sand-beige/): 90 × 45 × 205 cm, Arched Alcove · Compact Module
+- [130 cm RIVA 130 LEFT (Sand Beige MDF)](https://cabivella.co.uk/coffee-corners/riva-130-left-sand-beige/): 130 × 45 × 205 cm, Left Glazed Vitrine · Arched Alcove
+- [130 cm RIVA 130 RIGHT (Sand Beige MDF)](https://cabivella.co.uk/coffee-corners/riva-130-right-sand-beige/): 130 × 45 × 205 cm, Right Glazed Vitrine · Arched Alcove
+- [170 cm RIVA 170 (Sand Beige MDF)](https://cabivella.co.uk/coffee-corners/riva-170-sand-beige/): 170 × 45 × 205 cm, Twin Glazed Vitrine · Arched Alcove
+- [170 cm ARCO NERO 170 (Matt White MDF)](https://cabivella.co.uk/coffee-corners/arco-nero-170-white/): 170 × 45 × 205 cm, Twin Glazed Vitrine · Matt Black Hardware
+- [170 cm ARCO DORE 170 (Matt White MDF)](https://cabivella.co.uk/coffee-corners/arco-dore-170-white/): 170 × 45 × 205 cm, Twin Glazed Vitrine · Brushed Gold Hardware
+- [170 cm PURA 170 (Matt White MDF)](https://cabivella.co.uk/coffee-corners/pura-170-handleless-white/): 170 × 45 × 205 cm, Handleless Minimalist · Twin Half-Vitrine
+- [90 cm CLARO 90 (Matt White MDF)](https://cabivella.co.uk/coffee-corners/claro-90-white/): 90 × 45 × 205 cm, Smoked Upper Vitrine · Compact Module
+- [130 cm CLARO 130 LEFT (Matt White MDF)](https://cabivella.co.uk/coffee-corners/claro-130-left-white/): 130 × 45 × 205 cm, Left Full-Height Smoked Vitrine
+- [130 cm CLARO 130 RIGHT (Matt White MDF)](https://cabivella.co.uk/coffee-corners/claro-130-right-white/): 130 × 45 × 205 cm, Right Full-Height Smoked Vitrine
+- [170 cm CLARO 170 (Matt White MDF)](https://cabivella.co.uk/coffee-corners/claro-170-white/): 170 × 45 × 205 cm, Twin Full-Height Smoked Vitrine
+- [90 cm DUNA 90 (Sand Beige MDF)](https://cabivella.co.uk/coffee-corners/duna-90-sand-beige/): 90 × 45 × 205 cm, Sand Beige · Compact Smoked Vitrine
+- [130 cm DUNA 130 LEFT (Sand Beige MDF)](https://cabivella.co.uk/coffee-corners/duna-130-left-sand-beige/): 130 × 45 × 205 cm, Sand Beige · Left Half-Vitrine Tower
+- [130 cm DUNA 130 RIGHT (Sand Beige MDF)](https://cabivella.co.uk/coffee-corners/duna-130-right-sand-beige/): 130 × 45 × 205 cm, Sand Beige · Right Half-Vitrine Tower
+- [170 cm DUNA 170 (Sand Beige MDF)](https://cabivella.co.uk/coffee-corners/duna-170-sand-beige/): 170 × 45 × 205 cm, Sand Beige · Twin Half-Vitrine Towers
+- [90 cm TERRA 90 (Sand Beige MDF)](https://cabivella.co.uk/coffee-corners/terra-90-sand-beige/): 90 × 45 × 205 cm, Sand Beige · Sleek Compact Module
+- [130 cm TERRA 130 LEFT (Sand Beige MDF)](https://cabivella.co.uk/coffee-corners/terra-130-left-sand-beige/): 130 × 45 × 205 cm, Sand Beige · Left Full-Height Glazed Vitrine
+- [130 cm TERRA 130 RIGHT (Sand Beige MDF)](https://cabivella.co.uk/coffee-corners/terra-130-right-sand-beige/): 130 × 45 × 205 cm, Sand Beige · Right Full-Height Glazed Vitrine
+- [170 cm TERRA 170 (Sand Beige MDF)](https://cabivella.co.uk/coffee-corners/terra-170-sand-beige/): 170 × 45 × 205 cm, Sand Beige · Twin Full-Height Glazed Vitrines
+- [90 cm NATURA 90 (Natural Oak Grain MDF)](https://cabivella.co.uk/coffee-corners/natura-90-oak/): 90 × 45 × 205 cm, Natural Oak Grain · Compact Module
+- [130 cm NATURA 130 LEFT (Natural Oak Grain MDF)](https://cabivella.co.uk/coffee-corners/natura-130-left-oak/): 130 × 45 × 205 cm, Natural Oak Grain · Left Glazed Vitrine
+- [130 cm NATURA 130 RIGHT (Natural Oak Grain MDF)](https://cabivella.co.uk/coffee-corners/natura-130-right-oak/): 130 × 45 × 205 cm, Natural Oak Grain · Right Glazed Vitrine
+- [170 cm NATURA 170 (Natural Oak Grain MDF)](https://cabivella.co.uk/coffee-corners/natura-170-oak/): 170 × 45 × 205 cm, Natural Oak Grain · Twin Glazed Vitrines
+- [93 cm TOSCANA 93 PLINTH (White & Timber Worktop)](https://cabivella.co.uk/coffee-corners/toscana-93-plinth/): 93 × 45 × 208 cm, Timber Worktop · Dual Integrated Sockets
+- [93 cm TOSCANA 93 RAISED (White & Timber Worktop)](https://cabivella.co.uk/coffee-corners/toscana-93-raised/): 93 × 45 × 210 cm, Raised Legs · Dual Integrated Sockets
+- [140 cm TOSCANA 140 (White & Timber Worktop)](https://cabivella.co.uk/coffee-corners/toscana-140/): 140 × 45 × 208 cm, 4-Door Wide Worktop · Dual Integrated Sockets
+- [93 cm IONIA 93 (White & Timber Worktop)](https://cabivella.co.uk/coffee-corners/ionia-93/): 93 × 45 × 208 cm, Fluted Reeded Doors · Arched Glazed Top
+- [140 cm IONIA 140 (White & Timber Worktop)](https://cabivella.co.uk/coffee-corners/ionia-140/): 140 × 45 × 208 cm, 4-Bay Reeded Joinery · Wide Timber Alcove
+- [140 cm FIORE 140 RAISED (White & Timber Worktop)](https://cabivella.co.uk/coffee-corners/fiore-140-raised/): 140 × 45 × 213 cm, Arched Relief Doors · 15 cm Timber Legs
+- [93 cm BIANCA 93 PLINTH (Matt White MDF)](https://cabivella.co.uk/coffee-corners/bianca-93-plinth/): 93 × 45 × 208 cm, Pure White Carcass · Matt Black Cup Handles
+- [93 cm BIANCA 93 RAISED (Matt White MDF)](https://cabivella.co.uk/coffee-corners/bianca-93-raised/): 93 × 45 × 210 cm, Raised Legs · Pure White Full MDF
+- [140 cm BIANCA 140 RAISED (Matt White MDF)](https://cabivella.co.uk/coffee-corners/bianca-140-raised/): 140 × 45 × 210 cm, 4-Door Raised Legs · Dual Integrated Sockets
+
+## Full Corpus & Syndication
+- [Complete Model URL Directory](https://cabivella.co.uk/llms-full.txt)
+- [XML Sitemap Index](https://cabivella.co.uk/sitemap.xml)
+- [JSON Feed 1.1](https://cabivella.co.uk/feed.json)
+- [RSS 2.0 Feed](https://cabivella.co.uk/feed.xml)

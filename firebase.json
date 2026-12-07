@@ -5,6 +5,7 @@
     "ignore": [
       "firebase.json",
       "**/.*",
+      ".seo-rapor/**",
       "**/node_modules/**"
     ],
     "cleanUrls": true,
@@ -40,7 +41,25 @@
         ]
       },
       {
-        "source": "/assets/**",
+        "source": "/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "**/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/_astro/**",
         "headers": [
           {
             "key": "Cache-Control",
@@ -58,16 +77,16 @@
         ]
       },
       {
-        "source": "**/*.@(js|css)",
+        "source": "/assets/js/**",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=31536000, immutable"
+            "value": "public, max-age=3600, must-revalidate"
           }
         ]
       },
       {
-        "source": "**/*.html",
+        "source": "**/sw.js",
         "headers": [
           {
             "key": "Cache-Control",
@@ -76,7 +95,33 @@
         ]
       },
       {
-        "source": "@(llms.txt|llms/**)",
+        "source": "**/*.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/llms.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/markdown; charset=utf-8"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/llms-full.txt",
         "headers": [
           {
             "key": "Content-Type",
@@ -110,7 +155,7 @@
         ]
       },
       {
-        "source": "atom.xml",
+        "source": "/atom.xml",
         "headers": [
           {
             "key": "Content-Type",
@@ -123,7 +168,7 @@
         ]
       },
       {
-        "source": "feed.json",
+        "source": "/feed.json",
         "headers": [
           {
             "key": "Content-Type",
@@ -136,7 +181,7 @@
         ]
       },
       {
-        "source": "site.webmanifest",
+        "source": "/site.webmanifest",
         "headers": [
           {
             "key": "Content-Type",
@@ -149,7 +194,7 @@
         ]
       },
       {
-        "source": "@(agent.txt|.well-known/**|mcp/**)",
+        "source": "/.well-known/**",
         "headers": [
           {
             "key": "Access-Control-Allow-Origin",
@@ -163,396 +208,124 @@
       }
     ],
     "redirects": [
-      {
-        "source": "/contact",
-        "destination": "/enquire/",
-        "type": 301
-      },
-      {
-        "source": "/contact/",
-        "destination": "/enquire/",
-        "type": 301
-      },
-      {
-        "source": "/materials-supply/contact",
-        "destination": "/enquire/",
-        "type": 301
-      },
-      {
-        "source": "/materials-supply/contact/",
-        "destination": "/enquire/",
-        "type": 301
-      },
-      {
-        "source": "/quote",
-        "destination": "/enquire/",
-        "type": 301
-      },
-      {
-        "source": "/quote/",
-        "destination": "/enquire/",
-        "type": 301
-      },
-      {
-        "source": "/products",
-        "destination": "/collections/kitchens/",
-        "type": 301
-      },
-      {
-        "source": "/products/",
-        "destination": "/collections/kitchens/",
-        "type": 301
-      },
-      {
-        "source": "/collections/coffee-stations/barnes-radiator-coffee-console-130",
-        "destination": "/collections/coffee-stations/",
-        "type": 301
-      },
-      {
-        "source": "/collections/coffee-stations/barnes-radiator-coffee-console-130/",
-        "destination": "/collections/coffee-stations/",
-        "type": 301
-      },
-      {
-        "source": "/collections/coffee-stations/chelsea-illuminated-coffee-armoire",
-        "destination": "/collections/coffee-stations/",
-        "type": 301
-      },
-      {
-        "source": "/collections/coffee-stations/chelsea-illuminated-coffee-armoire/",
-        "destination": "/collections/coffee-stations/",
-        "type": 301
-      },
-      {
-        "source": "/collections/fitted-storage/mayfair-6door-wardrobe",
-        "destination": "/collections/fitted-storage/",
-        "type": 301
-      },
-      {
-        "source": "/collections/fitted-storage/mayfair-6door-wardrobe/",
-        "destination": "/collections/fitted-storage/",
-        "type": 301
-      },
-      {
-        "source": "/pantry",
-        "destination": "/collections/pantry-larder/",
-        "type": 301
-      },
-      {
-        "source": "/pantry/",
-        "destination": "/collections/pantry-larder/",
-        "type": 301
-      },
-      {
-        "source": "/kitchens",
-        "destination": "/collections/kitchens/",
-        "type": 301
-      },
-      {
-        "source": "/kitchens/",
-        "destination": "/collections/kitchens/",
-        "type": 301
-      },
-      {
-        "source": "/bathrooms",
-        "destination": "/collections/bathrooms/",
-        "type": 301
-      },
-      {
-        "source": "/bathrooms/",
-        "destination": "/collections/bathrooms/",
-        "type": 301
-      },
-      {
-        "source": "/coffee-stations",
-        "destination": "/collections/coffee-stations/",
-        "type": 301
-      },
-      {
-        "source": "/coffee-stations/",
-        "destination": "/collections/coffee-stations/",
-        "type": 301
-      },
-      {
-        "source": "/storage",
-        "destination": "/collections/fitted-storage/",
-        "type": 301
-      },
-      {
-        "source": "/storage/",
-        "destination": "/collections/fitted-storage/",
-        "type": 301
-      },
-      {
-        "source": "/stone",
-        "destination": "/materials-supply/collections/stone/",
-        "type": 301
-      },
-      {
-        "source": "/stone/",
-        "destination": "/materials-supply/collections/stone/",
-        "type": 301
-      },
-      {
-        "source": "/stone/index.html",
-        "destination": "/materials-supply/collections/stone/",
-        "type": 301
-      },
-      {
-        "source": "/ceramics",
-        "destination": "/materials-supply/collections/ceramics/",
-        "type": 301
-      },
-      {
-        "source": "/ceramics/",
-        "destination": "/materials-supply/collections/ceramics/",
-        "type": 301
-      },
-      {
-        "source": "/ceramics/index.html",
-        "destination": "/materials-supply/collections/ceramics/",
-        "type": 301
-      },
-      {
-        "source": "/facades",
-        "destination": "/materials-supply/collections/facades/",
-        "type": 301
-      },
-      {
-        "source": "/facades/",
-        "destination": "/materials-supply/collections/facades/",
-        "type": 301
-      },
-      {
-        "source": "/facades/index.html",
-        "destination": "/materials-supply/collections/facades/",
-        "type": 301
-      },
-      {
-        "source": "/aluminium",
-        "destination": "/materials-supply/collections/aluminium/",
-        "type": 301
-      },
-      {
-        "source": "/aluminium/",
-        "destination": "/materials-supply/collections/aluminium/",
-        "type": 301
-      },
-      {
-        "source": "/aluminium/index.html",
-        "destination": "/materials-supply/collections/aluminium/",
-        "type": 301
-      },
-      {
-        "source": "/upvc",
-        "destination": "/materials-supply/collections/upvc/",
-        "type": 301
-      },
-      {
-        "source": "/upvc/",
-        "destination": "/materials-supply/collections/upvc/",
-        "type": 301
-      },
-      {
-        "source": "/upvc/index.html",
-        "destination": "/materials-supply/collections/upvc/",
-        "type": 301
-      },
-      {
-        "source": "/steel",
-        "destination": "/materials-supply/collections/steel/",
-        "type": 301
-      },
-      {
-        "source": "/steel/",
-        "destination": "/materials-supply/collections/steel/",
-        "type": 301
-      },
-      {
-        "source": "/steel/index.html",
-        "destination": "/materials-supply/collections/steel/",
-        "type": 301
-      },
-      {
-        "source": "/roofing",
-        "destination": "/materials-supply/collections/roofing/",
-        "type": 301
-      },
-      {
-        "source": "/roofing/",
-        "destination": "/materials-supply/collections/roofing/",
-        "type": 301
-      },
-      {
-        "source": "/roofing/index.html",
-        "destination": "/materials-supply/collections/roofing/",
-        "type": 301
-      },
-      {
-        "source": "/insulation",
-        "destination": "/materials-supply/collections/insulation/",
-        "type": 301
-      },
-      {
-        "source": "/insulation/",
-        "destination": "/materials-supply/collections/insulation/",
-        "type": 301
-      },
-      {
-        "source": "/insulation/index.html",
-        "destination": "/materials-supply/collections/insulation/",
-        "type": 301
-      },
-      {
-        "source": "/bathroom",
-        "destination": "/materials-supply/collections/bathroom/",
-        "type": 301
-      },
-      {
-        "source": "/bathroom/",
-        "destination": "/materials-supply/collections/bathroom/",
-        "type": 301
-      },
-      {
-        "source": "/bathroom/index.html",
-        "destination": "/materials-supply/collections/bathroom/",
-        "type": 301
-      },
-      {
-        "source": "/drainage",
-        "destination": "/materials-supply/collections/drainage/",
-        "type": 301
-      },
-      {
-        "source": "/drainage/",
-        "destination": "/materials-supply/collections/drainage/",
-        "type": 301
-      },
-      {
-        "source": "/drainage/index.html",
-        "destination": "/materials-supply/collections/drainage/",
-        "type": 301
-      },
-      {
-        "source": "/timber",
-        "destination": "/materials-supply/collections/timber/",
-        "type": 301
-      },
-      {
-        "source": "/timber/",
-        "destination": "/materials-supply/collections/timber/",
-        "type": 301
-      },
-      {
-        "source": "/timber/index.html",
-        "destination": "/materials-supply/collections/timber/",
-        "type": 301
-      },
-      {
-        "source": "/glazing",
-        "destination": "/materials-supply/collections/glazing/",
-        "type": 301
-      },
-      {
-        "source": "/glazing/",
-        "destination": "/materials-supply/collections/glazing/",
-        "type": 301
-      },
-      {
-        "source": "/glazing/index.html",
-        "destination": "/materials-supply/collections/glazing/",
-        "type": 301
-      },
-      {
-        "source": "/doors",
-        "destination": "/materials-supply/collections/doors/",
-        "type": 301
-      },
-      {
-        "source": "/doors/",
-        "destination": "/materials-supply/collections/doors/",
-        "type": 301
-      },
-      {
-        "source": "/doors/index.html",
-        "destination": "/materials-supply/collections/doors/",
-        "type": 301
-      },
-      {
-        "source": "/chemicals",
-        "destination": "/materials-supply/collections/chemicals/",
-        "type": 301
-      },
-      {
-        "source": "/chemicals/",
-        "destination": "/materials-supply/collections/chemicals/",
-        "type": 301
-      },
-      {
-        "source": "/chemicals/index.html",
-        "destination": "/materials-supply/collections/chemicals/",
-        "type": 301
-      },
-      {
-        "source": "/electrical",
-        "destination": "/materials-supply/collections/electrical/",
-        "type": 301
-      },
-      {
-        "source": "/electrical/",
-        "destination": "/materials-supply/collections/electrical/",
-        "type": 301
-      },
-      {
-        "source": "/electrical/index.html",
-        "destination": "/materials-supply/collections/electrical/",
-        "type": 301
-      },
-      {
-        "source": "/landscape",
-        "destination": "/materials-supply/collections/landscape/",
-        "type": 301
-      },
-      {
-        "source": "/landscape/",
-        "destination": "/materials-supply/collections/landscape/",
-        "type": 301
-      },
-      {
-        "source": "/landscape/index.html",
-        "destination": "/materials-supply/collections/landscape/",
-        "type": 301
-      },
-      {
-        "source": "/masonry",
-        "destination": "/materials-supply/collections/masonry/",
-        "type": 301
-      },
-      {
-        "source": "/masonry/",
-        "destination": "/materials-supply/collections/masonry/",
-        "type": 301
-      },
-      {
-        "source": "/masonry/index.html",
-        "destination": "/materials-supply/collections/masonry/",
-        "type": 301
-      },
-      {
-        "source": "/modular",
-        "destination": "/materials-supply/collections/modular/",
-        "type": 301
-      },
-      {
-        "source": "/modular/",
-        "destination": "/materials-supply/collections/modular/",
-        "type": 301
-      },
-      {
-        "source": "/modular/index.html",
-        "destination": "/materials-supply/collections/modular/",
-        "type": 301
-      }
+      { "source": "/contact", "destination": "/enquire/", "type": 301 },
+      { "source": "/contact/", "destination": "/enquire/", "type": 301 },
+      { "source": "/quote", "destination": "/enquire/", "type": 301 },
+      { "source": "/quote/", "destination": "/enquire/", "type": 301 },
+      { "source": "/products", "destination": "/collections/kitchens/", "type": 301 },
+      { "source": "/products/", "destination": "/collections/kitchens/", "type": 301 },
+      { "source": "/pantry", "destination": "/collections/pantry-larder/", "type": 301 },
+      { "source": "/pantry/", "destination": "/collections/pantry-larder/", "type": 301 },
+      { "source": "/kitchens", "destination": "/collections/kitchens/", "type": 301 },
+      { "source": "/kitchens/", "destination": "/collections/kitchens/", "type": 301 },
+      { "source": "/bathrooms", "destination": "/collections/bathrooms/", "type": 301 },
+      { "source": "/bathrooms/", "destination": "/collections/bathrooms/", "type": 301 },
+      { "source": "/coffee-stations", "destination": "/collections/coffee-stations/", "type": 301 },
+      { "source": "/coffee-stations/", "destination": "/collections/coffee-stations/", "type": 301 },
+      { "source": "/storage", "destination": "/collections/fitted-storage/", "type": 301 },
+      { "source": "/storage/", "destination": "/collections/fitted-storage/", "type": 301 },
+
+      { "source": "/ar", "destination": "/", "type": 301 },
+      { "source": "/ar/**", "destination": "/", "type": 301 },
+      { "source": "/fr", "destination": "/", "type": 301 },
+      { "source": "/fr/**", "destination": "/", "type": 301 },
+      { "source": "/de", "destination": "/", "type": 301 },
+      { "source": "/de/**", "destination": "/", "type": 301 },
+      { "source": "/nl", "destination": "/", "type": 301 },
+      { "source": "/nl/**", "destination": "/", "type": 301 },
+
+      { "source": "/mcp", "destination": "/llms.txt", "type": 301 },
+      { "source": "/mcp/**", "destination": "/llms.txt", "type": 301 },
+      { "source": "/llms/**", "destination": "/llms.txt", "type": 301 },
+      { "source": "/agent.txt", "destination": "/llms.txt", "type": 301 },
+      { "source": "/.well-known/agent.json", "destination": "/llms.txt", "type": 301 },
+
+      { "source": "/materials-supply/contact", "destination": "/enquire/", "type": 301 },
+      { "source": "/materials-supply/contact/", "destination": "/enquire/", "type": 301 },
+      { "source": "/materials-supply", "destination": "/trade/", "type": 301 },
+      { "source": "/materials-supply/**", "destination": "/trade/", "type": 301 },
+      { "source": "/stone", "destination": "/materials/", "type": 301 },
+      { "source": "/stone/**", "destination": "/materials/", "type": 301 },
+      { "source": "/ceramics", "destination": "/materials/", "type": 301 },
+      { "source": "/ceramics/**", "destination": "/materials/", "type": 301 },
+      { "source": "/timber", "destination": "/materials/", "type": 301 },
+      { "source": "/timber/**", "destination": "/materials/", "type": 301 },
+      { "source": "/doors", "destination": "/collections/kitchen-doors/", "type": 301 },
+      { "source": "/doors/**", "destination": "/collections/kitchen-doors/", "type": 301 },
+      { "source": "/bathroom", "destination": "/collections/bathrooms/", "type": 301 },
+      { "source": "/bathroom/**", "destination": "/collections/bathrooms/", "type": 301 },
+      { "source": "/facades", "destination": "/trade/", "type": 301 },
+      { "source": "/facades/**", "destination": "/trade/", "type": 301 },
+      { "source": "/aluminium", "destination": "/trade/", "type": 301 },
+      { "source": "/aluminium/**", "destination": "/trade/", "type": 301 },
+      { "source": "/upvc", "destination": "/trade/", "type": 301 },
+      { "source": "/upvc/**", "destination": "/trade/", "type": 301 },
+      { "source": "/steel", "destination": "/trade/", "type": 301 },
+      { "source": "/steel/**", "destination": "/trade/", "type": 301 },
+      { "source": "/roofing", "destination": "/trade/", "type": 301 },
+      { "source": "/roofing/**", "destination": "/trade/", "type": 301 },
+      { "source": "/insulation", "destination": "/trade/", "type": 301 },
+      { "source": "/insulation/**", "destination": "/trade/", "type": 301 },
+      { "source": "/drainage", "destination": "/trade/", "type": 301 },
+      { "source": "/drainage/**", "destination": "/trade/", "type": 301 },
+      { "source": "/glazing", "destination": "/trade/", "type": 301 },
+      { "source": "/glazing/**", "destination": "/trade/", "type": 301 },
+      { "source": "/chemicals", "destination": "/trade/", "type": 301 },
+      { "source": "/chemicals/**", "destination": "/trade/", "type": 301 },
+      { "source": "/electrical", "destination": "/trade/", "type": 301 },
+      { "source": "/electrical/**", "destination": "/trade/", "type": 301 },
+      { "source": "/landscape", "destination": "/trade/", "type": 301 },
+      { "source": "/landscape/**", "destination": "/trade/", "type": 301 },
+      { "source": "/masonry", "destination": "/trade/", "type": 301 },
+      { "source": "/masonry/**", "destination": "/trade/", "type": 301 },
+      { "source": "/modular", "destination": "/trade/", "type": 301 },
+      { "source": "/modular/**", "destination": "/trade/", "type": 301 },
+
+      { "source": "/collections/wall-hung-vanities", "destination": "/collections/bathrooms/", "type": 301 },
+      { "source": "/collections/wall-hung-vanities/**", "destination": "/collections/bathrooms/", "type": 301 },
+      { "source": "/collections/fluted-vanities", "destination": "/collections/bathrooms/", "type": 301 },
+      { "source": "/collections/fluted-vanities/**", "destination": "/collections/bathrooms/", "type": 301 },
+      { "source": "/collections/tall-bathroom-storage", "destination": "/collections/bathrooms/", "type": 301 },
+      { "source": "/collections/tall-bathroom-storage/**", "destination": "/collections/bathrooms/", "type": 301 },
+
+      { "source": "/collections/compact-kitchens", "destination": "/collections/kitchens/", "type": 301 },
+      { "source": "/collections/compact-kitchens/**", "destination": "/collections/kitchens/", "type": 301 },
+      { "source": "/collections/contemporary-kitchens", "destination": "/collections/kitchens/", "type": 301 },
+      { "source": "/collections/contemporary-kitchens/**", "destination": "/collections/kitchens/", "type": 301 },
+      { "source": "/collections/shaker-kitchens", "destination": "/collections/kitchens/", "type": 301 },
+      { "source": "/collections/shaker-kitchens/**", "destination": "/collections/kitchens/", "type": 301 },
+
+      { "source": "/collections/alcove-cupboards", "destination": "/collections/fitted-storage/", "type": 301 },
+      { "source": "/collections/alcove-cupboards/**", "destination": "/collections/fitted-storage/", "type": 301 },
+      { "source": "/collections/utility-room-cabinets", "destination": "/collections/fitted-storage/", "type": 301 },
+      { "source": "/collections/utility-room-cabinets/**", "destination": "/collections/fitted-storage/", "type": 301 },
+
+      { "source": "/collections/corner-pantry-storage", "destination": "/collections/pantry-larder/", "type": 301 },
+      { "source": "/collections/corner-pantry-storage/**", "destination": "/collections/pantry-larder/", "type": 301 },
+      { "source": "/collections/tall-larder-cupboards", "destination": "/collections/pantry-larder/", "type": 301 },
+      { "source": "/collections/tall-larder-cupboards/**", "destination": "/collections/pantry-larder/", "type": 301 },
+
+      { "source": "/collections/open-shelf-coffee-cabinets", "destination": "/collections/coffee-stations/", "type": 301 },
+      { "source": "/collections/open-shelf-coffee-cabinets/**", "destination": "/collections/coffee-stations/", "type": 301 },
+      { "source": "/collections/pocket-door-coffee-stations", "destination": "/collections/coffee-stations/", "type": 301 },
+      { "source": "/collections/pocket-door-coffee-stations/**", "destination": "/collections/coffee-stations/", "type": 301 },
+
+      { "source": "/collections/handleless-cabinet-fronts", "destination": "/collections/kitchen-doors/", "type": 301 },
+      { "source": "/collections/handleless-cabinet-fronts/**", "destination": "/collections/kitchen-doors/", "type": 301 },
+      { "source": "/collections/shaker-replacement-doors", "destination": "/collections/kitchen-doors/", "type": 301 },
+      { "source": "/collections/shaker-replacement-doors/**", "destination": "/collections/kitchen-doors/", "type": 301 },
+
+      { "source": "/collections/coffee-stations/barnes-radiator-coffee-console-130", "destination": "/collections/coffee-stations/", "type": 301 },
+      { "source": "/collections/coffee-stations/barnes-radiator-coffee-console-130/", "destination": "/collections/coffee-stations/", "type": 301 },
+      { "source": "/collections/coffee-stations/chelsea-illuminated-coffee-armoire", "destination": "/collections/coffee-stations/", "type": 301 },
+      { "source": "/collections/coffee-stations/chelsea-illuminated-coffee-armoire/", "destination": "/collections/coffee-stations/", "type": 301 },
+      { "source": "/collections/coffee-stations/caddebostan-architectural-barista-credenza", "destination": "/coffee-corners/", "type": 301 },
+      { "source": "/collections/coffee-stations/caddebostan-architectural-barista-credenza/", "destination": "/coffee-corners/", "type": 301 },
+      { "source": "/collections/coffee-stations/*-station-*", "destination": "/coffee-corners/", "type": 301 },
+
+      { "source": "/collections/fitted-storage/mayfair-6door-wardrobe", "destination": "/collections/fitted-storage/", "type": 301 },
+      { "source": "/collections/fitted-storage/mayfair-6door-wardrobe/", "destination": "/collections/fitted-storage/", "type": 301 },
+      { "source": "/collections/fitted-storage/*-master-wardrobe-*", "destination": "/collections/fitted-storage/", "type": 301 }
     ]
   }
 }

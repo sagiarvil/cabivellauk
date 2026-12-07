@@ -238,7 +238,7 @@ const { showHeadingH1 = true } = Astro.props;
   transform: translateY(-1px);
 }
 #kk-evsel-collection .ev-hero-btn-wa {
-  background: #1f8e49;
+  background: #156a35;
   color: #ffffff !important;
   font-weight: 700;
   font-size: 13.5px;
@@ -513,9 +513,9 @@ const { showHeadingH1 = true } = Astro.props;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #1f8e49;
+  background: #156a35;
   color: #ffffff !important;
-  border: 1px solid #1f8e49;
+  border: 1px solid #156a35;
   border-radius: 8px;
   padding: 14px 24px;
   font-size: 14.5px;
@@ -548,7 +548,7 @@ const { showHeadingH1 = true } = Astro.props;
   font-weight: 700;
 }
 #kk-evsel-collection .ev-floating-cart-bar a {
-  background: #25D366;
+  background: #156a35;
   color: #ffffff;
   padding: 6px 13px;
   border-radius: 999px;
@@ -630,7 +630,7 @@ const { showHeadingH1 = true } = Astro.props;
         ) : (
           <h2 id="ev-col-title" class="ev-hero-title" style="color:#ffffff!important;text-shadow:0 3px 18px rgba(0,0,0,0.85)!important">Bespoke Home Coffee Corners</h2>
         )}
-        <p class="ev-hero-sub" data-answer-capsule="true" style="color:#f6f3ec!important;text-shadow:0 2px 10px rgba(0,0,0,0.75)!important">32 architectural 18 mm full-MDF models (90–170 cm) with sensor LED vitrines, soft-close drawers &amp; direct UK delivery.</p>
+        <p class="ev-hero-sub" style="color:#f6f3ec!important;text-shadow:0 2px 10px rgba(0,0,0,0.75)!important">32 architectural 18 mm full-MDF models (90–170 cm) with sensor LED vitrines, soft-close drawers &amp; direct UK delivery.</p>
         <div class="ev-hero-chips">
           <span>32 MDF Models</span>
           <span>90 · 130 · 170 cm</span>
@@ -645,27 +645,27 @@ const { showHeadingH1 = true } = Astro.props;
     </div>
 
     <div class="ev-hero-showcase">
-      <div class="ev-hero-thumbs-bar" role="tablist" aria-label="Switch Coffee Corner Hero Scene">
-        <button type="button" class="ev-hero-thumb-btn is-active" data-hero-thumb="0" aria-label="Fluted Walnut Suite">
-          <img src="/images/coffee-stations/hero-fluted-walnut-barista-station.webp" alt="Fluted Walnut Suite" width="240" height="180" loading="eager" />
+      <div class="ev-hero-thumbs-bar" role="group" aria-label="Switch Coffee Corner Hero Scene">
+        <button type="button" class="ev-hero-thumb-btn is-active" data-hero-thumb="0">
+          <img src="/images/coffee-stations/hero-fluted-walnut-barista-station.webp" alt="" width="240" height="180" loading="eager" aria-hidden="true" />
           <span>Walnut &amp; Brass</span>
         </button>
-        <button type="button" class="ev-hero-thumb-btn" data-hero-thumb="1" aria-label="Cashmere Smoked Vitrine">
-          <img src="/assets/img/models/coffee_stations/kensington-integrated-barista_1.webp" alt="Cashmere Vitrine" width="240" height="180" loading="eager" />
+        <button type="button" class="ev-hero-thumb-btn" data-hero-thumb="1">
+          <img src="/assets/img/models/coffee_stations/kensington-integrated-barista_1.webp" alt="" width="240" height="180" loading="eager" aria-hidden="true" />
           <span>Cashmere Vitrine</span>
         </button>
-        <button type="button" class="ev-hero-thumb-btn" data-hero-thumb="2" aria-label="Sage Reeded Glass">
-          <img src="/assets/img/models/coffee_stations/chelsea-vitrine-coffee-station_1.webp" alt="Sage Reeded Glass" width="240" height="180" loading="eager" />
+        <button type="button" class="ev-hero-thumb-btn" data-hero-thumb="2">
+          <img src="/assets/img/models/coffee_stations/chelsea-vitrine-coffee-station_1.webp" alt="" width="240" height="180" loading="eager" aria-hidden="true" />
           <span>Sage &amp; Reeded</span>
         </button>
-        <button type="button" class="ev-hero-thumb-btn" data-hero-thumb="3" aria-label="Mayfair Navy Credenza">
-          <img src="/assets/img/models/coffee_stations/mayfair-architectural-credenza_1.webp" alt="Mayfair Navy Credenza" width="240" height="180" loading="eager" />
+        <button type="button" class="ev-hero-thumb-btn" data-hero-thumb="3">
+          <img src="/assets/img/models/coffee_stations/mayfair-architectural-credenza_1.webp" alt="" width="240" height="180" loading="eager" aria-hidden="true" />
           <span>Mayfair Navy</span>
         </button>
       </div>
     </div>
   </div>
-  <div class="ev-filters" id="ev-catalog-grid" data-seo-interactive="true">
+  <div class="ev-filters" id="ev-catalog-grid">
     <div>
       <label for="ev-search">Search model, dimensions or feature</label>
       <input id="ev-search" type="search" placeholder="e.g. sand beige, 90 cm, smoked glass, sockets, raised legs..."/>
@@ -1257,6 +1257,13 @@ const { showHeadingH1 = true } = Astro.props;
 
       const msg=buildMessage();
       const waUrl="https://wa.me/447898262110?text="+encodeURIComponent(msg);
+      if (typeof window.cabivellaTrack === 'function') {
+        window.cabivellaTrack('whatsapp_click', {
+          lead_surface: 'coffee_corners_quote_form',
+          item_count: quoteList.length,
+          transport: 'wa.me'
+        });
+      }
       if(fb)fb.textContent="Opening WhatsApp (+44 7898 262110) with your complete Quote List and project specification...";
       const win=window.open(waUrl,"_blank","noopener,noreferrer");
       if(!win)window.location.href=waUrl;
@@ -1286,12 +1293,4 @@ const { showHeadingH1 = true } = Astro.props;
   renderCart();
 })();
 </script>
-<div class="ev-wrap ev-seo-faq" style="margin-top:42px;padding-top:32px;border-top:1px solid var(--ev-border)">
-<h2 style="font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0 0 18px;color:var(--ev-ink)">Frequently Asked Questions About Bespoke MDF Home Coffee Corners</h2>
-<div style="display:grid;gap:12px">
-<details style="background:#fff;border:1px solid var(--ev-border);border-radius:10px;padding:16px 18px"><summary style="font-weight:600;font-size:15px;cursor:pointer;color:var(--ev-ink)">What carcass and door material is used across the 32 Home Coffee Corner models?</summary><p style="margin:10px 0 0;font-size:14.5px!important;line-height:1.6!important;color:var(--ev-sub)">Every single model in our domestic coffee corner collection is fabricated from 18 mm Grade-A full MDF carcasses and membrane or tempered glass doors—never low-density chipboard—providing superior screw retention and moisture resistance against daily espresso steam.</p></details>
-<details style="background:#fff;border:1px solid var(--ev-border);border-radius:10px;padding:16px 18px"><summary style="font-weight:600;font-size:15px;cursor:pointer;color:var(--ev-ink)">Which width should I choose for my British kitchen, utility alcove, or dining room?</summary><p style="margin:10px 0 0;font-size:14.5px!important;line-height:1.6!important;color:var(--ev-sub)">Our 90–93 cm compact modules fit neatly into Victorian and Edwardian kitchen alcoves or apartment hallways; 130–140 cm single-vitrine and wide-worktop units suit standard kitchen-diners; and 170 cm twin-vitrine consoles create a commanding architectural centrepiece in open-plan living and dining rooms.</p></details>
-<details style="background:#fff;border:1px solid var(--ev-border);border-radius:10px;padding:16px 18px"><summary style="font-weight:600;font-size:15px;cursor:pointer;color:var(--ev-ink)">Is the worktop clearance suitable for bean-to-cup espresso machines and integrated LED lighting?</summary><p style="margin:10px 0 0;font-size:14.5px!important;line-height:1.6!important;color:var(--ev-sub)">Yes. Concealed daylight LED illumination (contactless hand-wave sensor or touch sensor) is fitted as standard across our arched and glazed series, and the 56–65 cm vertical alcove clearance comfortably accommodates domestic espresso machines, grinders, pour-over stands, and boiling-water taps.</p></details>
-<details style="background:#fff;border:1px solid var(--ev-border);border-radius:10px;padding:16px 18px"><summary style="font-weight:600;font-size:15px;cursor:pointer;color:var(--ev-ink)">How are the coffee corners packaged, delivered, and installed in the UK?</summary><p style="margin:10px 0 0;font-size:14.5px!important;line-height:1.6!important;color:var(--ev-sub)">All units are exported in reinforced shock-absorbing crates directly to UK mainland postcodes with numbered assembly diagrams and pre-drilled soft-close hinge and runner fittings. You can request a direct single-unit or multi-unit trade quote via WhatsApp or our enquiry desk.</p></details>
-</div></div>
 </section>

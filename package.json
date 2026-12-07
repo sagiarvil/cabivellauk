@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "npm run feeds:generate && astro build",
+    "build": "npm run feeds:generate && astro build && tsx scripts/generate-feeds.ts --sync-dist",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
@@ -16,7 +16,7 @@
     "feeds:generate": "tsx scripts/generate-feeds.ts",
     "gate:seo": "tsx scripts/seo-ci-gate.ts",
     "gate:mobile": "tsx scripts/mobile-ci-gate.ts",
-    "gate:humanizer": "python3 scripts/humanizer_engine.py public/llms.txt && python3 scripts/humanizer_engine.py public/llms/",
+    "gate:humanizer": "python3 scripts/humanizer_engine.py public/llms.txt && python3 scripts/humanizer_engine.py public/llms-full.txt",
     "gate:all": "npm run gate:seo && npm run gate:mobile && npm run gate:humanizer",
     "push:instant": "node scripts/notify-instant-push.js"
   },

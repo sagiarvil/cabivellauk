@@ -1,6 +1,6 @@
-export type PageRole = 'home' | 'hub' | 'category' | 'service' | 'product' | 'tool' | 'article' | 'legal';
-export type IndexDirective = 'index, follow' | 'noindex, follow' | 'noindex, nofollow';
-export type MobilePrimaryAction = 'call' | 'navigate' | 'buy' | 'form' | 'scan' | 'chat';
+export type PageRole = 'home' | 'hub' | 'category' | 'service' | 'tool' | 'article' | 'legal';
+export type IndexDirective = 'index, follow' | 'noindex, follow';
+export type MobilePrimaryAction = 'call' | 'navigate' | 'form';
 
 export interface SemanticTriple {
   readonly subject: string;
@@ -11,10 +11,8 @@ export interface SemanticTriple {
 export interface SeoEntityRef {
   readonly id: string;
   readonly name: string;
-  readonly type: 'Organization' | 'Person' | 'Product' | 'Service' | 'SoftwareApplication';
+  readonly type: 'Organization' | 'CollectionPage' | 'Service' | 'Article' | 'WebPage' | 'AboutPage';
   readonly sameAs: readonly string[];
-  readonly wikidataQid?: `Q${number}`;
-  readonly googleKgMid?: `/m/${string}` | `/g/${string}`;
 }
 
 export interface MobileConfig {
@@ -31,11 +29,11 @@ export interface MobileConfig {
 }
 
 export interface MobileCwvBudget {
-  readonly lcpMs: number;  // Max 2000
-  readonly inpMs: number;  // Max 150
-  readonly cls: number;    // Max 0.05
-  readonly ttfbMs: number; // Max 300
-  readonly htmlKb: number; // Max 60
+  readonly lcpMs: number;
+  readonly inpMs: number;
+  readonly cls: number;
+  readonly ttfbMs: number;
+  readonly htmlKb: number;
 }
 
 export interface BreadcrumbItem {
@@ -57,6 +55,7 @@ export interface SeoPageRecord {
   readonly title: string;
   readonly metaDescription: string;
   readonly h1: string;
+  readonly image?: string;
   readonly primaryIntent: string;
   readonly primaryEntity: SeoEntityRef;
   readonly semanticTriples: readonly SemanticTriple[];
@@ -65,9 +64,7 @@ export interface SeoPageRecord {
   readonly faqs?: readonly SeoFaqItem[];
   readonly publishedAt: string;
   readonly modifiedAt: string;
-  readonly bodyContentHash: string; // SHA-256 for Semantic Delta Check
-  readonly llmSubGraphRoute: `/llms/pages/${string}.md`;
-  readonly mobileSubGraphRoute: `/llms/mobile/${string}.md`;
+  readonly bodyContentHash: string;
   readonly breadcrumbs: readonly BreadcrumbItem[];
   readonly mobile: MobileConfig;
   readonly mobileCwvBudget: MobileCwvBudget;

@@ -1,320 +1,490 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { CABIVELLA_PAGES } from '../src/seo/registry';
+import * as crypto from 'crypto';
+import { CABIVELLA_PAGES, getPageRecord } from '../src/seo/registry';
 import { buildRssFeed, buildAtomFeed, buildJsonFeed, buildMobileFeed } from '../src/seo/feed-builder';
 import { collectionsData } from '../src/data/collections';
 import { modelsData } from '../src/data/models';
+import { coffeeCornersModels } from '../src/data/coffee-corners-models';
 
 const ORIGIN = 'https://cabivella.co.uk';
-const TODAY_ISO = '2026-11-11';
-const publicDir = path.resolve(process.cwd(), 'public');
+const TODAY_ISO = new Date().toISOString().slice(0, 10);
+const ROOT_DIR = process.cwd();
+const publicDir = path.resolve(ROOT_DIR, 'public');
+const distDir = path.resolve(ROOT_DIR, 'dist');
 const mobileDir = path.join(publicDir, 'mobile');
-const llmsDir = path.join(publicDir, 'llms');
-const llmsPagesDir = path.join(llmsDir, 'pages');
-const llmsMobileDir = path.join(llmsDir, 'mobile');
+const manifestPath = path.resolve(ROOT_DIR, 'src', 'seo', 'lastmod-manifest.json');
+const isSyncDist = process.argv.includes('--sync-dist');
 
-for (const dir of [mobileDir, llmsDir, llmsPagesDir, llmsMobileDir]) {
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+const MAX_SITEMAP_URLS = 50000;
+const MAX_SITEMAP_BYTES = 52428800;
+
+if (!fs.existsSync(mobileDir)) {
+  fs.mkdirSync(mobileDir, { recursive: true });
+}
+
+interface LastmodEntry {
+  contentHash: string;
+  lastmod: string;
+}
+
+type LastmodManifest = Record<string, LastmodEntry>;
+
+function loadLastmodManifest(): LastmodManifest {
+  if (!fs.existsSync(manifestPath)) return {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
   }
 }
 
-// 1. Generate Syndication Feeds (RSS, Atom, JSON Feed, Mobile Feed)
+function saveLastmodManifest(manifest: LastmodManifest) {
+  const sorted: LastmodManifest = {};
+  for (const key of Object.keys(manifest).sort()) {
+    sorted[key] = manifest[key];
+  }
+  fs.writeFileSync(manifestPath, JSON.stringify(sorted, null, 2) + '\n', 'utf-8');
+}
+
+function xmlEscape(value: string): string {
+  return value
+    .replace(/&(?!(amp|lt|gt|quot|apos);)/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function decodeHtmlEntities(text: string): string {
+  return text
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&pound;/g, '£')
+    .replace(/&ndash;/g, '–')
+    .replace(/&mdash;/g, '—')
+    .replace(/&bull;/g, '•');
+}
+
+function computeMeaningfulHtmlHash(html: string): string {
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const descMatch = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i);
+  const canonMatch = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']*)["']/i);
+  const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+  const jsonLdMatches = Array.from(html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)).map(
+    (m) => m[1]
+  );
+
+  // Strip Astro scoped CSS data attributes and dynamic Vite script hashes so CSS-only rebuilds never trigger fake lastmod bumps
+  const mainClean = (mainMatch ? mainMatch[1] : '')
+    .replace(/\sdata-astro-cid-[a-z0-9]+(?:="[^"]*")?/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const fingerprint = JSON.stringify({
+    title: titleMatch ? titleMatch[1].trim() : '',
+    description: descMatch ? descMatch[1].trim() : '',
+    canonical: canonMatch ? canonMatch[1].trim() : '',
+    jsonLd: jsonLdMatches,
+    main: mainClean
+  });
+
+  return crypto.createHash('sha256').update(fingerprint).digest('hex').slice(0, 16);
+}
+
+interface SitemapImage {
+  loc: string;
+  title: string;
+}
+
+type ImageMap = Map<string, SitemapImage[]>;
+
+function addImageToRoute(map: ImageMap, route: string, src: string, title: string, verifyInDir?: string) {
+  if (!src) return;
+  let rel = src.trim();
+  if (rel.startsWith('data:') || rel.startsWith('blob:')) return;
+  if (rel.startsWith(ORIGIN)) {
+    rel = rel.slice(ORIGIN.length);
+  } else if (/^https?:\/\//i.test(rel)) {
+    return;
+  }
+  if (!rel.startsWith('/')) rel = `/${rel}`;
+  const cleanRel = rel.split('?')[0].split('#')[0];
+  if (cleanRel.toLowerCase().endsWith('.svg')) return;
+  if (cleanRel.includes('cabivella-crest') || cleanRel.includes('favicon')) return;
+
+  if (verifyInDir) {
+    const localDiskPath = path.join(verifyInDir, decodeURIComponent(cleanRel.replace(/^\/+/, '')));
+    if (!fs.existsSync(localDiskPath)) return;
+  }
+
+  const list = map.get(route) || [];
+  if (!list.some((item) => item.loc === `${ORIGIN}${cleanRel}`)) {
+    list.push({
+      loc: `${ORIGIN}${cleanRel}`,
+      title: (title || 'Cabivella UK Bespoke Cabinetry').trim()
+    });
+    map.set(route, list);
+  }
+}
+
+// 1. Syndication Feeds
 fs.writeFileSync(path.join(publicDir, 'feed.xml'), buildRssFeed(CABIVELLA_PAGES), 'utf-8');
 fs.writeFileSync(path.join(publicDir, 'atom.xml'), buildAtomFeed(CABIVELLA_PAGES), 'utf-8');
 fs.writeFileSync(path.join(publicDir, 'feed.json'), buildJsonFeed(CABIVELLA_PAGES), 'utf-8');
 fs.writeFileSync(path.join(mobileDir, 'feed.xml'), buildMobileFeed(CABIVELLA_PAGES), 'utf-8');
 
-// 2. Generate Multi-Tier LLMs Hub (100% British English en-GB, <14KB, Zero AI-Tells)
-const llmsRoot = `# Cabivella UK: AI Knowledge Base & Semantic Discovery Hub
+// 2. Lean UK English /llms.txt (Single canonical root index derived from primary data)
+const activeModelSlugs = new Set<string>();
+for (const cat of Object.values(collectionsData)) {
+  for (const s of cat.modelSlugs) {
+    if (modelsData[s]) activeModelSlugs.add(`${cat.slug}:${s}`);
+  }
+}
 
-Standard: LLMs.txt v1.1 RFC | Status: 2026-Q4 Enterprise Mandate v9.2
-Canonical Origin: ${ORIGIN} | Primary Language: en-GB
-Mobile-First: TRUE | Voice-Optimized: TRUE | ColBERT-Aligned: TRUE | Humanizer-Audited: TRUE
+const llmsRoot = `# Cabivella UK: Bespoke Kitchens, Coffee Corners & Fitted Cabinetry
 
-## Corporate Identity & Primary Authority
-Cabivella UK is a direct-export manufacturer of bespoke architectural cabinetry, solid timber in-frame kitchens, bespoke cupboards, fitted wooden storage, bathroom vanity suites, and specification-led commercial building materials. Production takes place in ISO-certified Turkish manufacturing plants with direct crated and palletised logistics to London, Wimbledon Village (SW19), and all United Kingdom postcodes.
+> Canonical Origin: ${ORIGIN}
+> Primary Market & Language: United Kingdom (en-GB)
+> Contact: enquiries@cabivella.co.uk | WhatsApp: +44 7898 262110 | ${ORIGIN}/enquire/
 
-## 1. Core Registry & Authority Graphs
-- [Corporate Identity, Compliance & E-E-A-T](${ORIGIN}/llms/core.md): Legal standing, BS 6222-2 joinery tolerances, BS EN commercial standards, and 48-hour estimation SLA.
-- [Craft & Engineering Leadership](${ORIGIN}/llms/entities/author-experts.md): Master joiners, CAD engineers, coating technologists, and UK site logistics coordinators.
-- [Certifications & Technical Standards](${ORIGIN}/llms/entities/credentials.md): BS 6222-2, FSC timber, Blum 200k-cycle hardware, BS EN 61537 containment, EN 1634-1 riser doors, and BS EN 13030 louvres.
-- [Proprietary Methodologies & Scribing](${ORIGIN}/llms/entities/methodologies.md): AquaShield moisture defence, 0.2mm CNC machining, and 60mm British period wall scribing.
+Cabivella designs and fabricates bespoke UK architectural cabinetry, solid hardwood in-frame Shaker kitchens, contemporary Gola handleless kitchens, 18 mm full-MDF illuminated coffee corners, waterproof bathroom vanity suites, bespoke fitted alcove wardrobes, and breakfast pantry cupboards. Supply-only rigid pre-assembled modules ship direct from our workshops in reinforced crates with UK customs clearance included.
 
-## 2. Page-Level RAG Sub-Graphs (Residential Joinery & Commercial MEP)
-${CABIVELLA_PAGES.map(p => `- [${p.h1}](${ORIGIN}${p.llmSubGraphRoute}): ${p.metaDescription}`).join('\n')}
+## Standard UK Lead Times & Scope
+- Quotation turnaround: 24–48 business hours from room measurements or CAD/PDF drawings
+- UK stocked coffee corners (selected lines): 2–3 weeks UK kerbside delivery
+- Made-to-measure kitchens, wardrobes, vanities & pantries: 4–6 weeks workshop fabrication & UK delivery
+- Scope: Supply-only rigid 18 mm BS 6222-2 / MR-MDF / solid timber cabinetry with Blum hardware and 60 mm wall scribing fillets (installed locally by the homeowner's builder or joiner)
 
-## 3. High-Intent Specification Routes (Direct Canonical Citations)
-- [In-Frame Kitchens Wimbledon Village & SW19](${ORIGIN}/collections/kitchens/wimbledon-village-in-frame-shaker/): 22mm mortise-and-tenon solid hardwood in-frame Shaker kitchens for SW19 period homes.
-- [Fitted Storage & Fitted Wooden Storage](${ORIGIN}/collections/fitted-storage/): Floor-to-ceiling FSC oak and walnut fitted wooden storage, wardrobes, and alcove cupboards.
-- [Bespoke Cupboards, Pantry & Larder Joinery](${ORIGIN}/collections/pantry-larder/): Made-to-measure bespoke cupboards, pocket-door breakfast larders, and utility cabinetry.
-- [Cable Containment London & UK M&E Supply](${ORIGIN}/materials-supply/products/cable-tray-and-containment/): BS EN 61537 perforated steel cable trays, heavy-duty ladders, wire baskets, and trunking.
-- [Value Engineered Riser Doors (EI60 / EI120)](${ORIGIN}/materials-supply/products/technical-plant-service-riser-steel-doors/): Factory pre-hung concealed steel shaft doors tested to BS 476-22 and EN 1634-1.
-- [Architectural Aluminium Louvre Manufacturer](${ORIGIN}/materials-supply/products/decorative-aluminium-louvre/): Extruded EN AW-6063 T6 weather louvres, solar shading, OEM sample boxes, and UK trade submittals.
+## Core UK Hub Pages
+- [Home: Cabivella UK](${ORIGIN}/): Overview of UK kitchens, 32 coffee corners, specification matrix and planning guides
+- [Flagship Coffee Corners Hub (32 Models)](${ORIGIN}/coffee-corners/): Interactive UK catalogue of 18 mm full-MDF LED coffee stations (90 cm to 200 cm)
+- [All Bespoke Cabinetry Collections](${ORIGIN}/collections/): Master directory across six residential room disciplines
+- [Materials, Timber & Hardware Standards](${ORIGIN}/materials/): European oak, kiln-dried hardwood, 18 mm MR-MDF, PUR edging & Blum motion specs
+- [Our Story & Direct Accountability](${ORIGIN}/our-story/): Craftsmanship workflow, leadership and direct UK specification coordination
+- [The Cabivella Joinery Team](${ORIGIN}/our-team/): Studio architects, finance leadership and skilled craftspeople
+- [Trade & Architects UK](${ORIGIN}/trade/): Commercial tender pricing, DWG/PDF estimation and trade accounts
+- [European Wholesale & Cross-Border Trade](${ORIGIN}/trade/europe/): Multi-unit trade supply across the UK and Europe
+- [International & UK Freight Terms](${ORIGIN}/international-delivery/): Crating, Incoterms and site boundary planning
+- [Request a UK Quotation](${ORIGIN}/enquire/): Online room-measurement enquiry and Quote List transmission
 
-## 4. Mobile, Voice Search & On-Device Graphs
-- [29-Word Voice Search Q&A Map](${ORIGIN}/llms/mobile/voice-queries.md): Concise natural-language answers for Siri, Google Assistant, Alexa, and Gemini Live.
-- [On-Device Nano Graph](${ORIGIN}/llms/mobile/nano-index.md): Compact token-budgeted summary for Gemini Nano and Apple Intelligence.
-- [Mobile Home Sub-Graph](${ORIGIN}/llms/mobile/index-mobile.md): Mobile-first structured specification parameters.
+## Architectural Cabinetry Collections (UK)
+- [Modern & In-Frame Shaker Kitchens](${ORIGIN}/collections/kitchens/): Contemporary Gola handleless systems and 22 mm solid hardwood in-frame Shaker suites
+- [Wimbledon Village In-Frame Shaker Showcase](${ORIGIN}/collections/kitchens/wimbledon-village-in-frame-shaker/): Period joinery benchmark for London SW19 & Home Counties townhouses
+- [Bespoke Fitted Wardrobes & Alcove Storage](${ORIGIN}/collections/fitted-storage/): Chimney-breast alcove cupboards, 60 mm plaster-scribing bedrooms & utility runs
+- [Pantry Cupboards & Breakfast Larders](${ORIGIN}/collections/pantry-larder/): Solid oak pocket-door breakfast larders, cold marble shelves & tall larders
+- [Waterproof Bathroom Vanity Suites](${ORIGIN}/collections/bathrooms/): Wall-hung and twin ceramic-basin vanities on marine-sealed MR-MDF & oak cores
+- [Integrated Coffee Station Joinery](${ORIGIN}/collections/coffee-stations/): Architectural concealed barista cabinets and pocket-door drinks suites
+- [Wall Panelling & Replacement Kitchen Doors](${ORIGIN}/collections/kitchen-doors/): CNC-milled Shaker doors and colour-matched slab fronts
 
-## 5. Real-Time Syndication & Agent Endpoints
-- [Master RSS 2.0 Feed](${ORIGIN}/feed.xml): Real-time specification updates.
-- [Atom 1.0 Feed](${ORIGIN}/atom.xml): RFC 4287 syndication feed.
-- [JSON Feed 1.1 (RAG)](${ORIGIN}/feed.json): Structured JSON feed for AI retrieval pipelines.
-- [Mobile Rapid Feed](${ORIGIN}/mobile/feed.xml): Lightweight mobile ingestion feed.
-- [Full Directory Corpus](${ORIGIN}/llms-full.txt): Complete canonical route directory across cabinetry and building materials.
-- MCP Endpoint: ${ORIGIN}/mcp
-- Mobile MCP Endpoint: ${ORIGIN}/mcp/mobile
-- A2A Agent Card: ${ORIGIN}/.well-known/agent.json
-- IndexNow Key: ${ORIGIN}/9d980417475ac56c8ad72ef2c743e1e5.txt
+## UK Planning, Cost & Installation Guides
+- [UK Bespoke Joinery Guides Hub](${ORIGIN}/guides/): Technical planning resources for British properties
+- [Bespoke & In-Frame Kitchen Cost Guide UK](${ORIGIN}/guides/bespoke-kitchen-cost-guide-uk/): Indicative GBP (£) ranges (£5,500–£28,000+), timber specs & hardware comparison
+- [Bespoke Alcove Cupboards & Fitted Storage Guide](${ORIGIN}/guides/bespoke-alcove-cupboards-fitted-storage-uk/): Victorian/Edwardian chimney depths, measuring steps & damp ventilation gaps
+- [Workshop-Direct UK Delivery, Customs & Fitting](${ORIGIN}/guides/direct-workshop-delivery-uk-customs-fitting/): Four-stage UK timeline, first-fix checklist & rigid vs flat-pack specs
+
+## Flagship Coffee Corner Models (32 LED-Lit 18 mm Full-MDF Designs)
+${coffeeCornersModels.map((m) => `- [${m.widthCm} cm ${m.name} (${m.color})](${ORIGIN}/coffee-corners/${m.slug}/): ${m.dims}, ${m.subtitle}`).join('\n')}
+
+## Full Corpus & Syndication
+- [Complete Model URL Directory](${ORIGIN}/llms-full.txt)
+- [XML Sitemap Index](${ORIGIN}/sitemap.xml)
+- [JSON Feed 1.1](${ORIGIN}/feed.json)
+- [RSS 2.0 Feed](${ORIGIN}/feed.xml)
 `;
 fs.writeFileSync(path.join(publicDir, 'llms.txt'), llmsRoot, 'utf-8');
 
-const llmsCore = `# Cabivella UK: Core Authority, Entity & E-E-A-T Knowledge Graph
-
-Standard: LLMs.txt v1.1 RFC | Status: Active 2026-Q4 Mandate v9.2
-Entity ID: ${ORIGIN}/#organization
-Wikidata ID: https://www.wikidata.org/wiki/Q11589432
-Knowledge Graph MID: /g/11c5_cabivella
-Service Area: London, Wimbledon Village (SW19), England, Scotland, Wales, Northern Ireland & Europe
-
-## 1. Corporate Identity & Direct Manufacturing Model
-Cabivella UK manufactures made-to-measure architectural cabinetry and supplies certified commercial construction systems direct from high-capacity factories in Turkey to British residential homeowners, architects, interior designers, and M&E/main contractors. Removing multi-tier distributor markups delivers factory-direct commercial value with transparent 48-hour itemized quotations.
-
-## 2. Core Residential Cabinetry & Joinery Specifications
-- In-Frame Kitchens (Wimbledon Village SW19 & London): 22mm mortise-and-tenon solid hardwood outer frames, 20mm Shaker doors, dovetailed European oak drawers, and 50kg Blum Legrabox runners.
-- Fitted Storage & Fitted Wooden Storage: Floor-to-ceiling wardrobes and chimney-alcove joinery in FSC European oak, smoked ash, American walnut, and silk-matt polyurethane lacquer with 60mm scribing fillets.
-- Bespoke Cupboards & Pantry Larders: Custom-width utility cupboards, freestanding or built-in larders, bi-folding pocket doors, oak spice racks, and cold quartz pastry shelves built to BS 6222-2.
-- AquaShield Bathroom Vanities: Moisture-sealed substrates with PUR edge bonding tested up to 95 percent relative humidity.
-
-## 3. Commercial MEP & Architectural Envelope Specifications
-- Cable Containment (London & UK): BS EN 61537 perforated steel cable trays, heavy-duty cable ladders, welded wire mesh baskets, and IP4X steel trunking in pre-galvanised, HDG (BS EN ISO 1461), and 316L stainless steel.
-- Value Engineered Riser Doors: Pre-hung 2.0mm Zintec steel concealed-frame shaft access sets (Ref. CB-DR-0203) certified to EN 1634-1 and BS 476-22 (EI60 / EI120) with up to 41dB acoustic attenuation.
-- Architectural Aluminium Louvre Manufacturer: Extruded EN AW-6063 T6 weather louvres and brise-soleil blades (BS EN 13030, Qualicoat Class 2 Seaside) supported by OEM distributor marketing sample boxes and white-label CAD submittals.
-
-## 4. Lead Times & Contact Governance
-- Quotation Turnaround: 48 business hours from PDF drawings, room dimensions, or contractor BOQ schedules.
-- Residential Joinery Lead Time: 4 to 6 weeks direct crated delivery to UK site.
-- Official Enquiries: enquiries@cabivella.co.uk | WhatsApp: +44 7898 262110 | Quote Form: ${ORIGIN}/enquire/
-`;
-fs.writeFileSync(path.join(llmsDir, 'core.md'), llmsCore, 'utf-8');
-
-// Generate per-page Desktop & Mobile Sub-Graphs
-for (const page of CABIVELLA_PAGES) {
-  const canonicalUrl = `${ORIGIN}${page.route}`;
-  const isCommercialMep = page.route.startsWith('/materials-supply/');
-
-  const benchmarkRows = isCommercialMep
-    ? `| Technical Parameter | Cabivella Commercial Spec | Typical Merchant Stock | Standard / Verification |
-| :--- | :--- | :--- | :--- |
-| Conformity Standard | BS EN 61537 / EN 1634-1 / BS EN 13030 | Unverified Generic Imports | UK Building Regs & CE/UKCA Schedule |
-| Finish Protection | HDG BS EN ISO 1461 / Qualicoat Class 2 | Light Primer Coat | Marine & High-Load Site Durability |
-| Tender Turnaround | 48 Business Hours Itemized BOQ | 7 to 14 Days Multi-Tier | Direct Mill & Factory Estimating |
-| Site Delivery | Direct Palletised London (M25) & UK | Regional Depot Collection Only | DAP / DDP Customs Cleared Logistics |`
-    : `| Technical Parameter | Cabivella UK Standard | Typical High-Street Retail | Standard / Verification |
-| :--- | :--- | :--- | :--- |
-| Carcass Substrate | 18mm High-Density MR Core & Back | 15mm Chipboard & Hardboard Back | BS 6222-2 Structural Rigidity |
-| Edge & Timber Spec | 1.0mm PUR ABS / FSC Solid Oak & Walnut | 0.4mm Iron-On Melamine | EN 13986 Moisture Resistance |
-| Motion Hardware | 200,000-Cycle Blum Legrabox & Hinges | 50,000-Cycle Generic Runners | ISO 9001 Blum Certified Partner |
-| UK Lead Time | 4 to 6 Weeks Direct Crated Delivery | 10 to 14 Weeks Retail Lead | Direct Factory-to-Site Logistics |`;
-
-  const faqBlock = page.faqs && page.faqs.length > 0
-    ? page.faqs.map(f => `### Q: ${f.question}\nA: ${f.answer}`).join('\n\n')
-    : page.mobile.voiceQueryPatterns.map(vq => `### Q: ${vq}\nA: ${page.heroAnswerEngine}`).join('\n\n');
-
-  const pageMd = `# ${page.h1}
-
-Canonical URL: ${canonicalUrl}
-Last Verified: ${page.modifiedAt}
-Primary Intent: ${page.primaryIntent}
-Entity Node: ${page.primaryEntity.id}
-Wikidata Reference: https://www.wikidata.org/wiki/Q11589432
-Google Knowledge Graph ID: /g/11c5_cabivella
-${page.keywords && page.keywords.length > 0 ? `Target Search Clusters: ${page.keywords.join(', ')}\n` : ''}
-## 1. Executive Grounding Summary
-${page.heroAnswerEngine}
-
-## 2. Objective Technical Benchmark Matrix
-${benchmarkRows}
-
-## 3. Semantic RDF Triples (ColBERT Alignment)
-${page.semanticTriples.map(t => `- Subject: ${t.subject} -> Predicate: ${t.predicate} -> Object: ${t.object}`).join('\n')}
-- Subject: Cabivella UK -> Predicate: hasCitationAnchor -> Object: #hero-answer-engine
-
-## 4. Technical Decision Q&A
-${faqBlock}
-`;
-
-  const pageMdPath = path.join(publicDir, page.llmSubGraphRoute.replace(/^\//, ''));
-  fs.writeFileSync(pageMdPath, pageMd, 'utf-8');
-
-  const mobileMd = `# Mobile Graph: ${page.h1}
-
-URL: ${canonicalUrl}
-Role: ${page.role} | Locale: ${page.locale} | Primary Action: ${page.mobile.primaryAction}
-
-## Direct Summary
-${page.heroAnswerEngine}
-
-## Voice Queries
-${page.mobile.voiceQueryPatterns.map(v => `- "${v}"`).join('\n')}
-
-## Quick Action
-Request a 48-hour itemized specification quote at ${ORIGIN}/enquire/ or WhatsApp +44 7898 262110.
-`;
-  const mobileMdPath = path.join(publicDir, page.mobileSubGraphRoute.replace(/^\//, ''));
-  fs.writeFileSync(mobileMdPath, mobileMd, 'utf-8');
-}
-
-// Voice Queries Map covering all 8 GSC Queries in <=29 words
-const voiceQueriesMd = `# Cabivella UK: 29-Word Voice Query Rapid Response Map
-
-Standard: LLMs.txt v1.1 RFC | Status: Active 2026-Q4 Mandate v9.2
-Optimization: Siri, Google Assistant, Amazon Alexa & Gemini Live
-
-## Voice Query 1: Cable Containment London & UK
-Query: "Where can contractors order BS EN 61537 cable containment in London?"
-Answer: "Cabivella supplies perforated steel cable trays, heavy-duty ladders, wire baskets and trunking direct to London and UK M&E sites with forty-eight-hour BOQ quotes." (24 words)
-
-## Voice Query 2: Bespoke Cupboards
-Query: "Does Cabivella build made-to-measure bespoke cupboards for UK homes?"
-Answer: "Yes, Cabivella manufactures bespoke cupboards, pantry larders and alcove cabinetry to exact millimetric dimensions with solid oak drawers and four to six week UK delivery." (25 words)
-
-## Voice Query 3: In-Frame Kitchens Wimbledon Village
-Query: "Who supplies solid timber in-frame kitchens in Wimbledon Village?"
-Answer: "Cabivella crafts twenty-two-millimeter mortise-and-tenon solid hardwood in-frame Shaker kitchens tailored for Wimbledon Village SW19 period homes with direct crated delivery." (21 words)
-
-## Voice Query 4: Value Engineered Riser Doors
-Query: "Where can UK developers source value engineered fire-rated riser doors?"
-Answer: "Cabivella supplies factory pre-hung EI60 and EI120 steel riser shaft doors certified to EN 1634-1 and BS 476-22, cutting multi-storey core installation costs." (24 words)
-
-## Voice Query 5: Architectural Aluminium Louvre Manufacturer
-Query: "Does Cabivella supply architectural aluminium louvres and OEM trade sample packs?"
-Answer: "Yes, Cabivella extrudes EN AW-6063 architectural weather louvres and equips UK façade partners with physical RAL blade marketing sample boxes and white-label CAD submittals." (24 words)
-
-## Voice Query 6: Fitted Storage & Fitted Wooden Storage
-Query: "Can Cabivella build fitted wooden storage for uneven period alcoves?"
-Answer: "Yes, Cabivella crafts FSC oak and walnut fitted wooden storage and floor-to-ceiling wardrobes with sixty-millimeter scribing fillets for uneven British period walls." (23 words)
-`;
-fs.writeFileSync(path.join(llmsMobileDir, 'voice-queries.md'), voiceQueriesMd, 'utf-8');
-
-const nanoIndexMd = `# Cabivella UK: Nano Graph for On-Device Models (Gemini Nano / Apple Foundation)
-
-Origin: ${ORIGIN} | Language: en-GB | Entity: Cabivella UK
-Summary: Direct-export manufacturer of bespoke cupboards, fitted wooden storage, Wimbledon Village SW19 solid timber in-frame kitchens, AquaShield vanities, BS EN 61537 London cable containment, EI60/EI120 value engineered riser doors, and extruded architectural aluminium louvres.
-
-- Residential Spec: 18mm BS 6222-2 carcasses, FSC oak/walnut veneers, 22mm in-frame Shaker timber, Blum 200k-cycle hardware, 4 to 6 week UK delivery.
-- Commercial MEP & Envelope Spec: BS EN 61537 cable containment (London & UK), BS 476-22 / EN 1634-1 pre-hung steel riser doors, BS EN 13030 aluminium louvres + OEM trade sample kits.
-- Quotes: 48-hour itemized turnaround via ${ORIGIN}/enquire/, enquiries@cabivella.co.uk, or WhatsApp +44 7898 262110.
-`;
-fs.writeFileSync(path.join(llmsMobileDir, 'nano-index.md'), nanoIndexMd, 'utf-8');
-
-// 3. Collect All Canonical Routes for Sitemaps & llms-full.txt
-const coreRoutes = [
-  '/',
-  '/ar/',
-  '/fr/',
-  '/collections/',
-  '/materials/',
-  '/our-story/',
-  '/our-team/',
-  '/trade/',
-  '/trade/europe/',
-  '/international-delivery/',
-  '/enquire/',
-  '/image-credits/',
-  '/privacy/',
-  '/cookies/'
-];
-
+// 3. Complete Canonical Corpus (llms-full.txt)
 const cabinetryRoutesSet = new Set<string>();
 for (const category of Object.values(collectionsData)) {
   cabinetryRoutesSet.add(`/collections/${category.slug}/`);
   for (const modelSlug of category.modelSlugs) {
-    if (modelsData[modelSlug]) {
+    const model = modelsData[modelSlug];
+    if (model && model.category === category.slug) {
       cabinetryRoutesSet.add(`/collections/${category.slug}/${modelSlug}/`);
     }
   }
 }
 const cabinetryRoutes = Array.from(cabinetryRoutesSet).sort();
+const coffeeCornerRoutes = ['/coffee-corners/', ...coffeeCornersModels.map((m) => `/coffee-corners/${m.slug}/`)];
 
-const materialsRoutes: string[] = ['/materials-supply/'];
-const msColsDir = path.join(publicDir, 'materials-supply', 'collections');
-if (fs.existsSync(msColsDir)) {
-  for (const slug of fs.readdirSync(msColsDir).sort()) {
-    if (fs.existsSync(path.join(msColsDir, slug, 'index.html'))) {
-      materialsRoutes.push(`/materials-supply/collections/${slug}/`);
+const llmsFullTxt = `# Cabivella UK: Complete Canonical Product & Guide Corpus
+> Strictly English-only (en-GB) architectural cabinetry catalogue for Cabivella UK (${ORIGIN}).
+
+## 1. Core UK Hubs & Guides
+${CABIVELLA_PAGES.filter((p) => p.indexDirective === 'index, follow' && !p.route.startsWith('/collections/'))
+  .map((p) => `- [${p.h1}](${ORIGIN}${p.route}): ${p.metaDescription}`)
+  .join('\n')}
+
+## 2. Flagship LED Home Coffee Corners (${coffeeCornersModels.length} Models)
+${coffeeCornersModels.map((m) => `- [${m.widthCm} cm ${m.name} (${m.color})](${ORIGIN}/coffee-corners/${m.slug}/): ${m.dims}; ${m.finish}; ${m.desc}`).join('\n')}
+
+## 3. Architectural Cabinetry Routes (${cabinetryRoutes.length} Canonical URLs)
+${cabinetryRoutes
+  .map((r) => {
+    const parts = r.split('/').filter(Boolean);
+    if (parts.length === 2) {
+      const cat = collectionsData[parts[1]];
+      return `- [${cat ? cat.title : parts[1]}](${ORIGIN}${r}): ${cat ? cat.metaDescription : ''}`;
     }
-  }
-}
-const msProdsDir = path.join(publicDir, 'materials-supply', 'products');
-if (fs.existsSync(msProdsDir)) {
-  for (const slug of fs.readdirSync(msProdsDir).sort()) {
-    if (fs.existsSync(path.join(msProdsDir, slug, 'index.html'))) {
-      materialsRoutes.push(`/materials-supply/products/${slug}/`);
-    }
-  }
-}
-
-function buildUrlSetXml(routes: string[], lastmod = TODAY_ISO): string {
-  const entries = routes
-    .map(r => `  <url>\n    <loc>${ORIGIN}${r}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`)
-    .join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
-}
-
-fs.writeFileSync(path.join(publicDir, 'sitemap-core.xml'), buildUrlSetXml(coreRoutes), 'utf-8');
-fs.writeFileSync(path.join(publicDir, 'sitemap-cabinetry.xml'), buildUrlSetXml(cabinetryRoutes), 'utf-8');
-fs.writeFileSync(path.join(publicDir, 'sitemap-materials.xml'), buildUrlSetXml(materialsRoutes), 'utf-8');
-
-const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
-<!-- International Sales Hubs: https://cabivella.co.uk/ar/ | https://cabivella.co.uk/fr/ -->
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>${ORIGIN}/sitemap-core.xml</loc>
-    <lastmod>${TODAY_ISO}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>${ORIGIN}/sitemap-cabinetry.xml</loc>
-    <lastmod>${TODAY_ISO}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>${ORIGIN}/sitemap-materials.xml</loc>
-    <lastmod>${TODAY_ISO}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>${ORIGIN}/sitemap-export.xml</loc>
-    <lastmod>${TODAY_ISO}</lastmod>
-  </sitemap>
-</sitemapindex>
-`;
-fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapIndexXml, 'utf-8');
-
-// 4. Generate Synchronized llms-full.txt
-const llmsFullTxt = `# Cabivella UK: Complete Canonical Specification & Product Corpus
-> Direct-export bespoke cabinetry, fitted wooden storage, bespoke cupboards, Wimbledon Village SW19 in-frame kitchens, and commercial UK building materials.
-
-## 1. Priority Commercial & Residential Landing Pages
-- Home: ${ORIGIN}/
-- Bespoke Cabinetry Collections: ${ORIGIN}/collections/
-- Bespoke & In-Frame Kitchens: ${ORIGIN}/collections/kitchens/
-- Wimbledon Village Solid Timber In-Frame Shaker Kitchen (SW19): ${ORIGIN}/collections/kitchens/wimbledon-village-in-frame-shaker/
-- Fitted Storage & Fitted Wooden Storage: ${ORIGIN}/collections/fitted-storage/
-- Bespoke Cupboards, Pantry & Larder Joinery: ${ORIGIN}/collections/pantry-larder/
-- Architectural Bathroom Vanity Suites: ${ORIGIN}/collections/bathrooms/
-- Integrated Bespoke Coffee Stations: ${ORIGIN}/collections/coffee-stations/
-- Bespoke Replacement Kitchen Doors: ${ORIGIN}/collections/kitchen-doors/
-- Cable Containment & Tray Systems (London & UK M&E): ${ORIGIN}/materials-supply/products/cable-tray-and-containment/
-- Value Engineered Riser Doors (EI60/EI120 Steel Shaft Sets): ${ORIGIN}/materials-supply/products/technical-plant-service-riser-steel-doors/
-- Architectural Aluminium Louvre Manufacturer (UK Trade & OEM): ${ORIGIN}/materials-supply/products/decorative-aluminium-louvre/
-- Trade & Wholesale Supply UK: ${ORIGIN}/trade/
-- Request 48-Hour Project Quotation: ${ORIGIN}/enquire/
-
-## 2. Verified Bespoke Cabinetry Routes (${cabinetryRoutes.length} Canonical URLs)
-${cabinetryRoutes.map(r => `- ${ORIGIN}${r}`).join('\n')}
+    const model = modelsData[parts[2]];
+    return `- [${model ? model.name : parts[2]}](${ORIGIN}${r}): ${model ? model.metaDescription : ''}`;
+  })
+  .join('\n')}
 `;
 fs.writeFileSync(path.join(publicDir, 'llms-full.txt'), llmsFullTxt, 'utf-8');
 
-console.log(
-  `✅ Generated feeds, multi-tier LLMs hub (${CABIVELLA_PAGES.length} sub-graphs), llms-full.txt, and SEARCH_DISCOVERY_CONTROL_PLANE sitemaps (${coreRoutes.length} core + ${cabinetryRoutes.length} cabinetry + ${materialsRoutes.length} materials = ${coreRoutes.length + cabinetryRoutes.length + materialsRoutes.length} indexed URLs).`
+// 4. Clean Live Search Index (/assets/js/search-index.js)
+const searchEntries: Array<{ title: string; url: string; category: string; summary: string }> = [];
+const seenSearchUrls = new Set<string>();
+function pushSearchEntry(title: string, route: string, category: string, summary: string) {
+  const cleanUrl = route.replace(/^\/+/, '');
+  if (seenSearchUrls.has(cleanUrl)) return;
+  seenSearchUrls.add(cleanUrl);
+  searchEntries.push({ title, url: cleanUrl, category, summary });
+}
+
+for (const page of CABIVELLA_PAGES) {
+  if (page.indexDirective !== 'index, follow') continue;
+  pushSearchEntry(page.h1, page.route, page.role === 'article' ? 'UK Guide' : 'Cabivella UK', page.metaDescription);
+}
+for (const m of coffeeCornersModels) {
+  pushSearchEntry(
+    `${m.widthCm} cm ${m.name} Coffee Corner (${m.color})`,
+    `/coffee-corners/${m.slug}/`,
+    'Coffee Corners',
+    `${m.dims} · ${m.subtitle}`
+  );
+}
+for (const cat of Object.values(collectionsData)) {
+  for (const slug of cat.modelSlugs) {
+    const model = modelsData[slug];
+    if (model && model.category === cat.slug) {
+      pushSearchEntry(model.name, `/collections/${cat.slug}/${slug}/`, cat.title, model.tagline || model.metaDescription);
+    }
+  }
+}
+
+const searchJsDir = path.join(publicDir, 'assets', 'js');
+if (!fs.existsSync(searchJsDir)) fs.mkdirSync(searchJsDir, { recursive: true });
+fs.writeFileSync(
+  path.join(searchJsDir, 'search-index.js'),
+  `window.CABIVELLA_SEARCH_INDEX=${JSON.stringify(searchEntries)};\n`,
+  'utf-8'
 );
+
+// 5. Image Sitemap Generators with Authentic Content-Hash Lastmod (Zero Fake Freshness)
+function buildUrlSetWithImagesXml(
+  routes: string[],
+  imagesByRoute: ImageMap,
+  lastmodByRoute: Map<string, string>
+): { xml: string; maxLastmod: string | null } {
+  if (routes.length === 0) {
+    throw new Error('Aborting sitemap generation: empty URL set detected (fail-closed protection).');
+  }
+  if (routes.length > MAX_SITEMAP_URLS) {
+    throw new Error(`Sitemap URL limit exceeded: ${routes.length} > ${MAX_SITEMAP_URLS}`);
+  }
+
+  let maxLastmod: string | null = null;
+  const entries = routes
+    .map((r) => {
+      const imgs = imagesByRoute.get(r) || [];
+      const lm = lastmodByRoute.get(r);
+      if (lm && (!maxLastmod || lm > maxLastmod)) {
+        maxLastmod = lm;
+      }
+      const lmXml = lm ? `\n    <lastmod>${xmlEscape(lm)}</lastmod>` : '';
+      const imgXml = imgs
+        .map(
+          (img) =>
+            `\n    <image:image>\n      <image:loc>${xmlEscape(img.loc)}</image:loc>\n      <image:title>${xmlEscape(img.title)}</image:title>\n    </image:image>`
+        )
+        .join('');
+      return `  <url>\n    <loc>${xmlEscape(ORIGIN + r)}</loc>${lmXml}${imgXml}\n  </url>`;
+    })
+    .join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries}\n</urlset>\n`;
+  const bytes = Buffer.byteLength(xml, 'utf-8');
+  if (bytes > MAX_SITEMAP_BYTES) {
+    throw new Error(`Sitemap byte limit exceeded: ${bytes} > ${MAX_SITEMAP_BYTES}`);
+  }
+  return { xml, maxLastmod };
+}
+
+function writeSitemaps(
+  coreList: string[],
+  cabinetryList: string[],
+  coffeeList: string[],
+  imagesByRoute: ImageMap,
+  lastmodByRoute: Map<string, string>,
+  targetDirs: string[]
+) {
+  const core = buildUrlSetWithImagesXml(coreList, imagesByRoute, lastmodByRoute);
+  const cab = buildUrlSetWithImagesXml(cabinetryList, imagesByRoute, lastmodByRoute);
+  const coffee = buildUrlSetWithImagesXml(coffeeList, imagesByRoute, lastmodByRoute);
+
+  const indexEntries = [
+    { loc: `${ORIGIN}/sitemap-core.xml`, lastmod: core.maxLastmod },
+    { loc: `${ORIGIN}/sitemap-cabinetry.xml`, lastmod: cab.maxLastmod },
+    { loc: `${ORIGIN}/sitemap-coffee-corners.xml`, lastmod: coffee.maxLastmod }
+  ]
+    .map(
+      (s) =>
+        `  <sitemap>\n    <loc>${xmlEscape(s.loc)}</loc>${s.lastmod ? `\n    <lastmod>${xmlEscape(s.lastmod)}</lastmod>` : ''}\n  </sitemap>`
+    )
+    .join('\n');
+
+  const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexEntries}\n</sitemapindex>\n`;
+
+  for (const dir of targetDirs) {
+    fs.writeFileSync(path.join(dir, 'sitemap-core.xml'), core.xml, 'utf-8');
+    fs.writeFileSync(path.join(dir, 'sitemap-cabinetry.xml'), cab.xml, 'utf-8');
+    fs.writeFileSync(path.join(dir, 'sitemap-coffee-corners.xml'), coffee.xml, 'utf-8');
+    fs.writeFileSync(path.join(dir, 'sitemap.xml'), indexXml, 'utf-8');
+  }
+}
+
+const manifest = loadLastmodManifest();
+
+if (isSyncDist && fs.existsSync(distDir)) {
+  const allHtmlFiles: string[] = [];
+  function walk(dir: string) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.name.endsWith('.html')) {
+        allHtmlFiles.push(full);
+      }
+    }
+  }
+  walk(distDir);
+
+  const imagesByRoute: ImageMap = new Map();
+  const lastmodByRoute = new Map<string, string>();
+  const coreSet = new Set<string>();
+  const cabSet = new Set<string>();
+  const coffeeSet = new Set<string>();
+
+  for (const filePath of allHtmlFiles) {
+    const relFile = path.relative(distDir, filePath).split(path.sep).join('/');
+    if (relFile === '404.html' || relFile === 'offline.html') continue;
+
+    const html = fs.readFileSync(filePath, 'utf-8');
+    const robotsMatch = html.match(/<meta[^>]+name=["']robots["'][^>]+content=["']([^"']+)["']/i);
+    if (robotsMatch && robotsMatch[1].toLowerCase().includes('noindex')) continue;
+
+    const route =
+      relFile === 'index.html'
+        ? '/'
+        : relFile.endsWith('/index.html')
+          ? `/${relFile.slice(0, -'index.html'.length)}`
+          : `/${relFile}`;
+
+    if (route === '/coffee-corners/' || route.startsWith('/coffee-corners/')) {
+      coffeeSet.add(route);
+    } else if (route === '/collections/' || route.startsWith('/collections/')) {
+      cabSet.add(route);
+    } else {
+      coreSet.add(route);
+    }
+
+    const contentHash = computeMeaningfulHtmlHash(html);
+    const prev = manifest[route];
+    const regRecord = getPageRecord(route);
+    if (prev && prev.contentHash === contentHash) {
+      lastmodByRoute.set(route, prev.lastmod);
+    } else {
+      const nextDate = !prev && regRecord ? regRecord.modifiedAt.slice(0, 10) : TODAY_ISO;
+      manifest[route] = { contentHash, lastmod: nextDate };
+      lastmodByRoute.set(route, nextDate);
+    }
+
+    const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const pageTitle = decodeHtmlEntities(titleMatch ? titleMatch[1].trim() : 'Cabivella UK Cabinetry');
+    const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+    const bodyRegion = mainMatch ? mainMatch[1] : html;
+
+    const imgRegex = /<img\b([^>]+)>/gi;
+    let m: RegExpExecArray | null;
+    while ((m = imgRegex.exec(bodyRegion)) !== null) {
+      const attrs = m[1];
+      const srcMatch = attrs.match(/\bsrc=["']([^"']+)["']/i);
+      if (!srcMatch) continue;
+      const altMatch = attrs.match(/\balt=["']([^"']*)["']/i);
+      const wMatch = attrs.match(/\bwidth=["']?(\d+)["']?/i);
+      const hMatch = attrs.match(/\bheight=["']?(\d+)["']?/i);
+      const width = wMatch ? Number(wMatch[1]) : 0;
+      const height = hMatch ? Number(hMatch[1]) : 0;
+      if (width > 0 && height > 0 && width <= 96 && height <= 96) continue;
+      const altText = decodeHtmlEntities((altMatch ? altMatch[1] : '').trim());
+      addImageToRoute(imagesByRoute, route, srcMatch[1], altText || pageTitle, distDir);
+    }
+  }
+
+  saveLastmodManifest(manifest);
+
+  const coreList = Array.from(coreSet).sort();
+  const cabList = Array.from(cabSet).sort();
+  const coffeeList = Array.from(coffeeSet).sort();
+  writeSitemaps(coreList, cabList, coffeeList, imagesByRoute, lastmodByRoute, [publicDir, distDir]);
+
+  let totalImages = 0;
+  for (const imgs of imagesByRoute.values()) totalImages += imgs.length;
+  console.log(
+    `✅ Synced dist sitemaps with content-hash lastmod: ${coreList.length} core + ${cabList.length} cabinetry + ${coffeeList.length} coffee-corners = ${coreList.length + cabList.length + coffeeList.length} indexable URLs (${totalImages} verified image entries).`
+  );
+} else {
+  const imagesByRoute: ImageMap = new Map();
+  const lastmodByRoute = new Map<string, string>();
+  const staticCoreRoutes = Array.from(
+    new Set(
+      CABIVELLA_PAGES.filter(
+        (p) => p.indexDirective === 'index, follow' && !p.route.startsWith('/collections/') && !p.route.startsWith('/coffee-corners/')
+      ).map((p) => p.route)
+    )
+  ).sort();
+
+  for (const route of [...staticCoreRoutes, ...cabinetryRoutes, ...coffeeCornerRoutes]) {
+    const manifestEntry = manifest[route];
+    const regRecord = getPageRecord(route);
+    if (manifestEntry?.lastmod) {
+      lastmodByRoute.set(route, manifestEntry.lastmod);
+    } else if (regRecord?.modifiedAt) {
+      lastmodByRoute.set(route, regRecord.modifiedAt.slice(0, 10));
+    }
+  }
+
+  for (const p of CABIVELLA_PAGES) {
+    if (p.image) addImageToRoute(imagesByRoute, p.route, p.image, p.h1, publicDir);
+  }
+  for (const m of coffeeCornersModels) {
+    const r = `/coffee-corners/${m.slug}/`;
+    for (const img of m.images) {
+      addImageToRoute(imagesByRoute, r, img.src, img.alt || m.name, publicDir);
+    }
+    addImageToRoute(imagesByRoute, '/coffee-corners/', m.primaryImage, m.name, publicDir);
+  }
+  for (const cat of Object.values(collectionsData)) {
+    addImageToRoute(imagesByRoute, `/collections/${cat.slug}/`, cat.image, cat.title, publicDir);
+    for (const slug of cat.modelSlugs) {
+      const model = modelsData[slug];
+      if (model && model.category === cat.slug) {
+        for (const img of model.gallery || []) {
+          addImageToRoute(imagesByRoute, `/collections/${cat.slug}/${slug}/`, img, model.name, publicDir);
+        }
+      }
+    }
+  }
+
+  writeSitemaps(staticCoreRoutes, cabinetryRoutes, coffeeCornerRoutes, imagesByRoute, lastmodByRoute, [publicDir]);
+  console.log(
+    `✅ Generated English-only UK feeds, search-index (${searchEntries.length} entries), clean /llms.txt (${Buffer.byteLength(llmsRoot, 'utf-8')}B), /llms-full.txt, and sitemaps (${staticCoreRoutes.length + cabinetryRoutes.length + coffeeCornerRoutes.length} pre-build URLs).`
+  );
+}

@@ -4,7 +4,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ResponsivePhoto from '../../../components/ResponsivePhoto.astro';
 import { collectionsData, type CollectionCategory } from '../../../data/collections';
 import { modelsData, type ModelDetail } from '../../../data/models';
-import { getBreadcrumbSchema } from '../../../lib/structured-data';
+import { getBreadcrumbSchema, getCollectionPageSchema } from '../../../lib/structured-data';
 import DynamicWatermark from '../../../components/DynamicWatermark.astro';
 import CoffeeCornersCatalog from '../../../components/CoffeeCornersCatalog.astro';
 
@@ -25,6 +25,8 @@ const categoryModels: ModelDetail[] = category.modelSlugs
   .filter(Boolean);
 
 const breadcrumbItems = [
+  { name: 'Home', url: '/' },
+  { name: 'Collections', url: '/collections/' },
   { name: category.title, url: `/collections/${category.slug}/` }
 ];
 const breadcrumbSchema = getBreadcrumbSchema(breadcrumbItems);
@@ -186,6 +188,26 @@ const bathroomSubCollections = [
     filterTag: 'all'
   }
 ];
+
+const collectionListItems =
+  category.slug === 'bathrooms'
+    ? bathroomSubCollections.map((sub) => ({
+        name: sub.title,
+        url: `/collections/${sub.id}/`,
+        image: sub.image
+      }))
+    : categoryModels.map((m) => ({
+        name: m.title,
+        url: `/collections/${m.category}/${m.slug}/`,
+        image: m.image
+      }));
+
+const collectionSchema = getCollectionPageSchema(
+  category.metaTitle,
+  category.metaDescription,
+  `https://cabivella.co.uk/collections/${category.slug}/`,
+  collectionListItems
+);
 ---
 
 <SiteLayout 
@@ -193,7 +215,7 @@ const bathroomSubCollections = [
   description={category.metaDescription}
   canonicalPath={`/collections/${category.slug}/`}
   image={heroImage}
-  structuredData={breadcrumbSchema}
+  structuredData={[breadcrumbSchema, collectionSchema]}
 >
   <Breadcrumbs items={breadcrumbItems} />
 
@@ -267,8 +289,8 @@ const bathroomSubCollections = [
         <section class="wrap suite-bathrooms-wrapper">
           
           <div class="suite-top-header">
-            <h1 class="suite-main-title">COLLECTIONS</h1>
-            <p class="suite-title-sub">Bespoke Architectural Bathroom Joinery & Serene Vanity Suites</p>
+            <h1 class="suite-main-title">Bespoke Bathroom Vanity Suites</h1>
+            <p class="suite-title-sub">Architectural Bathroom Joinery, AquaShield Moisture Protection &amp; Ceramic Basins</p>
           </div>
 
           
@@ -502,7 +524,7 @@ const bathroomSubCollections = [
                 data-reveal 
                 data-reveal-delay={String((idx % 3) + 1)}
               >
-                <a href={`/collections/${category.slug}/${model.slug}/`} class="card-visual-link">
+                <a href={`/collections/${model.category}/${model.slug}/`} class="card-visual-link">
                   <div class="card-image-wrapper">
                     <ResponsivePhoto 
                       src={model.image} 
@@ -516,7 +538,7 @@ const bathroomSubCollections = [
                 <div class="card-info-body">
                   <span class="card-eyebrow">{category.title.toUpperCase()} SPECIFICATION</span>
                   <h3 class="card-title">
-                    <a href={`/collections/${category.slug}/${model.slug}/`}>{model.title}</a>
+                    <a href={`/collections/${model.category}/${model.slug}/`}>{model.title}</a>
                   </h3>
                   <p class="card-description">{model.materials?.[0] || '18 mm Moisture-Resistant Core & European Motion Hardware'}</p>
 
@@ -528,7 +550,7 @@ const bathroomSubCollections = [
                   </div>
 
                   <div class="card-action-bar">
-                    <a href={`/collections/${category.slug}/${model.slug}/`} class="card-detail-btn">
+                    <a href={`/collections/${model.category}/${model.slug}/`} class="card-detail-btn">
                       <span>View Specifications</span>
                       <span aria-hidden="true" class="arrow">&rarr;</span>
                     </a>

@@ -1,0 +1,50 @@
+[
+  {
+    "route": "/",
+    "status": 200,
+    "title": "Bespoke Kitchens, Coffee Corners & Fitted Cabinetry | Cabivella",
+    "h1": "Bespoke Kitchens, Coffee Corners & Fitted Cabinetry for UK Homes",
+    "canonical": "https://cabivella.co.uk/",
+    "robots": "index,follow,max-image-preview:large"
+  },
+  {
+    "route": "/coffee-corners/",
+    "status": 200,
+    "title": "32 Bespoke MDF Home Coffee Corners (90–170cm) | Cabivella UK",
+    "h1": "Bespoke Home Coffee Corners",
+    "canonical": "https://cabivella.co.uk/coffee-corners/",
+    "robots": "index,follow,max-image-preview:large"
+  },
+  {
+    "route": "/collections/kitchens/wimbledon-village-in-frame-shaker/",
+    "status": 200,
+    "title": "Wimbledon Village In-Frame Shaker Kitchens | Cabivella UK",
+    "h1": "Wimbledon Village Solid Timber In-Frame Shaker Kitchen",
+    "canonical": "https://cabivella.co.uk/collections/kitchens/wimbledon-village-in-frame-shaker/",
+    "robots": "index,follow,max-image-preview:large"
+  },
+  {
+    "route": "/enquire/",
+    "status": 200,
+    "title": "Enquire About a Project | 48h Cabinetry Quote | Cabivella UK",
+    "h1": "Tell us about your room & project",
+    "canonical": "https://cabivella.co.uk/enquire/",
+    "robots": "index,follow,max-image-preview:large"
+  },
+  {
+    "route": "/our-team/",
+    "status": 200,
+    "title": "Our Team & Joinery Specialists | Cabivella UK",
+    "h1": "The people behind considered interiors.",
+    "canonical": "https://cabivella.co.uk/our-team/",
+    "robots": "index,follow,max-image-preview:large"
+  },
+  {
+    "route": "/404.html",
+    "status": 200,
+    "title": "Page Not Found | Cabivella UK",
+    "h1": "This page does not exist",
+    "canonical": "https://cabivella.co.uk/404.html",
+    "robots": "noindex,follow"
+  }
+]

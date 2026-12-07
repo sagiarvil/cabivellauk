@@ -1294,7 +1294,7 @@ nav a, .nav-item, button, .button, input, select, textarea {
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6) !important;
 }
 
-.cta-band p, .cta-band .lead, .cta-band span:not(.section-eyebrow) {
+.cta-band p, .cta-band .lead {
   color: #f5f2eb !important;
   font-family: 'Roboto', 'Inter', -apple-system, sans-serif !important;
   font-size: 16px !important;

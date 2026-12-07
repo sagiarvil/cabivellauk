@@ -7,56 +7,52 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     role: 'home',
     indexDirective: 'index, follow',
     canonicalRoute: '/',
-    title: 'Bespoke Cabinetry, Fitted Storage & Cupboards | Cabivella UK',
-    metaDescription: 'Cabivella crafts bespoke kitchens, bespoke cupboards, fitted wooden storage and bathroom suites direct for London and UK homes. Request a 48h project quote.',
-    h1: 'Cabivella UK Architectural Cabinetry & Joinery',
-    primaryIntent: 'Bespoke architectural cabinetry, bespoke cupboards and fitted wooden storage specification for UK homeowners, architects and builders.',
+    title: 'Bespoke Kitchens, Coffee Corners & Fitted Cabinetry | Cabivella',
+    metaDescription: 'Bespoke in-frame kitchens, 32 LED-lit coffee corners, bathroom vanities and fitted oak storage crafted to measure for London & UK homes. Request a 48h quote.',
+    h1: 'Bespoke Kitchens, Coffee Corners & Fitted Cabinetry for UK Homes',
+    image: '/assets/img/homepage-hero-approved.webp',
+    primaryIntent: 'Commission bespoke kitchens, home coffee corners, bathroom vanities, pantry larders and fitted wooden storage across the UK.',
     primaryEntity: {
       id: 'https://cabivella.co.uk/#organization',
       name: 'Cabivella UK',
       type: 'Organization',
-      sameAs: ['https://www.wikidata.org/wiki/Q11589432', 'https://wa.me/447898262110', 'https://cabivella.co.uk/our-story/'],
-      wikidataQid: 'Q11589432',
-      googleKgMid: '/g/11c5_cabivella'
+      sameAs: ['https://wa.me/447898262110', 'https://cabivella.co.uk/our-story/']
     },
     semanticTriples: [
-      { subject: 'Cabivella UK', predicate: 'manufactures', object: 'Bespoke Cupboards, In-Frame Kitchens and Fitted Wooden Storage' },
-      { subject: 'Cabivella UK', predicate: 'suppliesRegion', object: 'London, Wimbledon Village and United Kingdom' },
-      { subject: 'Cabivella Joinery', predicate: 'adheresTo', object: 'BS 6222-2 British Standards' }
+      { subject: 'Cabivella UK', predicate: 'manufactures', object: 'Bespoke In-Frame Kitchens, Home Coffee Corners and Fitted Wooden Storage' },
+      { subject: 'Cabivella UK', predicate: 'deliversTo', object: 'London, Wimbledon Village SW19 and All UK Mainland Postcodes' },
+      { subject: 'Cabivella Joinery', predicate: 'engineeredTo', object: 'BS 6222-2 Structural Standards with 18mm MR Cores and Blum Hardware' }
     ],
-    heroAnswerEngine: 'Cabivella manufactures specification-led bespoke cabinetry, solid timber in-frame kitchens, bespoke cupboards, fitted wooden storage and moisture-sealed bathroom vanities for London and UK properties. Engineered with 18mm BS 6222-2 carcasses, FSC oak and walnut veneers, Blum 200,000-cycle motion hardware and factory-cured polyurethane lacquers, rigid modules ship direct to British residential and commercial sites within 4 to 6 weeks.',
+    heroAnswerEngine: 'Cabivella manufactures made-to-measure bespoke kitchens, 32 18mm full-MDF home coffee corners, AquaShield bathroom vanities, pantry larders and floor-to-ceiling fitted wooden storage for London and UK residences. Engineered with 18mm BS 6222-2 moisture-resistant carcasses, kiln-dried European oak and ash, 60mm scribing fillets for uneven period walls and Blum 200,000-cycle soft-close hardware, rigid modules ship in reinforced export crating direct to UK homes in 4 to 6 weeks.',
     keywords: [
-      'bespoke cupboards',
-      'fitted storage',
-      'fitted wooden storage',
-      'in frame kitchens wimbledon village',
-      'bespoke cabinetry uk',
-      'made to measure joinery london'
+      'bespoke kitchens uk',
+      'in-frame kitchens london',
+      'bespoke coffee corner cabinet uk',
+      'fitted wooden storage london',
+      'bespoke alcove cupboards uk'
     ],
     faqs: [
       {
-        question: 'Does Cabivella build bespoke cupboards and fitted wooden storage to exact alcove measurements?',
-        answer: 'Yes. Every Cabivella cupboard, alcove unit and floor-to-ceiling fitted wooden storage run is CNC-machined to millimetric site dimensions with 60mm scribing fillets for uneven period walls in London and across the UK.'
+        question: 'Does Cabivella build bespoke cupboards and fitted wooden storage to exact UK alcove measurements?',
+        answer: 'Yes. Every Cabivella cupboard, alcove unit and floor-to-ceiling fitted wooden storage run is CNC-machined to millimetric site dimensions with 60mm solid timber scribing fillets for uneven Victorian and Edwardian walls across London and the UK.'
       },
       {
         question: 'Do you supply solid timber in-frame kitchens to Wimbledon Village and Greater London?',
-        answer: 'Yes. We manufacture 22mm solid hardwood in-frame Shaker kitchens with dovetailed oak drawer boxes and deliver rigid pre-assembled modules direct to Wimbledon Village (SW19), Richmond, Kensington and nationwide UK postcodes in 4 to 6 weeks.'
+        answer: 'Yes. We manufacture 22mm solid hardwood in-frame Shaker kitchens with dovetailed oak drawer boxes and deliver rigid pre-assembled modules direct to Wimbledon Village (SW19), Richmond, Kensington and nationwide UK postcodes within 4 to 6 weeks.'
       },
       {
-        question: 'Does Cabivella also supply commercial MEP cable containment, riser doors and architectural louvres?',
-        answer: 'Yes. Through our commercial building materials division, UK contractors specify BS EN 61537 cable containment for London sites, value engineered EI60/EI120 steel riser doors, and architectural aluminium louvre packages.'
+        question: 'Are your 32 Home Coffee Corner cabinets built from chipboard or full MDF?',
+        answer: 'Every Cabivella Home Coffee Corner is fabricated exclusively from 18mm Grade-A full MDF across both carcass and fascia doors, paired with contactless daylight LED lighting, 6mm tempered glass vitrines and damped telescopic drawers.'
       }
     ],
     publishedAt: '2026-01-15T09:00:00+00:00',
-    modifiedAt: '2026-11-11T16:00:00+00:00',
-    bodyContentHash: 'a12f4c9e8b1d3a5f6e7c8d9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b01',
-    llmSubGraphRoute: '/llms/pages/index.md',
-    mobileSubGraphRoute: '/llms/mobile/index-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-home-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'form',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
@@ -65,19 +61,12 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
       thumbSafeHeroAnswer: true,
       voiceQueryPatterns: [
         'Where can I order bespoke cupboards and fitted wooden storage in the UK?',
-        'Does Cabivella deliver in-frame kitchens to Wimbledon Village London?',
-        'How fast does Cabivella deliver made to measure fitted storage?'
+        'Does Cabivella deliver in-frame kitchens to Wimbledon Village London?'
       ],
-      speakableSelectors: ['#hero-answer-engine', '.hero-answer-engine', 'main h1'],
+      speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1600,
-      inpMs: 90,
-      cls: 0.02,
-      ttfbMs: 140,
-      htmlKb: 48
-    }
+    mobileCwvBudget: { lcpMs: 1500, inpMs: 85, cls: 0.01, ttfbMs: 120, htmlKb: 46 }
   },
   {
     route: '/coffee-corners/',
@@ -85,50 +74,55 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     role: 'hub',
     indexDirective: 'index, follow',
     canonicalRoute: '/coffee-corners/',
-    title: 'Bespoke MDF Home Coffee Corners & Barista Stations | Cabivella UK',
+    title: '32 Bespoke MDF Home Coffee Corners (90–170cm) | Cabivella UK',
     metaDescription: 'Explore 32 bespoke 18mm full-MDF home coffee corners (90–170 cm) with sensor LED lighting, smoked glass vitrines, soft-close drawers and UK mainland delivery.',
     h1: '32 Bespoke MDF Coffee Corners for British Kitchens & Living Spaces',
-    primaryIntent: 'Bespoke 18mm full-MDF domestic coffee corners, home barista stations and glazed coffee credenzas for British kitchens and dining rooms.',
+    image: '/images/coffee-stations/hero-fluted-walnut-barista-station.webp',
+    primaryIntent: 'Browse and request quotes for 32 bespoke 18mm full-MDF domestic coffee corner cabinets for UK homes.',
     primaryEntity: {
-      id: 'https://cabivella.co.uk/coffee-corners/#category',
+      id: 'https://cabivella.co.uk/coffee-corners/#collection',
       name: 'Cabivella Home Coffee Corners',
-      type: 'Product',
+      type: 'CollectionPage',
       sameAs: ['https://cabivella.co.uk/#organization', 'https://cabivella.co.uk/collections/coffee-stations/']
     },
     semanticTriples: [
       { subject: 'Cabivella Coffee Corners', predicate: 'comprisesModels', object: '32 Bespoke 18mm Full-MDF Domestic Coffee Stations (90–170 cm)' },
-      { subject: 'Cabivella Coffee Corners', predicate: 'featuresHardware', object: 'Contactless Daylight LED Illumination, Tempered Smoked Glass Vitrines and Soft-Close Drawers' },
-      { subject: 'Cabivella UK', predicate: 'deliversTo', object: 'London and UK Mainland Residential Postcodes' }
+      { subject: 'Cabivella Coffee Corners', predicate: 'featuresHardware', object: 'Contactless Daylight LED Illumination, Tempered Smoked Glass Vitrines and Soft-Close Drawers' }
     ],
-    heroAnswerEngine: 'Cabivella manufactures 32 bespoke domestic coffee corner models ranging from 90 cm compact arched alcove stations to 130 cm single-vitrine and 170 cm twin-vitrine dining room credenzas. Fabricated exclusively from 18 mm Grade-A full MDF with contactless hand-wave or touch-sensor daylight LED illumination, 6 mm tempered smoked glass display shelving, soft-close telescopic drawers and optional flush worktop sockets, every unit ships in reinforced export crating direct to UK homes.',
+    heroAnswerEngine: 'Cabivella manufactures 32 bespoke domestic coffee corner models ranging from 90 cm compact arched alcove stations to 130 cm single-vitrine and 170 cm twin-vitrine dining room credenzas. Fabricated exclusively from 18 mm Grade-A full MDF with contactless hand-wave or touch-sensor daylight LED illumination, 6 mm tempered smoked glass display shelving, soft-close telescopic drawers and optional flush UK worktop sockets, every unit ships in reinforced export crating direct to UK homes.',
     keywords: [
       'home coffee corner uk',
       'bespoke coffee station cabinet',
       'mdf coffee bar cupboard uk',
-      'kitchen coffee corner unit',
-      'illuminated coffee credenza london'
+      'kitchen coffee corner unit'
     ],
     faqs: [
       {
         question: 'What carcass and door material is used across the 32 Home Coffee Corner models?',
-        answer: 'Every model is fabricated from 18 mm Grade-A full MDF carcasses with membrane or tempered glass doors, never low-density chipboard, providing high screw retention and daily espresso steam durability.'
+        answer: 'Every single model in our domestic coffee corner collection is fabricated from 18 mm Grade-A full MDF carcasses and membrane or tempered glass doors—never low-density chipboard—providing superior screw retention and moisture resistance against daily espresso steam.'
       },
       {
-        question: 'Which coffee corner width suits my British kitchen alcove or dining room?',
-        answer: 'Our 90–93 cm compact modules fit Victorian and Edwardian kitchen alcoves; 130–140 cm single-vitrine and wide-worktop units suit standard kitchen-diners; and 170 cm twin-vitrine consoles anchor open-plan dining rooms.'
+        question: 'Which width should I choose for my British kitchen, utility alcove, or dining room?',
+        answer: 'Our 90–93 cm compact modules fit neatly into Victorian and Edwardian kitchen alcoves or apartment hallways; 130–140 cm single-vitrine and wide-worktop units suit standard kitchen-diners; and 170 cm twin-vitrine consoles create a commanding architectural centrepiece in open-plan living and dining rooms.'
+      },
+      {
+        question: 'Is the worktop clearance suitable for bean-to-cup espresso machines and integrated LED lighting?',
+        answer: 'Yes. Concealed daylight LED illumination (contactless hand-wave sensor or touch sensor) is fitted as standard across our arched and glazed series, and the 56–65 cm vertical alcove clearance comfortably accommodates domestic espresso machines, grinders, pour-over stands, and boiling-water taps.'
+      },
+      {
+        question: 'How are the coffee corners packaged, delivered, and installed in the UK?',
+        answer: 'All units are exported in reinforced shock-absorbing crates directly to UK mainland postcodes with numbered assembly diagrams and pre-drilled soft-close hinge and runner fittings. You can request a direct single-unit or multi-unit trade quote via WhatsApp or our enquiry desk.'
       }
     ],
     publishedAt: '2026-02-01T10:00:00+00:00',
-    modifiedAt: '2026-11-11T16:10:00+00:00',
-    bodyContentHash: '9c4f6e1a0d3f5b7c8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0399',
-    llmSubGraphRoute: '/llms/pages/coffee-corners.md',
-    mobileSubGraphRoute: '/llms/mobile/coffee-corners-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-cc-hub-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Coffee Corners', item: '/coffee-corners/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'form',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
@@ -142,13 +136,7 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
       speakableSelectors: ['#hero-answer-engine', '#ev-col-title', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1650,
-      inpMs: 90,
-      cls: 0.02,
-      ttfbMs: 145,
-      htmlKb: 50
-    }
+    mobileCwvBudget: { lcpMs: 1600, inpMs: 85, cls: 0.01, ttfbMs: 130, htmlKb: 50 }
   },
   {
     route: '/collections/',
@@ -158,57 +146,44 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     canonicalRoute: '/collections/',
     title: 'Bespoke Cabinetry, Cupboards & Fitted Storage | Cabivella UK',
     metaDescription: 'Explore Cabivella collections: in-frame kitchens, bespoke cupboards, fitted wooden storage, bathroom vanities and larder suites built for British homes.',
-    h1: 'Architectural Cabinetry Collections',
-    primaryIntent: 'Browse full range of bespoke cabinetry collections including in-frame kitchens, bespoke cupboards, bathrooms and fitted storage.',
+    h1: 'Considered cabinetry, crafted to measure.',
+    image: '/assets/img/models/shaker-kitchens.webp',
+    primaryIntent: 'Browse all six core UK bespoke cabinetry collections and model specifications.',
     primaryEntity: {
-      id: 'https://cabivella.co.uk/collections/#category',
-      name: 'Cabivella Collections',
-      type: 'Product',
+      id: 'https://cabivella.co.uk/collections/#collection',
+      name: 'Cabivella Architectural Cabinetry Collections',
+      type: 'CollectionPage',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Collections', predicate: 'includesCategory', object: 'In-Frame & Handleless Kitchens' },
-      { subject: 'Cabivella Collections', predicate: 'includesCategory', object: 'Bespoke Cupboards & Pantry Larders' },
-      { subject: 'Cabivella Collections', predicate: 'includesCategory', object: 'Fitted Wooden Storage & Wardrobes' }
+      { subject: 'Cabivella Collections', predicate: 'includesCategory', object: 'In-Frame & Handleless Kitchens, Bespoke Cupboards, Bathrooms & Fitted Storage' }
     ],
-    heroAnswerEngine: 'Cabivella collections span six dedicated architectural joinery disciplines: bespoke in-frame and handleless kitchens, AquaShield moisture-sealed bathroom vanities, bespoke cupboards and concealed pantry larders, integrated coffee stations, floor-to-ceiling fitted wooden storage, and custom replacement cabinet doors. Every collection adheres to BS 6222-2 structural tolerances and Blum hardware standards.',
+    heroAnswerEngine: 'Cabivella collections span six dedicated architectural joinery disciplines: bespoke in-frame and handleless kitchens, AquaShield moisture-sealed bathroom vanities, bespoke cupboards and concealed pantry larders, integrated coffee stations and 32 MDF coffee corners, floor-to-ceiling fitted wooden storage, and custom replacement kitchen doors.',
     keywords: [
+      'bespoke cabinetry collections uk',
       'bespoke cupboards',
-      'fitted storage',
-      'fitted wooden storage',
-      'bespoke cabinetry collections uk'
+      'fitted wooden storage'
     ],
     publishedAt: '2026-01-20T10:00:00+00:00',
-    modifiedAt: '2026-11-11T16:05:00+00:00',
-    bodyContentHash: '8b3e5d0f9c2e4a6b7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b02',
-    llmSubGraphRoute: '/llms/pages/collections.md',
-    mobileSubGraphRoute: '/llms/mobile/collections-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-collections-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Collections', item: '/collections/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'navigate',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
       touchTargetsValidated: true,
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'What bespoke cupboard and fitted storage collections does Cabivella offer?',
-        'Can I view fitted wooden storage and kitchen collections in the UK?'
-      ],
+      voiceQueryPatterns: ['What bespoke cabinetry collections does Cabivella offer in the UK?'],
       speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1700,
-      inpMs: 95,
-      cls: 0.025,
-      ttfbMs: 150,
-      htmlKb: 52
-    }
+    mobileCwvBudget: { lcpMs: 1600, inpMs: 85, cls: 0.01, ttfbMs: 130, htmlKb: 48 }
   },
   {
     route: '/collections/kitchens/',
@@ -216,26 +191,25 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     role: 'category',
     indexDirective: 'index, follow',
     canonicalRoute: '/collections/kitchens/',
-    title: 'Bespoke & In-Frame Kitchens | London, Wimbledon & UK | Cabivella',
+    title: 'Bespoke & In-Frame Kitchens | London & UK | Cabivella UK',
     metaDescription: 'Made-to-measure bespoke kitchens, solid timber in-frame kitchens for Wimbledon Village and London homes, and modern handleless suites. Get a 48h estimate.',
-    h1: 'Bespoke Made-to-Measure Kitchens',
-    primaryIntent: 'Order or specify bespoke handleless and solid timber in-frame kitchen cabinetry tailored to UK room dimensions.',
+    h1: 'KITCHENS',
+    image: '/assets/img/home-category-kitchens.webp',
+    primaryIntent: 'Commission bespoke handleless and solid timber in-frame kitchens for UK properties.',
     primaryEntity: {
-      id: 'https://cabivella.co.uk/collections/kitchens/#product',
+      id: 'https://cabivella.co.uk/collections/kitchens/#collection',
       name: 'Cabivella Bespoke & In-Frame Kitchens',
-      type: 'Product',
+      type: 'CollectionPage',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Kitchens', predicate: 'providesStyle', object: 'Solid Timber In-Frame Shaker and Handleless Modern' },
-      { subject: 'Cabivella Kitchens', predicate: 'servesLocation', object: 'Wimbledon Village SW19, London and United Kingdom' },
-      { subject: 'Cabivella Kitchens', predicate: 'usesHardware', object: 'Blum Legrabox and Concealed Hinges' }
+      { subject: 'Cabivella Kitchens', predicate: 'providesStyle', object: '22mm Solid Hardwood In-Frame Shaker and Recessed Gola Handleless' },
+      { subject: 'Cabivella Kitchens', predicate: 'servesLocation', object: 'Wimbledon Village SW19, Greater London and United Kingdom' }
     ],
-    heroAnswerEngine: 'Cabivella bespoke kitchens unite millimetre-accurate spatial engineering across solid hardwood in-frame Shaker cabinetry, tactile fluted timber islands, and minimalist Gola handleless runs. Tailored for period residences in Wimbledon Village (SW19), Richmond, Kensington and across Britain, our 18mm BS 6222-2 carcasses pair dovetailed oak drawers with Blum soft-close hardware and 4 to 6 week direct delivery.',
+    heroAnswerEngine: 'Cabivella bespoke kitchens unite millimetre-accurate spatial engineering across solid hardwood in-frame Shaker cabinetry, tactile fluted timber islands, and minimalist Gola handleless runs. Tailored for period residences in Wimbledon Village (SW19), Richmond, Kensington and across Britain, our 18mm BS 6222-2 carcasses pair dovetailed oak drawers with Blum soft-close hardware and 4 to 6 week direct UK delivery.',
     keywords: [
-      'in frame kitchens wimbledon village',
+      'in-frame kitchens wimbledon village',
       'bespoke kitchens london',
-      'in-frame shaker kitchens sw19',
       'made to measure kitchen cabinetry uk'
     ],
     faqs: [
@@ -245,21 +219,19 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
       },
       {
         question: 'How quickly are bespoke in-frame and handleless kitchens delivered to London?',
-        answer: 'Following CAD sign-off, rigid factory-assembled kitchen cabinets and islands are crated and delivered direct to London and UK residential sites within 4 to 6 weeks, with itemized quotes issued in 48 hours.'
+        answer: 'Following CAD sign-off, rigid factory-assembled kitchen cabinets and islands are crated and delivered direct to London and UK residential sites within 4 to 6 weeks, with itemised quotes issued in 48 hours.'
       }
     ],
     publishedAt: '2026-02-01T11:00:00+00:00',
-    modifiedAt: '2026-11-11T16:10:00+00:00',
-    bodyContentHash: '9c4f6e1a0d3f5b7c8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c03',
-    llmSubGraphRoute: '/llms/pages/kitchens.md',
-    mobileSubGraphRoute: '/llms/mobile/kitchens-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-kitchens-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Collections', item: '/collections/' },
       { name: 'Kitchens', item: '/collections/kitchens/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'form',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
@@ -268,46 +240,39 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
       thumbSafeHeroAnswer: true,
       voiceQueryPatterns: [
         'Who supplies bespoke in-frame kitchens in Wimbledon Village?',
-        'How much time does a bespoke kitchen from Cabivella take to deliver?'
+        'How long does a bespoke kitchen from Cabivella take to deliver?'
       ],
       speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1650,
-      inpMs: 90,
-      cls: 0.02,
-      ttfbMs: 145,
-      htmlKb: 54
-    }
+    mobileCwvBudget: { lcpMs: 1600, inpMs: 85, cls: 0.01, ttfbMs: 130, htmlKb: 50 }
   },
   {
     route: '/collections/kitchens/wimbledon-village-in-frame-shaker/',
     locale: 'en-GB',
-    role: 'product',
+    role: 'service',
     indexDirective: 'index, follow',
     canonicalRoute: '/collections/kitchens/wimbledon-village-in-frame-shaker/',
-    title: 'In-Frame Kitchens Wimbledon Village & SW19 | Bespoke Shaker | Cabivella',
+    title: 'Wimbledon Village In-Frame Shaker Kitchens | Cabivella UK',
     metaDescription: 'Bespoke solid timber in-frame kitchens designed for Wimbledon Village (SW19) period homes. 22mm mortise-and-tenon frames, dovetailed oak and 48h estimates.',
     h1: 'Wimbledon Village Solid Timber In-Frame Shaker Kitchen',
-    primaryIntent: 'Commission bespoke solid timber in-frame Shaker kitchens specifically proportioned for Wimbledon Village SW19 and South West London period residences.',
+    image: '/assets/img/models/kitchen_suites/blenheim-grand-manor_1.webp',
+    primaryIntent: 'Commission solid timber in-frame Shaker kitchens for Wimbledon Village SW19 and South West London period residences.',
     primaryEntity: {
-      id: 'https://cabivella.co.uk/collections/kitchens/wimbledon-village-in-frame-shaker/#product',
+      id: 'https://cabivella.co.uk/collections/kitchens/wimbledon-village-in-frame-shaker/#service',
       name: 'Wimbledon Village Solid Timber In-Frame Shaker Kitchen',
-      type: 'Product',
+      type: 'Service',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
       { subject: 'Wimbledon Village In-Frame Shaker Kitchen', predicate: 'featuresConstruction', object: '22mm Mortise-and-Tenon Solid Hardwood Outer Frame' },
-      { subject: 'Wimbledon Village In-Frame Shaker Kitchen', predicate: 'tailoredForArea', object: 'Wimbledon Village SW19, Merton and South West London' },
-      { subject: 'Wimbledon Village In-Frame Shaker Kitchen', predicate: 'includesJoinery', object: 'Dovetailed Solid European Oak Drawers and Walk-In Larder' }
+      { subject: 'Wimbledon Village In-Frame Shaker Kitchen', predicate: 'tailoredForArea', object: 'Wimbledon Village SW19, Merton and South West London' }
     ],
-    heroAnswerEngine: 'The Wimbledon Village Solid Timber In-Frame Shaker Kitchen is engineered specifically for Victorian, Edwardian and Conservation Area residences across Wimbledon Village (SW19) and South West London. Each 20mm five-piece hardwood door sits flush inside a rigid 22mm beaded timber frame, paired with solid dovetailed oak drawers, bespoke chimney-breast scribing, pocket-door breakfast cupboards and 50kg Blum Legrabox runners.',
+    heroAnswerEngine: 'The Wimbledon Village Solid Timber In-Frame Shaker Kitchen is engineered specifically for Victorian, Edwardian and Conservation Area residences across Wimbledon Village (SW19) and South West London. Each 20mm five-piece hardwood door sits flush inside a rigid 22mm beaded timber frame, paired with solid dovetailed oak drawers, 60mm chimney-breast scribing, pocket-door breakfast cupboards and 50kg Blum Legrabox runners.',
     keywords: [
-      'in frame kitchens wimbledon village',
-      'in-frame shaker kitchen sw19',
-      'bespoke kitchens wimbledon',
-      'solid timber in frame kitchen london'
+      'in-frame kitchens wimbledon village',
+      'shaker kitchen sw19',
+      'solid timber kitchen london'
     ],
     faqs: [
       {
@@ -320,10 +285,8 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
       }
     ],
     publishedAt: '2026-03-10T10:00:00+00:00',
-    modifiedAt: '2026-11-11T16:15:00+00:00',
-    bodyContentHash: 'ad4f6e1a0d3f5b7c8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c04',
-    llmSubGraphRoute: '/llms/pages/wimbledon-village-in-frame-shaker.md',
-    mobileSubGraphRoute: '/llms/mobile/wimbledon-village-in-frame-shaker-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-wimbledon-inframe-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Collections', item: '/collections/' },
@@ -331,7 +294,7 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
       { name: 'Wimbledon Village In-Frame Shaker', item: '/collections/kitchens/wimbledon-village-in-frame-shaker/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'form',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
@@ -339,19 +302,12 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
       voiceQueryPatterns: [
-        'Where can I commission in-frame kitchens in Wimbledon Village?',
-        'What timber is used in Cabivella Wimbledon Village in-frame kitchens?'
+        'Where can I commission in-frame kitchens in Wimbledon Village?'
       ],
       speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1650,
-      inpMs: 90,
-      cls: 0.02,
-      ttfbMs: 145,
-      htmlKb: 54
-    }
+    mobileCwvBudget: { lcpMs: 1600, inpMs: 85, cls: 0.01, ttfbMs: 130, htmlKb: 50 }
   },
   {
     route: '/collections/bathrooms/',
@@ -361,51 +317,50 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     canonicalRoute: '/collections/bathrooms/',
     title: 'Architectural Bathroom Vanity Suites | Cabivella UK',
     metaDescription: 'Bespoke bathroom vanities and moisture-sealed storage joinery. AquaShield thermo-fused protection designed for luxury UK residential bathrooms.',
-    h1: 'Architectural Bathroom Vanity Suites',
-    primaryIntent: 'Source luxury moisture-resistant bathroom cabinetry and vanity units.',
+    h1: 'Bespoke Bathroom Vanity Suites',
+    image: '/assets/img/home-category-bathrooms.webp',
+    primaryIntent: 'Explore moisture-resistant bespoke bathroom vanity cabinetry and laundry armoires across 8 UK design collections.',
     primaryEntity: {
-      id: 'https://cabivella.co.uk/collections/bathrooms/#product',
-      name: 'Cabivella Bathroom Vanities',
-      type: 'Product',
+      id: 'https://cabivella.co.uk/collections/bathrooms/#collection',
+      name: 'Cabivella Architectural Bathroom Vanity Suites',
+      type: 'CollectionPage',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Bathroom Vanities', predicate: 'featuresTechnology', object: 'AquaShield Moisture Barrier' },
-      { subject: 'Cabivella Bathroom Vanities', predicate: 'compatibleWith', object: 'Undermount and Countertop Basins' }
+      { subject: 'Cabivella Bathroom Vanities', predicate: 'featuresTechnology', object: 'AquaShield Moisture-Resistant Core & PUR Edging' }
     ],
-    heroAnswerEngine: 'Cabivella architectural bathroom suites combine thermo-fused moisture-resistant substrates with marine-grade polyurethane lacquer coatings. Designed to withstand relative humidity levels up to 95 percent without delaminating, each vanity integrates concealed waste cut-outs, integrated basin supports, and whisper-quiet soft-close drawer mechanisms engineered for daily British household use.',
+    heroAnswerEngine: 'Cabivella architectural bathroom suites pair thermo-fused moisture-resistant cores and PUR edge sealing with fluted timber, monolith lacquer and concealed laundry towers. Engineered to tolerate daily British bathroom humidity, every unit arrives rigid and pre-assembled with heavy-duty wall brackets and Austrian soft-close drawer mechanics.',
+    faqs: [
+      {
+        question: 'Are Cabivella bathroom vanity cabinets sealed against daily steam and wetroom humidity?',
+        answer: 'Yes. Carcasses use high-density moisture-resistant cores sealed with zero-joint PUR edge banding and multi-coat polyurethane lacquers designed for humid British bathrooms.'
+      },
+      {
+        question: 'Can bathroom vanity widths and basin cut-outs be tailored to compact cloakrooms?',
+        answer: 'Yes. Across our 8 design series, we manufacture compact cloakroom vanities from 450mm up to 1800mm double-basin architectural consoles tailored to your waste and tap layout.'
+      }
+    ],
     publishedAt: '2026-02-05T09:30:00+00:00',
-    modifiedAt: '2026-10-25T11:15:00+00:00',
-    bodyContentHash: '0d5a7f2b1e4a6c8d9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e',
-    llmSubGraphRoute: '/llms/pages/bathrooms.md',
-    mobileSubGraphRoute: '/llms/mobile/bathrooms-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-bathrooms-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Collections', item: '/collections/' },
       { name: 'Bathrooms', item: '/collections/bathrooms/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'form',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
       touchTargetsValidated: true,
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'Are Cabivella bathroom vanities waterproof?',
-        'Can I customize vanity dimensions for small bathrooms?'
-      ],
+      voiceQueryPatterns: ['Are Cabivella bathroom vanities moisture resistant?'],
       speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1600,
-      inpMs: 85,
-      cls: 0.02,
-      ttfbMs: 140,
-      htmlKb: 50
-    }
+    mobileCwvBudget: { lcpMs: 1600, inpMs: 85, cls: 0.01, ttfbMs: 130, htmlKb: 50 }
   },
   {
     route: '/collections/pantry-larder/',
@@ -415,24 +370,23 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     canonicalRoute: '/collections/pantry-larder/',
     title: 'Bespoke Cupboards, Pantry & Larder Joinery | Cabivella UK',
     metaDescription: 'Handcrafted bespoke cupboards, full-height pantry larders and pocket-door storage joinery built to exact UK room dimensions. Request a 48h project quote.',
-    h1: 'Bespoke Cupboards, Pantry & Larder Joinery',
-    primaryIntent: 'Order bespoke cupboards, full-height pantry cabinets and utility storage joinery with internal oak racks and cold shelves.',
+    h1: 'Pantry & Larder',
+    image: '/images/pantry-storage/pocket_system_1.webp',
+    primaryIntent: 'Commission bespoke pantry cupboards, disappearing pocket-door breakfast larders and walk-in storage rooms.',
     primaryEntity: {
-      id: 'https://cabivella.co.uk/collections/pantry-larder/#product',
-      name: 'Cabivella Bespoke Cupboards & Pantry Joinery',
-      type: 'Product',
+      id: 'https://cabivella.co.uk/collections/pantry-larder/#collection',
+      name: 'Cabivella Bespoke Cupboards & Pantry Larders',
+      type: 'CollectionPage',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Bespoke Cupboards', predicate: 'includesFeature', object: 'Concealed Bi-Fold Pocket Doors and Made-to-Measure Carcasses' },
-      { subject: 'Cabivella Pantry Joinery', predicate: 'incorporatesMaterial', object: 'Solid Oak Spice Racks, Dovetailed Drawers and Quartz Cold Shelves' }
+      { subject: 'Cabivella Pantry Joinery', predicate: 'incorporatesFeature', object: 'Bi-Fold Pocket Doors, Solid Oak Spice Racks and Quartz Cold Shelves' }
     ],
-    heroAnswerEngine: 'Cabivella bespoke cupboards, walk-in pantries and freestanding or built-in larder systems combine made-to-measure 18mm rigid carcasses with bi-folding pocket doors that retract flush into side housings. Interiors integrate solid European oak dovetailed drawers, door-mounted spice racks, sensor-activated 3000K LED strips, and cold-surface quartz shelves tailored for UK kitchens, utility rooms and hallways.',
+    heroAnswerEngine: 'Cabivella bespoke cupboards, walk-in pantries and pocket-door larder suites combine made-to-measure 18mm rigid carcasses with smooth retractable doors, solid European oak dovetailed drawers, door-mounted spice racks, 3000K LED strips and honed quartz cold shelves crafted for British kitchens and utility rooms.',
     keywords: [
-      'bespoke cupboards',
-      'bespoke larder cupboards uk',
-      'made to measure pantry cupboards',
-      'built in utility cupboards london'
+      'bespoke pantry cupboards uk',
+      'pocket door breakfast larder',
+      'bespoke cupboards london'
     ],
     faqs: [
       {
@@ -445,37 +399,26 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
       }
     ],
     publishedAt: '2026-02-10T12:00:00+00:00',
-    modifiedAt: '2026-11-11T16:20:00+00:00',
-    bodyContentHash: '1e6b8a3c2f5b7d9e0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e05',
-    llmSubGraphRoute: '/llms/pages/pantry-larder.md',
-    mobileSubGraphRoute: '/llms/mobile/pantry-larder-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-pantry-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Collections', item: '/collections/' },
-      { name: 'Pantry & Bespoke Cupboards', item: '/collections/pantry-larder/' }
+      { name: 'Pantry & Larder', item: '/collections/pantry-larder/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'form',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
       touchTargetsValidated: true,
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'Where can I order made-to-measure bespoke cupboards in the UK?',
-        'Does Cabivella build pantry cupboards with pocket doors?'
-      ],
+      voiceQueryPatterns: ['Does Cabivella build bespoke pantry cupboards with pocket doors in the UK?'],
       speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1650,
-      inpMs: 90,
-      cls: 0.02,
-      ttfbMs: 145,
-      htmlKb: 51
-    }
+    mobileCwvBudget: { lcpMs: 1600, inpMs: 85, cls: 0.01, ttfbMs: 130, htmlKb: 50 }
   },
   {
     route: '/collections/coffee-stations/',
@@ -483,53 +426,42 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     role: 'category',
     indexDirective: 'index, follow',
     canonicalRoute: '/collections/coffee-stations/',
-    title: 'Integrated Bespoke Coffee Stations | Cabivella UK',
-    metaDescription: 'Bespoke luxury coffee stations and beverage cabinetry. Retractable doors, heat ventilation and dedicated plumbing integration for UK homes.',
-    h1: 'Integrated Bespoke Coffee Stations',
-    primaryIntent: 'Design dedicated coffee and beverage cabinetry with hidden plumbing and sockets.',
+    title: 'Bespoke Integrated Coffee Stations | Cabivella UK',
+    metaDescription: 'Made-to-measure integrated coffee stations and pocket-door breakfast cupboards crafted for UK kitchens. Seamless housing for espresso setups & cabinetry.',
+    h1: 'Coffee Stations',
+    image: '/images/coffee-stations/tmc_park_residences_1.webp',
+    primaryIntent: 'Commission integrated pocket-door and architectural built-in coffee station cabinetry for UK kitchens.',
     primaryEntity: {
-      id: 'https://cabivella.co.uk/collections/coffee-stations/#product',
-      name: 'Cabivella Coffee Stations',
-      type: 'Product',
+      id: 'https://cabivella.co.uk/collections/coffee-stations/#collection',
+      name: 'Cabivella Integrated Coffee Stations',
+      type: 'CollectionPage',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Coffee Stations', predicate: 'providesUtility', object: 'Water Line and Drainage Integration' },
-      { subject: 'Cabivella Coffee Stations', predicate: 'preventsCondensation', object: 'Passive Rear Convection Ventilation' }
+      { subject: 'Cabivella Coffee Stations', predicate: 'supportsIntegration', object: 'Pocket-Door Retractable Facades, Power Conduits and Steam Ventilation' }
     ],
-    heroAnswerEngine: 'Cabivella integrated coffee stations enclose professional espresso machines behind effortless bi-folding pocket facades. Each station features heat-resistant composite stone backsplashes, passive rear convection channels to prevent moisture entrapment, integrated electrical conduit feeds, and dedicated storage for glassware and artisanal coffee bean canisters.',
+    heroAnswerEngine: 'Cabivella integrated coffee stations enclose espresso machines and grinders inside kitchen runs behind smooth bi-folding pocket doors or smoked glass display towers, featuring quartz preparation decks, rear convection channels and dedicated UK BS 1363 socket routing.',
     publishedAt: '2026-02-12T14:00:00+00:00',
-    modifiedAt: '2026-10-27T10:40:00+00:00',
-    bodyContentHash: '2f7c9b4d3a6c8e0f1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a',
-    llmSubGraphRoute: '/llms/pages/coffee-stations.md',
-    mobileSubGraphRoute: '/llms/mobile/coffee-stations-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-coffee-stations-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Collections', item: '/collections/' },
       { name: 'Coffee Stations', item: '/collections/coffee-stations/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'form',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
       touchTargetsValidated: true,
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'How to hide a coffee machine in kitchen cabinetry?',
-        'Does a coffee station cabinet need ventilation?'
-      ],
+      voiceQueryPatterns: ['How can I integrate a hidden coffee station into a bespoke UK kitchen?'],
       speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1600,
-      inpMs: 85,
-      cls: 0.02,
-      ttfbMs: 140,
-      htmlKb: 49
-    }
+    mobileCwvBudget: { lcpMs: 1600, inpMs: 85, cls: 0.01, ttfbMs: 130, htmlKb: 49 }
   },
   {
     route: '/collections/fitted-storage/',
@@ -537,27 +469,25 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     role: 'category',
     indexDirective: 'index, follow',
     canonicalRoute: '/collections/fitted-storage/',
-    title: 'Fitted Storage & Fitted Wooden Storage | Bespoke Cupboards | Cabivella',
-    metaDescription: 'Made-to-measure fitted storage, solid oak fitted wooden storage and bespoke alcove cupboards crafted to BS 6222-2 for London and UK homes. Get a 48h quote.',
-    h1: 'Architectural Fitted Storage & Wardrobes',
-    primaryIntent: 'Commission bespoke floor-to-ceiling fitted storage, fitted wooden storage, built-in alcove cupboards and dressing room joinery.',
+    title: 'Fitted Wooden Storage & Bespoke Alcove Cupboards | Cabivella',
+    metaDescription: 'Made-to-measure fitted storage, solid oak wardrobes and bespoke alcove cupboards crafted to BS 6222-2 for London and UK period homes. Get a 48h quote.',
+    h1: 'Fitted Storage',
+    image: '/assets/img/hero/cabivella-bespoke-fitted-storage-alcove-media-hero.webp',
+    primaryIntent: 'Commission floor-to-ceiling fitted wardrobes, fitted wooden storage and bespoke alcove cupboards for UK period and contemporary homes.',
     primaryEntity: {
-      id: 'https://cabivella.co.uk/collections/fitted-storage/#product',
-      name: 'Cabivella Fitted Storage & Fitted Wooden Storage',
-      type: 'Product',
+      id: 'https://cabivella.co.uk/collections/fitted-storage/#collection',
+      name: 'Cabivella Fitted Storage & Wardrobes',
+      type: 'CollectionPage',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Fitted Storage', predicate: 'maximizesSpace', object: 'Floor-to-Ceiling Wardrobes, Chimney Alcoves and Bespoke Cupboards' },
-      { subject: 'Cabivella Fitted Wooden Storage', predicate: 'offersFinishes', object: 'FSC European Oak, Fluted Walnut, Louvred Timber and Silk-Matt Lacquer' }
+      { subject: 'Cabivella Fitted Storage', predicate: 'maximizesSpace', object: 'Floor-to-Ceiling Wardrobes, Chimney Alcoves and Bespoke Cupboards' }
     ],
-    heroAnswerEngine: 'Cabivella fitted storage and fitted wooden storage joinery maximizes vertical wall and chimney-alcove footprints with millimetric floor-to-ceiling framing. Crafted from FSC-certified European oak, walnut veneers and 18mm moisture-resistant cores to BS 6222-2, configurations include bespoke alcove cupboards, louvred timber doors, acoustic soft-close ash drawers, reeded glass vitrines, and 60mm scribing trims for British period properties.',
+    heroAnswerEngine: 'Cabivella fitted storage and fitted wooden storage joinery transforms chimney alcoves, bedrooms and dressing rooms with floor-to-ceiling precision. Crafted from FSC European oak, smoked ash, walnut veneers and 18mm BS 6222-2 cores with 60mm solid scribing stiles, every run fits out-of-plumb British period walls cleanly.',
     keywords: [
-      'fitted storage',
+      'fitted wardrobes uk',
       'fitted wooden storage',
-      'bespoke cupboards',
-      'fitted alcove cupboards london',
-      'made to measure fitted wardrobes uk'
+      'bespoke alcove cupboards london'
     ],
     faqs: [
       {
@@ -570,37 +500,26 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
       }
     ],
     publishedAt: '2026-02-15T16:00:00+00:00',
-    modifiedAt: '2026-11-11T16:25:00+00:00',
-    bodyContentHash: '3a8d0c5e4b7d9f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f06',
-    llmSubGraphRoute: '/llms/pages/fitted-storage.md',
-    mobileSubGraphRoute: '/llms/mobile/fitted-storage-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-fitted-storage-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Collections', item: '/collections/' },
       { name: 'Fitted Storage', item: '/collections/fitted-storage/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'form',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
       touchTargetsValidated: true,
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'Where can I order bespoke fitted wooden storage in the UK?',
-        'Can fitted storage and bespoke cupboards fit uneven chimney alcoves?'
-      ],
+      voiceQueryPatterns: ['Can Cabivella build fitted wooden storage for uneven Victorian chimney alcoves?'],
       speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1650,
-      inpMs: 90,
-      cls: 0.02,
-      ttfbMs: 145,
-      htmlKb: 53
-    }
+    mobileCwvBudget: { lcpMs: 1600, inpMs: 85, cls: 0.01, ttfbMs: 130, htmlKb: 50 }
   },
   {
     route: '/collections/kitchen-doors/',
@@ -610,267 +529,40 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     canonicalRoute: '/collections/kitchen-doors/',
     title: 'Bespoke Replacement Kitchen Doors & Fronts | Cabivella UK',
     metaDescription: 'Upgrade existing kitchen cabinetry with custom replacement doors. Custom shaker, slab and fluted front panels drilled to exact hinge centres.',
-    h1: 'Bespoke Replacement Kitchen Doors & Fronts',
-    primaryIntent: 'Order replacement cabinet doors drilled to exact bespoke hinge specifications.',
+    h1: 'Kitchen Doors',
+    image: '/assets/img/home-category-kitchen-doors.webp',
+    primaryIntent: 'Order made-to-measure Shaker, handleless and fluted replacement kitchen cabinet doors drilled to custom hinge centres.',
     primaryEntity: {
-      id: 'https://cabivella.co.uk/collections/kitchen-doors/#product',
-      name: 'Cabivella Replacement Doors',
-      type: 'Product',
+      id: 'https://cabivella.co.uk/collections/kitchen-doors/#collection',
+      name: 'Cabivella Replacement Kitchen Doors',
+      type: 'CollectionPage',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Replacement Doors', predicate: 'supportsStandard', object: 'IKEA Metod and Custom Carcass Hinge Locations' },
-      { subject: 'Cabivella Replacement Doors', predicate: 'providesFinish', object: 'Raw MDF and Factory Spray Lacquer' }
+      { subject: 'Cabivella Replacement Doors', predicate: 'drilledTo', object: 'Custom 35mm Cup Hinge Centres and IKEA Metod Compatibility' }
     ],
-    heroAnswerEngine: 'Cabivella custom replacement doors allow homeowners to refresh existing kitchen carcasses with premium architectural facades. Each panel is precision-cut to custom dimensions and pre-drilled to match specified 35mm cup hinge positions. Finishes include moisture-resistant primed MDF for on-site finishing, durable polyurethane lacquer, and natural oak or walnut veneers.',
+    heroAnswerEngine: 'Cabivella custom replacement kitchen doors refresh existing sound carcasses with precision-milled Shaker, handleless J-pull, slab and fluted timber fronts pre-drilled to exact 35mm hinge centres in raw primed MDF, silk-matt polyurethane lacquer or natural wood veneers.',
     publishedAt: '2026-02-18T13:00:00+00:00',
-    modifiedAt: '2026-10-29T14:20:00+00:00',
-    bodyContentHash: '4b9e1d6f5c8e0a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6c',
-    llmSubGraphRoute: '/llms/pages/kitchen-doors.md',
-    mobileSubGraphRoute: '/llms/mobile/kitchen-doors-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-kitchen-doors-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Collections', item: '/collections/' },
       { name: 'Kitchen Doors', item: '/collections/kitchen-doors/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'form',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
       touchTargetsValidated: true,
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'Can I replace kitchen cabinet doors without replacing carcasses?',
-        'Does Cabivella supply replacement shaker doors for IKEA units?'
-      ],
+      voiceQueryPatterns: ['Can I order made-to-measure replacement Shaker kitchen doors in the UK?'],
       speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1600,
-      inpMs: 85,
-      cls: 0.02,
-      ttfbMs: 140,
-      htmlKb: 50
-    }
-  },
-  {
-    route: '/materials-supply/products/cable-tray-and-containment/',
-    locale: 'en-GB',
-    role: 'product',
-    indexDirective: 'index, follow',
-    canonicalRoute: '/materials-supply/products/cable-tray-and-containment/',
-    title: 'Cable Containment & Tray Systems | London & UK Supply | Cabivella UK',
-    metaDescription: 'BS EN 61537 steel cable containment, perforated trays, ladder racks and trunking supplied direct to London and UK M&E sites. Request a 48h trade quote.',
-    h1: 'Cable Containment, Perforated Trays & Heavy-Duty Ladder Systems',
-    primaryIntent: 'Procure BS EN 61537 metallic cable containment, cable trays, ladder racks and wire basket systems for London and UK M&E projects.',
-    primaryEntity: {
-      id: 'https://cabivella.co.uk/materials-supply/products/cable-tray-and-containment/#product',
-      name: 'Cabivella BS EN 61537 Cable Containment Systems',
-      type: 'Product',
-      sameAs: ['https://cabivella.co.uk/#organization']
-    },
-    semanticTriples: [
-      { subject: 'Cabivella Cable Containment', predicate: 'compliesWith', object: 'BS EN 61537 and BS 7671 IET Wiring Regulations' },
-      { subject: 'Cabivella Cable Containment', predicate: 'deliversDirectTo', object: 'Greater London M25 Commercial Sites and UK-Wide M&E Contractors' },
-      { subject: 'Cabivella Cable Containment', predicate: 'includesVariants', object: 'Perforated Cable Tray, Heavy-Duty Cable Ladder, Wire Basket and Steel Trunking' }
-    ],
-    heroAnswerEngine: 'Cabivella supplies BS EN 61537 certified cable containment systems direct from ISO-accredited Turkish rolling mills to M&E contractors across London and the United Kingdom. Specifications cover medium and heavy-duty return-flange perforated cable trays, long-span industrial cable ladders, welded wire mesh baskets, and IP4X galvanised steel trunking in pre-galvanised (SENZIMIR), hot-dip galvanised (BS EN ISO 1461) and 316L stainless steel finishes.',
-    keywords: [
-      'cable containment',
-      'cable containment london',
-      'bs en 61537 cable tray supplier uk',
-      'commercial m&e cable containment london'
-    ],
-    faqs: [
-      {
-        question: 'Do you deliver bulk cable containment packages direct to London commercial construction sites?',
-        answer: 'Yes. Cabivella coordinates palletised DAP and DDP deliveries with customs clearance direct to M&E contractors and consolidation hubs across Central London, Canary Wharf, Park Royal and nationwide UK postcodes.'
-      },
-      {
-        question: 'Which corrosion classes and standards do Cabivella cable containment systems meet?',
-        answer: 'All metallic trays, ladders and trunking are manufactured in accordance with BS EN 61537 mechanical load standards, offered in pre-galvanised steel for dry risers, hot-dip galvanised BS EN ISO 1461 for external plant decks, and 316L marine stainless steel.'
-      }
-    ],
-    publishedAt: '2026-03-05T09:00:00+00:00',
-    modifiedAt: '2026-11-11T16:30:00+00:00',
-    bodyContentHash: 'b11e1d6f5c8e0a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a07',
-    llmSubGraphRoute: '/llms/pages/cable-containment.md',
-    mobileSubGraphRoute: '/llms/mobile/cable-containment-mobile.md',
-    breadcrumbs: [
-      { name: 'Home', item: '/' },
-      { name: 'Materials Supply', item: '/materials-supply/' },
-      { name: 'Electrical & Containment', item: '/materials-supply/collections/electrical/' },
-      { name: 'Cable Containment Systems', item: '/materials-supply/products/cable-tray-and-containment/' }
-    ],
-    mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
-      primaryAction: 'form',
-      bottomNavEnabled: true,
-      thumbZonePosition: 'bottom-center',
-      touchTargetsValidated: true,
-      horizontalScrollFree: true,
-      thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'Where can M&E contractors source bulk cable containment in London?',
-        'Does Cabivella supply BS EN 61537 perforated cable tray and ladder systems?'
-      ],
-      speakableSelectors: ['#hero-answer-engine', 'main h1'],
-      pwaInstallable: true
-    },
-    mobileCwvBudget: {
-      lcpMs: 1600,
-      inpMs: 85,
-      cls: 0.02,
-      ttfbMs: 140,
-      htmlKb: 52
-    }
-  },
-  {
-    route: '/materials-supply/products/technical-plant-service-riser-steel-doors/',
-    locale: 'en-GB',
-    role: 'product',
-    indexDirective: 'index, follow',
-    canonicalRoute: '/materials-supply/products/technical-plant-service-riser-steel-doors/',
-    title: 'Value Engineered Riser Doors | EI60–EI120 Steel Shaft Sets | Cabivella UK',
-    metaDescription: 'Value engineered riser doors and EI60/EI120 fire-rated steel shaft access sets to BS 476-22 and EN 1634-1. Factory-direct London and UK project supply.',
-    h1: 'Value Engineered Riser Doors & Fire-Rated Steel Shaft Access Sets',
-    primaryIntent: 'Specify value engineered riser doors and EI60 to EI120 fire-rated concealed steel service shaft door sets for UK commercial and residential cores.',
-    primaryEntity: {
-      id: 'https://cabivella.co.uk/materials-supply/products/technical-plant-service-riser-steel-doors/#product',
-      name: 'Cabivella Value Engineered Steel Riser Doors (CB-DR-0203)',
-      type: 'Product',
-      sameAs: ['https://cabivella.co.uk/#organization']
-    },
-    semanticTriples: [
-      { subject: 'Cabivella Value Engineered Riser Doors', predicate: 'certifiedTo', object: 'EN 1634-1 and BS 476 Part 22 Fire Resistance (EI60 / EI120)' },
-      { subject: 'Cabivella Value Engineered Riser Doors', predicate: 'reducesInstalledCostVia', object: 'Factory Pre-Hung Flush Steel Frames Eliminating Wet Architraves' },
-      { subject: 'Cabivella Value Engineered Riser Doors', predicate: 'attenuatesNoise', object: 'Up to 41dB Rw Mineral-Wool Acoustic Core' }
-    ],
-    heroAnswerEngine: 'Cabivella value engineered riser doors (Ref. CB-DR-0203) cut multi-storey core package costs without compromising fire or acoustic compliance. Pre-hung in 2.0mm Zintec steel concealed frames with 1.5mm flush leaves, they achieve EI60 and EI120 integrity and insulation to EN 1634-1 and BS 476-22, up to 41dB acoustic attenuation, budget locks or 3-point DIN deadlocks, and rapid dry-wall fixing for UK residential towers and commercial risers.',
-    keywords: [
-      'value engineered riser doors',
-      'fire rated steel riser doors uk',
-      'concealed frame riser shaft doors',
-      'ei60 ei120 riser door sets london'
-    ],
-    faqs: [
-      {
-        question: 'How do Cabivella value engineered riser doors reduce commercial package costs?',
-        answer: 'By supplying factory pre-hung steel door sets directly from high-volume CNC press lines with fast-fit dry-lining subframes and factory RAL powder coating, contractors cut material markups and reduce on-site joinery labour per riser opening.'
-      },
-      {
-        question: 'Are your value engineered riser doors tested for fire integrity and cold smoke control?',
-        answer: 'Yes. Assemblies are available in E60, EI60 and EI120 fire ratings tested to EN 1634-1 and BS 476 Part 22, fitted with intumescent perimeter strips and cold-smoke brush seals compliant with UK Building Regulations Approved Document B.'
-      }
-    ],
-    publishedAt: '2026-03-08T10:00:00+00:00',
-    modifiedAt: '2026-11-11T16:35:00+00:00',
-    bodyContentHash: 'c22e1d6f5c8e0a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a08',
-    llmSubGraphRoute: '/llms/pages/riser-doors.md',
-    mobileSubGraphRoute: '/llms/mobile/riser-doors-mobile.md',
-    breadcrumbs: [
-      { name: 'Home', item: '/' },
-      { name: 'Materials Supply', item: '/materials-supply/' },
-      { name: 'Doors & Riser Openings', item: '/materials-supply/collections/doors/' },
-      { name: 'Value Engineered Riser Doors', item: '/materials-supply/products/technical-plant-service-riser-steel-doors/' }
-    ],
-    mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
-      primaryAction: 'form',
-      bottomNavEnabled: true,
-      thumbZonePosition: 'bottom-center',
-      touchTargetsValidated: true,
-      horizontalScrollFree: true,
-      thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'Where can UK contractors buy value engineered fire-rated riser doors?',
-        'Do Cabivella steel riser doors meet EI60 and BS 476 Part 22?'
-      ],
-      speakableSelectors: ['#hero-answer-engine', 'main h1'],
-      pwaInstallable: true
-    },
-    mobileCwvBudget: {
-      lcpMs: 1600,
-      inpMs: 85,
-      cls: 0.02,
-      ttfbMs: 140,
-      htmlKb: 52
-    }
-  },
-  {
-    route: '/materials-supply/products/decorative-aluminium-louvre/',
-    locale: 'en-GB',
-    role: 'product',
-    indexDirective: 'index, follow',
-    canonicalRoute: '/materials-supply/products/decorative-aluminium-louvre/',
-    title: 'Architectural Aluminium Louvre Manufacturer | UK Trade & OEM | Cabivella',
-    metaDescription: 'Direct architectural aluminium louvre manufacturer supplying plant screening, solar shading, OEM marketing sample packs and UK trade submittals in 48 hours.',
-    h1: 'Architectural Aluminium Louvre Manufacturer & UK Trade Specification',
-    primaryIntent: 'Partner with a direct architectural aluminium louvre manufacturer for plant screening, façade shading, OEM distributor branding and UK trade submittals.',
-    primaryEntity: {
-      id: 'https://cabivella.co.uk/materials-supply/products/decorative-aluminium-louvre/#product',
-      name: 'Cabivella Extruded Architectural Aluminium Louvres (CB-04-005)',
-      type: 'Product',
-      sameAs: ['https://cabivella.co.uk/#organization']
-    },
-    semanticTriples: [
-      { subject: 'Cabivella Aluminium Louvre Manufacturing', predicate: 'extrudesAlloy', object: 'EN AW-6063 T6 Architectural Aluminium with Qualicoat Seaside PPC' },
-      { subject: 'Cabivella Aluminium Louvre Manufacturing', predicate: 'testedToStandard', object: 'BS EN 13030 Weather & Airflow Performance Classification' },
-      { subject: 'Cabivella Trade Programme', predicate: 'providesPartnerCollateral', object: 'OEM Louvre Manufacturer Marketing Sample Boxes, CAD Details & NBS Submittals' }
-    ],
-    heroAnswerEngine: 'Cabivella is a direct-export architectural aluminium louvre manufacturer supplying extruded EN AW-6063 T6 weather louvres, acoustic plant screens and solar brise-soleil blades across the UK and Europe. Alongside cut-to-schedule façade fabrication finished in Qualicoat Seaside powder coat or anodising, we equip UK façade contractors, merchants and OEM partners with unbranded CAD sections, BS EN 13030 airflow data and physical showroom marketing sample cases.',
-    keywords: [
-      'louvre manufacturer marketing',
-      'architectural aluminium louvre manufacturer uk',
-      'oem aluminium louvre trade supplier',
-      'plant screen weather louvres london'
-    ],
-    faqs: [
-      {
-        question: 'Do you support UK façade distributors with OEM louvre manufacturer marketing samples and technical submittals?',
-        answer: 'Yes. Trade partners, façade consultants and merchant stockists receive physical anodised and RAL powder-coated blade sample cases, DWG section drawings, BS EN 13030 free-area schedules and white-label submittal sheets for client presentations.'
-      },
-      {
-        question: 'What blade pitches and finishes are manufactured for UK plant screening projects?',
-        answer: 'We extrude 50mm, 75mm and 100mm Z-blade and chevron weather profiles alongside rectangular architectural baguettes, finished in Qualicoat Class 2 marine-grade polyester powder coating or 25-micron architectural anodising.'
-      }
-    ],
-    publishedAt: '2026-03-12T11:00:00+00:00',
-    modifiedAt: '2026-11-11T16:40:00+00:00',
-    bodyContentHash: 'd33e1d6f5c8e0a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a09',
-    llmSubGraphRoute: '/llms/pages/aluminium-louvres.md',
-    mobileSubGraphRoute: '/llms/mobile/aluminium-louvres-mobile.md',
-    breadcrumbs: [
-      { name: 'Home', item: '/' },
-      { name: 'Materials Supply', item: '/materials-supply/' },
-      { name: 'Aluminium Systems', item: '/materials-supply/collections/aluminium/' },
-      { name: 'Architectural Aluminium Louvres', item: '/materials-supply/products/decorative-aluminium-louvre/' }
-    ],
-    mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
-      primaryAction: 'form',
-      bottomNavEnabled: true,
-      thumbZonePosition: 'bottom-center',
-      touchTargetsValidated: true,
-      horizontalScrollFree: true,
-      thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'Which architectural aluminium louvre manufacturer supplies UK trade partners direct?',
-        'Can UK specifiers request aluminium louvre sample packs and CAD submittals?'
-      ],
-      speakableSelectors: ['#hero-answer-engine', 'main h1'],
-      pwaInstallable: true
-    },
-    mobileCwvBudget: {
-      lcpMs: 1600,
-      inpMs: 85,
-      cls: 0.02,
-      ttfbMs: 140,
-      htmlKb: 52
-    }
+    mobileCwvBudget: { lcpMs: 1600, inpMs: 85, cls: 0.01, ttfbMs: 130, htmlKb: 48 }
   },
   {
     route: '/materials/',
@@ -879,51 +571,40 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     indexDirective: 'index, follow',
     canonicalRoute: '/materials/',
     title: 'Cabinetry Materials, Solid Timber & Hardware | Cabivella UK',
-    metaDescription: 'Explore FSC European oak, fitted wooden storage veneers, polyurethane lacquers and Blum hardware engineered into every Cabivella cabinetry specification.',
-    h1: 'Cabinetry Materials, Finishes & Hardware Standards',
-    primaryIntent: 'Review technical substrate specifications, FSC timber veneers, moisture resistance and Blum hardware.',
+    metaDescription: 'Explore FSC European oak, moisture-resistant core panels, polyurethane lacquers and Austrian Blum hardware engineered into every Cabivella cabinet.',
+    h1: 'Engineered for the life of a room',
+    image: '/assets/img/concept-kitchen.webp',
+    primaryIntent: 'Inspect timber species, moisture-resistant cores, lacquers and motion hardware used in Cabivella UK cabinetry.',
     primaryEntity: {
       id: 'https://cabivella.co.uk/materials/#service',
-      name: 'Cabivella Materials & Finishes',
+      name: 'Cabivella Materials & Hardware Specification',
       type: 'Service',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Substrates', predicate: 'certifiedBy', object: 'FSC and PEFC Sustainable Timber Sourcing' },
-      { subject: 'Cabivella Hardware', predicate: 'testedToCycles', object: '200000 Blumotion Operational Cycles' }
+      { subject: 'Cabivella Substrates', predicate: 'kilnDriedTo', object: '8–10% Equilibrium Moisture Content for UK Central Heating' }
     ],
-    heroAnswerEngine: 'Cabivella specifies certified E1 low-emission moisture-resistant MDF, birch core plywood, and sustainably harvested European oak, ash and walnut veneers for bespoke cupboards, in-frame kitchens and fitted wooden storage. Surface treatments use multi-coat polyurethane lacquers tested against household moisture and thermal stress, paired exclusively with Blum hardware rated to 200,000 cycles.',
+    heroAnswerEngine: 'Cabivella specifies E1 low-emission moisture-resistant MDF, marine-grade birch plywood, and kiln-dried European ash and oak (8–10% moisture target) paired with multi-coat oven-cured polyurethane lacquers and Austrian Blum soft-close hardware.',
     publishedAt: '2026-02-20T10:00:00+00:00',
-    modifiedAt: '2026-11-11T16:45:00+00:00',
-    bodyContentHash: '5c0f2e7a6d9f1b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b10',
-    llmSubGraphRoute: '/llms/pages/materials.md',
-    mobileSubGraphRoute: '/llms/mobile/materials-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-materials-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Materials & Finishes', item: '/materials/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'navigate',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
       touchTargetsValidated: true,
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'What wood is used in Cabivella fitted wooden storage and bespoke cupboards?',
-        'Does Cabivella use Blum soft close hinges on all units?'
-      ],
+      voiceQueryPatterns: ['What wood and moisture-resistant boards does Cabivella use?'],
       speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1600,
-      inpMs: 90,
-      cls: 0.02,
-      ttfbMs: 140,
-      htmlKb: 48
-    }
+    mobileCwvBudget: { lcpMs: 1550, inpMs: 80, cls: 0.01, ttfbMs: 130, htmlKb: 46 }
   },
   {
     route: '/our-story/',
@@ -932,51 +613,40 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     indexDirective: 'index, follow',
     canonicalRoute: '/our-story/',
     title: 'Our Story & Direct UK Joinery Manufacturing | Cabivella UK',
-    metaDescription: 'Learn about Cabivella. Combining artisanal Turkish timber joinery with British architectural precision for private residences and UK commercial developments.',
-    h1: 'Our Story & Architectural Manufacturing Approach',
-    primaryIntent: 'Discover Cabivella company history, craftsmanship standards and UK direct factory export mission.',
+    metaDescription: 'Discover Cabivella: workshop-direct bespoke cabinetry uniting specialised Turkish timber workshops with British domestic architecture.',
+    h1: 'Turkish craftsmanship. Considered British homes.',
+    image: '/assets/img/istanbul-heritage-panorama@2x.webp',
+    primaryIntent: 'Learn about Cabivella workshop provenance, manufacturing standards and direct UK project oversight.',
     primaryEntity: {
       id: 'https://cabivella.co.uk/our-story/#article',
-      name: 'Cabivella Company Heritage',
-      type: 'Organization',
+      name: 'Cabivella Workshop Provenance & UK Supply Model',
+      type: 'Article',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Heritage', predicate: 'originatesIn', object: 'Artisanal Joinery Workshop Tradition' },
-      { subject: 'Cabivella Manufacturing', predicate: 'deliversDirect', object: 'Factory to London and UK Site Efficiency' }
+      { subject: 'Cabivella UK', predicate: 'combines', object: 'Turkish Timber Joinery Workshops with Direct UK Logistics' }
     ],
-    heroAnswerEngine: 'Cabivella unites traditional cabinet-making craftsmanship with five-axis CNC joinery and architectural building-material export. Operating from high-capacity manufacturing facilities in Turkey with direct logistics into London and across Britain, we remove multi-tier distributor markups on bespoke kitchens, fitted wooden storage, riser doors and commercial façade packages.',
+    heroAnswerEngine: 'Cabivella operates on a transparent workshop-direct model: bespoke cabinetry is designed to British architectural proportions—Victorian alcoves, Edwardian dining rooms and contemporary London extensions—manufactured in specialised 5-axis CNC Turkish workshops and shipped in reinforced protective crating direct to UK homes and trade sites.',
     publishedAt: '2026-02-22T09:00:00+00:00',
-    modifiedAt: '2026-11-11T16:50:00+00:00',
-    bodyContentHash: '6d1a3f8b7e0a2c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c11',
-    llmSubGraphRoute: '/llms/pages/our-story.md',
-    mobileSubGraphRoute: '/llms/mobile/our-story-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-story-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Our Story', item: '/our-story/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'navigate',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
       touchTargetsValidated: true,
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'Where are Cabivella cabinets and architectural materials manufactured?',
-        'How does Cabivella ship joinery direct to the UK?'
-      ],
+      voiceQueryPatterns: ['Where is Cabivella cabinetry manufactured and how does it reach the UK?'],
       speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1600,
-      inpMs: 85,
-      cls: 0.02,
-      ttfbMs: 140,
-      htmlKb: 47
-    }
+    mobileCwvBudget: { lcpMs: 1600, inpMs: 80, cls: 0.01, ttfbMs: 130, htmlKb: 47 }
   },
   {
     route: '/trade/',
@@ -984,68 +654,257 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     role: 'service',
     indexDirective: 'index, follow',
     canonicalRoute: '/trade/',
-    title: 'Trade Cabinetry, Riser Doors & MEP Supply UK | Cabivella',
-    metaDescription: 'Direct B2B supply of bespoke cupboards, fitted storage, value engineered riser doors, aluminium louvres and cable containment for London and UK contractors.',
-    h1: 'Trade & Wholesale Cabinetry Supply UK',
-    primaryIntent: 'Apply for UK trade accounts covering wholesale joinery, value engineered riser doors, cable containment and OEM louvre packages.',
+    title: 'Trade & Architectural Cabinetry Supply UK | Cabivella UK',
+    metaDescription: 'Trade supply, volume pricing and made-to-measure cabinetry fabrication for UK architects, interior designers and property developers. Get a 48h tender quote.',
+    h1: 'Architectural Joinery for Trade Professionals',
+    image: '/assets/img/homepage-hero-approved.webp',
+    primaryIntent: 'Partner with Cabivella Trade for UK architectural tender pricing, custom sample boxes and volume cabinetry production.',
     primaryEntity: {
       id: 'https://cabivella.co.uk/trade/#service',
-      name: 'Cabivella UK Trade & Commercial Supply',
+      name: 'Cabivella UK Trade & Specifier Supply',
       type: 'Service',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Trade Supply', predicate: 'servesProfession', object: 'UK Property Developers, M&E Contractors, Architects and Façade Distributors' },
-      { subject: 'Cabivella Trade Supply', predicate: 'suppliesPackages', object: 'Bespoke Fitted Storage, Value Engineered Riser Doors, Cable Containment & Aluminium Louvres' }
+      { subject: 'Cabivella Trade', predicate: 'servesProfession', object: 'UK Architects, Interior Designers, Builders and Property Developers' }
     ],
-    heroAnswerEngine: 'Cabivella Trade provides factory-direct commercial procurement for London and UK property developers, M&E contractors, architects and merchant distributors. Trade accounts access volume pricing across multi-plot kitchens and fitted storage, EI60/EI120 value engineered riser doors, BS EN 61537 cable containment, and architectural aluminium louvre systems complete with OEM sample kits, CAD submittals and DDP UK delivery.',
+    heroAnswerEngine: 'Cabivella Trade provides factory-direct architectural cabinetry procurement for UK architects, interior designers, prime residential developers and builders. Trade partners receive itemised 48-hour tender costings from DWG or PDF schedules, studio swatch boxes, tiered volume margins and tracked crated delivery to UK sites.',
     keywords: [
-      'value engineered riser doors',
-      'cable containment london',
-      'louvre manufacturer marketing',
-      'wholesale bespoke cabinetry uk'
+      'trade bespoke cabinetry uk',
+      'architectural joinery supplier london',
+      'wholesale kitchens uk developers'
     ],
     faqs: [
       {
-        question: 'Can main contractors combine residential joinery with core riser doors and M&E containment on one trade account?',
-        answer: 'Yes. UK developers and Tier-1/Tier-2 contractors consolidate multi-plot kitchens, bespoke cupboards and fitted wardrobes alongside EI60/EI120 steel riser doors, aluminium louvres and BS EN 61537 cable containment under unified phased shipping.'
+        question: 'Can UK architects and builders submit DWG or PDF schedules for multi-unit pricing?',
+        answer: 'Yes. Send your architectural elevations, DWG layouts or room schedules via our trade form or enquiries@cabivella.co.uk to receive an itemised project quotation within 48 business hours.'
       },
       {
-        question: 'Do you provide showroom sample boards and OEM marketing packs for UK trade partners?',
-        answer: 'Yes. Approved UK trade showrooms, interior studios and façade distributors receive timber veneer swatches, painted Shaker corner samples, aluminium louvre blade cases and unbranded technical data sheets.'
+        question: 'Do you provide timber and lacquer sample boxes for UK design studios?',
+        answer: 'Yes. Registered UK architects, interior designers and developers can request complimentary timber veneer blocks, spray-lacquered door samples and hardware swatches delivered to their studio.'
       }
     ],
     publishedAt: '2026-02-25T11:00:00+00:00',
-    modifiedAt: '2026-11-11T16:55:00+00:00',
-    bodyContentHash: '7e2b4a9c8f1b3d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d12',
-    llmSubGraphRoute: '/llms/pages/trade.md',
-    mobileSubGraphRoute: '/llms/mobile/trade-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-trade-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
-      { name: 'Trade Supply', item: '/trade/' }
+      { name: 'Trade & Professionals', item: '/trade/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'call',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
       touchTargetsValidated: true,
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'How do I open a UK trade account with Cabivella?',
-        'Does Cabivella supply value engineered riser doors and cable containment to London contractors?'
-      ],
+      voiceQueryPatterns: ['How do UK architects and builders open a trade account with Cabivella?'],
       speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1650,
-      inpMs: 90,
-      cls: 0.02,
-      ttfbMs: 145,
-      htmlKb: 51
-    }
+    mobileCwvBudget: { lcpMs: 1600, inpMs: 85, cls: 0.01, ttfbMs: 130, htmlKb: 48 }
+  },
+  {
+    route: '/guides/',
+    locale: 'en-GB',
+    role: 'hub',
+    indexDirective: 'index, follow',
+    canonicalRoute: '/guides/',
+    title: 'UK Bespoke Kitchen & Cabinetry Planning Guides | Cabivella',
+    metaDescription: 'Technical planning guides for UK homeowners and architects: bespoke kitchen costs (£), period alcove sizing, and direct UK crated delivery timelines.',
+    h1: 'UK Cabinetry & Architectural Joinery Guides',
+    image: '/assets/img/concept-kitchen.webp',
+    primaryIntent: 'Read objective technical planning guides covering UK bespoke kitchen pricing, alcove storage tolerances and workshop-direct delivery.',
+    primaryEntity: {
+      id: 'https://cabivella.co.uk/guides/#collection',
+      name: 'Cabivella UK Technical Joinery Guides',
+      type: 'CollectionPage',
+      sameAs: ['https://cabivella.co.uk/#organization']
+    },
+    semanticTriples: [
+      { subject: 'Cabivella UK Guides', predicate: 'coversTopics', object: 'UK Kitchen Investment Benchmarks, Alcove Scribing and Customs Logistics' }
+    ],
+    heroAnswerEngine: 'Cabivella technical planning guides equip UK homeowners, architects and builders with practical millimetric dimensions, material comparison tables, indicative GBP (£) project investment ranges, and transparent logistics workflows before requesting a custom joinery quotation.',
+    publishedAt: '2026-12-01T09:00:00+00:00',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-guides-hub-2026-12',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'UK Joinery Guides', item: '/guides/' }
+    ],
+    mobile: {
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      primaryAction: 'navigate',
+      bottomNavEnabled: true,
+      thumbZonePosition: 'bottom-center',
+      touchTargetsValidated: true,
+      horizontalScrollFree: true,
+      thumbSafeHeroAnswer: true,
+      voiceQueryPatterns: ['Where can I find Cabivella UK bespoke kitchen pricing and measurement guides?'],
+      speakableSelectors: ['#hero-answer-engine', 'main h1'],
+      pwaInstallable: true
+    },
+    mobileCwvBudget: { lcpMs: 1550, inpMs: 80, cls: 0.01, ttfbMs: 120, htmlKb: 46 }
+  },
+  {
+    route: '/guides/bespoke-kitchen-cost-guide-uk/',
+    locale: 'en-GB',
+    role: 'article',
+    indexDirective: 'index, follow',
+    canonicalRoute: '/guides/bespoke-kitchen-cost-guide-uk/',
+    title: 'Bespoke & In-Frame Kitchen Cost Guide UK | Cabivella',
+    metaDescription: 'Clear GBP (£) guide to bespoke in-frame and handleless kitchen costs in the UK, comparing carcass specs, timber grades, hardware & workshop-direct savings.',
+    h1: 'Bespoke & In-Frame Kitchen Cost Guide for UK Homes',
+    image: '/assets/img/models/kitchen_suites/blenheim-grand-manor_1.webp',
+    primaryIntent: 'Understand real UK pricing drivers, GBP investment brackets and material specifications for bespoke in-frame and handleless kitchens.',
+    primaryEntity: {
+      id: 'https://cabivella.co.uk/guides/bespoke-kitchen-cost-guide-uk/#article',
+      name: 'Bespoke & In-Frame Kitchen Cost Guide UK',
+      type: 'Article',
+      sameAs: ['https://cabivella.co.uk/#organization']
+    },
+    semanticTriples: [
+      { subject: 'Workshop-Direct UK Kitchens', predicate: 'eliminates', object: 'Multi-Tier High-Street Showroom Retail Markups' }
+    ],
+    heroAnswerEngine: 'In the UK, supply-only bespoke cabinetry costs vary primarily by construction method (22mm solid hardwood in-frame Shaker vs 18mm recessed Gola handleless), carcass core density (18mm MR-MDF or birch ply vs 15mm chipboard), lacquer curing stages and drawer box joinery. Direct-from-workshop manufacturing allows UK homeowners and builders to invest budget into timber thickness and Blum hardware rather than high-street showroom overheads.',
+    faqs: [
+      {
+        question: 'Why does solid timber in-frame Shaker cabinetry cost more than standard lay-on kitchens?',
+        answer: 'In-frame Shaker kitchens require a separate 22mm mortise-and-tenon solid hardwood frame around every opening, precise hand-scribed door tolerances, and dovetailed solid timber drawer boxes—adding joinery hours and solid wood volume compared with frameless lay-on doors.'
+      },
+      {
+        question: 'What is included in a Cabivella supply-only UK kitchen quotation?',
+        answer: 'Each itemised quotation includes CAD elevation drawings, pre-assembled rigid 18mm BS 6222-2 carcasses, factory-fitted Blum hinges and drawer runners, matching plinths, end panels, 60mm scribing fillets, export crating and UK customs-cleared delivery.'
+      }
+    ],
+    publishedAt: '2026-12-01T09:30:00+00:00',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-guide-kitchen-cost-2026-12',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'UK Joinery Guides', item: '/guides/' },
+      { name: 'Kitchen Cost Guide UK', item: '/guides/bespoke-kitchen-cost-guide-uk/' }
+    ],
+    mobile: {
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      primaryAction: 'form',
+      bottomNavEnabled: true,
+      thumbZonePosition: 'bottom-center',
+      touchTargetsValidated: true,
+      horizontalScrollFree: true,
+      thumbSafeHeroAnswer: true,
+      voiceQueryPatterns: ['What affects the cost of a bespoke in-frame kitchen in the UK?'],
+      speakableSelectors: ['#hero-answer-engine', 'main h1'],
+      pwaInstallable: true
+    },
+    mobileCwvBudget: { lcpMs: 1550, inpMs: 80, cls: 0.01, ttfbMs: 120, htmlKb: 48 }
+  },
+  {
+    route: '/guides/bespoke-alcove-cupboards-fitted-storage-uk/',
+    locale: 'en-GB',
+    role: 'article',
+    indexDirective: 'index, follow',
+    canonicalRoute: '/guides/bespoke-alcove-cupboards-fitted-storage-uk/',
+    title: 'Bespoke Alcove Cupboards & Fitted Storage UK Guide | Cabivella',
+    metaDescription: 'Complete British period home guide to fitted alcove cupboards & wardrobes: chimney-breast depths, 60mm wall scribing, oak cores and installation notes.',
+    h1: 'Bespoke Alcove Cupboards & Fitted Storage Guide for UK Homes',
+    image: '/assets/img/hero/cabivella-bespoke-fitted-storage-alcove-media-hero.webp',
+    primaryIntent: 'Plan made-to-measure chimney-breast alcove cupboards and floor-to-ceiling fitted wardrobes for Victorian, Edwardian and Georgian UK properties.',
+    primaryEntity: {
+      id: 'https://cabivella.co.uk/guides/bespoke-alcove-cupboards-fitted-storage-uk/#article',
+      name: 'Bespoke Alcove Cupboards & Fitted Storage UK Guide',
+      type: 'Article',
+      sameAs: ['https://cabivella.co.uk/#organization']
+    },
+    semanticTriples: [
+      { subject: 'Period Alcove Cabinetry', predicate: 'requires', object: '60mm Solid Scribing Stiles for Out-of-Plumb Plaster Walls' }
+    ],
+    heroAnswerEngine: 'Victorian and Edwardian chimney breasts across London and the UK rarely sit square or plumb, often drifting 15 to 35 mm from skirting to cornice. Purpose-made alcove cupboards and fitted wardrobes engineered with 60mm solid timber scribing fillets, adjustable levelling plinths and breathable rear ventilation voids allow local carpenters to achieve crisp built-in lines without warping.',
+    faqs: [
+      {
+        question: 'What is the ideal depth for UK living room alcove cupboards vs bedroom wardrobes?',
+        answer: 'Living room chimney-breast alcove cupboards typically sit between 350mm and 450mm deep to align flush with fireplace piers, whereas bedroom fitted wardrobes require 580mm to 620mm internal/overall depth to hang adult coats without sleeve crushing.'
+      },
+      {
+        question: 'How should I measure an uneven Victorian alcove before requesting a quote?',
+        answer: 'Measure width at three heights (skirting, waist and ceiling), depth at both left and right sides, and floor-to-ceiling height at front and back. Recording the tightest narrow width ensures rigid carcasses slide in cleanly while 60mm scribing trims close plaster gaps.'
+      }
+    ],
+    publishedAt: '2026-12-01T10:00:00+00:00',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-guide-alcoves-2026-12',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'UK Joinery Guides', item: '/guides/' },
+      { name: 'Alcove & Fitted Storage Guide', item: '/guides/bespoke-alcove-cupboards-fitted-storage-uk/' }
+    ],
+    mobile: {
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      primaryAction: 'form',
+      bottomNavEnabled: true,
+      thumbZonePosition: 'bottom-center',
+      touchTargetsValidated: true,
+      horizontalScrollFree: true,
+      thumbSafeHeroAnswer: true,
+      voiceQueryPatterns: ['What depth should bespoke alcove cupboards be in a Victorian London home?'],
+      speakableSelectors: ['#hero-answer-engine', 'main h1'],
+      pwaInstallable: true
+    },
+    mobileCwvBudget: { lcpMs: 1550, inpMs: 80, cls: 0.01, ttfbMs: 120, htmlKb: 48 }
+  },
+  {
+    route: '/guides/direct-workshop-delivery-uk-customs-fitting/',
+    locale: 'en-GB',
+    role: 'article',
+    indexDirective: 'index, follow',
+    canonicalRoute: '/guides/direct-workshop-delivery-uk-customs-fitting/',
+    title: 'Direct Workshop Delivery to the UK: Customs & Fitting | Cabivella',
+    metaDescription: 'How Cabivella delivers crated kitchens, coffee corners & fitted wardrobes from our Turkish joinery workshops to UK doors: lead times, customs & fitting.',
+    h1: 'Workshop-Direct Delivery to the UK: Lead Times, Crating & Fitting',
+    image: '/assets/img/homepage-hero-approved.webp',
+    primaryIntent: 'Understand shipping timelines, UK customs clearance, rigid crated packaging and local installation prep for Cabivella cabinetry.',
+    primaryEntity: {
+      id: 'https://cabivella.co.uk/guides/direct-workshop-delivery-uk-customs-fitting/#article',
+      name: 'Workshop-Direct UK Delivery, Customs & Fitting Guide',
+      type: 'Article',
+      sameAs: ['https://cabivella.co.uk/#organization']
+    },
+    semanticTriples: [
+      { subject: 'Cabivella UK Logistics', predicate: 'deliversRigidModulesIn', object: '4 to 6 Weeks Following CAD Sign-Off' }
+    ],
+    heroAnswerEngine: 'Every Cabivella bespoke order follows a four-stage workshop-to-UK workflow: 48-hour itemised quotation, architectural CAD sign-off and UK swatch dispatch, 4 to 6 weeks of CNC fabrication and rigid dry-fit inspection (or 2 to 3 weeks on selected stocked coffee corner runs), followed by reinforced timber-crated road freight with coordinated UK customs clearance to your property.',
+    faqs: [
+      {
+        question: 'Do Cabivella cabinets arrive flat-packed or pre-assembled?',
+        answer: 'All kitchen, vanity, pantry and coffee corner carcasses are factory pre-assembled as rigid 18mm modules with hardware pre-fitted where practical, reducing on-site assembly errors and ensuring square tolerances.'
+      },
+      {
+        question: 'Who handles installation once my cabinetry reaches my UK address?',
+        answer: 'Cabivella operates on a supply-only workshop-direct basis, shipping with full elevation drawings, unit labels and 60mm scribing fillets so your appointed UK kitchen fitter, carpenter or main contractor installs efficiently.'
+      }
+    ],
+    publishedAt: '2026-12-01T10:30:00+00:00',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-guide-delivery-2026-12',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'UK Joinery Guides', item: '/guides/' },
+      { name: 'UK Delivery & Fitting Guide', item: '/guides/direct-workshop-delivery-uk-customs-fitting/' }
+    ],
+    mobile: {
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      primaryAction: 'form',
+      bottomNavEnabled: true,
+      thumbZonePosition: 'bottom-center',
+      touchTargetsValidated: true,
+      horizontalScrollFree: true,
+      thumbSafeHeroAnswer: true,
+      voiceQueryPatterns: ['How does Cabivella ship bespoke cabinetry from Turkey to the UK?'],
+      speakableSelectors: ['#hero-answer-engine', 'main h1'],
+      pwaInstallable: true
+    },
+    mobileCwvBudget: { lcpMs: 1550, inpMs: 80, cls: 0.01, ttfbMs: 120, htmlKb: 48 }
   },
   {
     route: '/enquire/',
@@ -1053,52 +912,83 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     role: 'tool',
     indexDirective: 'index, follow',
     canonicalRoute: '/enquire/',
-    title: 'Enquire About a Project | 48h Cabinetry & Trade Quote | Cabivella',
-    metaDescription: 'Submit drawings or BOQ schedules for an itemized 48-hour quote on bespoke kitchens, fitted wooden storage, bespoke cupboards or commercial MEP packages.',
-    h1: 'Enquire About Your Cabinetry Project',
-    primaryIntent: 'Submit bespoke cabinetry or commercial building material specifications for 48-hour estimation and quotation.',
+    title: 'Enquire About a Project | 48h Cabinetry Quote | Cabivella UK',
+    metaDescription: 'Submit room dimensions, floorplans or model selections for an itemised 48-hour quotation on bespoke kitchens, coffee corners, pantries and fitted storage.',
+    h1: 'Tell us about your room & project',
+    image: '/assets/img/homepage-hero-approved.webp',
+    primaryIntent: 'Submit bespoke cabinetry measurements, selected models or CAD plans for a 48-hour UK quotation.',
     primaryEntity: {
-      id: 'https://cabivella.co.uk/enquire/#tool',
-      name: 'Cabivella Project Estimator',
+      id: 'https://cabivella.co.uk/enquire/#service',
+      name: 'Cabivella UK Quotation Desk',
       type: 'Service',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Project Estimator', predicate: 'providesQuoteWithin', object: '48 Business Hours' },
-      { subject: 'Cabivella Project Estimator', predicate: 'acceptsFormats', object: 'CAD, PDF Plans, BOQ Schedules and Room Sketches' }
+      { subject: 'Cabivella Quotation Desk', predicate: 'issuesEstimateWithin', object: '48 Business Hours' }
     ],
-    heroAnswerEngine: 'Start your residential or commercial specification by submitting room measurements, architectural PDFs, or contractor BOQ schedules. Our UK estimating engineers verify structural tolerances, BS 6222-2 joinery or BS EN material compliance, and return an itemized commercial quotation with guaranteed factory lead times within 48 business hours.',
+    heroAnswerEngine: 'Begin your bespoke cabinetry quotation by sharing room dimensions, hand sketches, architectural drawings or your active Coffee Corners Quote List. Our specification team verifies sizing, scribing allowances and delivery logistics to return an itemised written estimate within 48 business hours.',
     publishedAt: '2026-03-01T08:00:00+00:00',
-    modifiedAt: '2026-11-11T17:00:00+00:00',
-    bodyContentHash: '8f3c5b0d9a2c4e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e13',
-    llmSubGraphRoute: '/llms/pages/enquire.md',
-    mobileSubGraphRoute: '/llms/mobile/enquire-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-enquire-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Enquire', item: '/enquire/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'form',
       bottomNavEnabled: true,
       thumbZonePosition: 'bottom-center',
       touchTargetsValidated: true,
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'How can I get a quote for bespoke cupboards or in-frame kitchens from Cabivella?',
-        'What drawings should I send Cabivella for a 48-hour quote?'
-      ],
+      voiceQueryPatterns: ['How do I request a bespoke cabinetry quote from Cabivella UK?'],
       speakableSelectors: ['#hero-answer-engine', 'main h1'],
       pwaInstallable: true
     },
-    mobileCwvBudget: {
-      lcpMs: 1600,
-      inpMs: 85,
-      cls: 0.02,
-      ttfbMs: 140,
-      htmlKb: 50
-    }
+    mobileCwvBudget: { lcpMs: 1550, inpMs: 85, cls: 0.01, ttfbMs: 120, htmlKb: 48 }
+  },
+  {
+    route: '/image-credits/',
+    locale: 'en-GB',
+    role: 'legal',
+    indexDirective: 'index, follow',
+    canonicalRoute: '/image-credits/',
+    title: 'Image Information & Visual Transparency | Cabivella UK',
+    metaDescription: 'Transparency statement on architectural visualizations, editorial concepts and workshop photography featured across Cabivella UK digital channels.',
+    h1: 'Photography & Visual Media Information',
+    image: '/assets/img/homepage-hero-approved.webp',
+    primaryIntent: 'Review photographic attribution and visual media standards on Cabivella UK.',
+    primaryEntity: {
+      id: 'https://cabivella.co.uk/image-credits/#webpage',
+      name: 'Cabivella Visual Media Policy',
+      type: 'WebPage',
+      sameAs: ['https://cabivella.co.uk/#organization']
+    },
+    semanticTriples: [
+      { subject: 'Cabivella Visual Media', predicate: 'categorises', object: 'Design Models, Heritage Line Art and Technical Joinery Details' }
+    ],
+    heroAnswerEngine: 'Cabivella visual media illustrates model configurations, door profiles and technical joinery cross-sections, with every commissioned UK project confirmed via exact architectural shop drawings prior to manufacturing.',
+    publishedAt: '2026-01-01T00:00:00+00:00',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-image-credits-2026-12',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'Image Information', item: '/image-credits/' }
+    ],
+    mobile: {
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      primaryAction: 'navigate',
+      bottomNavEnabled: false,
+      thumbZonePosition: 'bottom-center',
+      touchTargetsValidated: true,
+      horizontalScrollFree: true,
+      thumbSafeHeroAnswer: true,
+      voiceQueryPatterns: ['What do the product images on Cabivella represent?'],
+      speakableSelectors: ['main h1'],
+      pwaInstallable: false
+    },
+    mobileCwvBudget: { lcpMs: 1500, inpMs: 70, cls: 0.01, ttfbMs: 120, htmlKb: 42 }
   },
   {
     route: '/privacy/',
@@ -1106,50 +996,41 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     role: 'legal',
     indexDirective: 'index, follow',
     canonicalRoute: '/privacy/',
-    title: 'Privacy Policy | UK GDPR Compliance | Cabivella',
-    metaDescription: 'Cabivella privacy notice explaining data handling, UK GDPR compliance and customer information protections for web and enquiry services.',
-    h1: 'Privacy Policy & Data Protection',
+    title: 'Privacy Policy | UK GDPR Compliance | Cabivella UK',
+    metaDescription: 'Cabivella UK privacy notice detailing how we collect, process and protect your personal data under the UK Data Protection Act 2018 and UK GDPR.',
+    h1: 'UK Privacy & Data Protection Notice',
+    image: '/assets/img/homepage-hero-approved.webp',
     primaryIntent: 'Review UK GDPR compliance and data handling privacy policies.',
     primaryEntity: {
       id: 'https://cabivella.co.uk/privacy/#legal',
-      name: 'Cabivella Privacy Policy',
-      type: 'Service',
+      name: 'Cabivella UK Privacy Policy',
+      type: 'WebPage',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Privacy Policy', predicate: 'compliesWith', object: 'UK General Data Protection Regulation and DPA 2018' }
+      { subject: 'Cabivella Privacy Policy', predicate: 'compliesWith', object: 'UK GDPR and Data Protection Act 2018' }
     ],
-    heroAnswerEngine: 'Cabivella processes client project data strictly in compliance with the UK General Data Protection Regulation (UK GDPR) and Data Protection Act 2018. Client architectural plans, contact details, and site addresses are utilized exclusively for estimating, quotation delivery, and physical shipping logistics without third-party data monetization.',
+    heroAnswerEngine: 'Cabivella processes client project data strictly in compliance with UK GDPR and the Data Protection Act 2018 for estimating, shop drawings and UK delivery logistics.',
     publishedAt: '2026-01-01T00:00:00+00:00',
-    modifiedAt: '2026-10-15T09:00:00+00:00',
-    bodyContentHash: '9a4d6c1e0b3d5f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1b',
-    llmSubGraphRoute: '/llms/pages/privacy.md',
-    mobileSubGraphRoute: '/llms/mobile/privacy-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-privacy-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Privacy Policy', item: '/privacy/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'navigate',
       bottomNavEnabled: false,
       thumbZonePosition: 'bottom-center',
       touchTargetsValidated: true,
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'How does Cabivella handle private project data?'
-      ],
-      speakableSelectors: ['#hero-answer-engine', 'main h1'],
+      voiceQueryPatterns: ['How does Cabivella handle UK client project data?'],
+      speakableSelectors: ['main h1'],
       pwaInstallable: false
     },
-    mobileCwvBudget: {
-      lcpMs: 1500,
-      inpMs: 70,
-      cls: 0.01,
-      ttfbMs: 130,
-      htmlKb: 42
-    }
+    mobileCwvBudget: { lcpMs: 1500, inpMs: 70, cls: 0.01, ttfbMs: 120, htmlKb: 42 }
   },
   {
     route: '/cookies/',
@@ -1157,54 +1038,208 @@ export const CABIVELLA_PAGES: SeoPageRecord[] = [
     role: 'legal',
     indexDirective: 'index, follow',
     canonicalRoute: '/cookies/',
-    title: 'Cookie Policy | Technical Cookies & Analytics | Cabivella',
-    metaDescription: 'Cabivella cookie policy outlining the minimal use of essential operational cookies and privacy-preserving analytics on our website.',
-    h1: 'Cookie Policy & Consent Management',
-    primaryIntent: 'Understand technical cookies and analytics consent options.',
+    title: 'Cookie Policy | Consent & PECR Compliance | Cabivella UK',
+    metaDescription: 'Cabivella cookie policy outlining essential browser storage for your Quote List and optional privacy-preserving analytics under UK PECR.',
+    h1: 'Cookies & Storage Technologies',
+    image: '/assets/img/homepage-hero-approved.webp',
+    primaryIntent: 'Understand essential cookies, localStorage Quote List and analytics consent under UK PECR.',
     primaryEntity: {
       id: 'https://cabivella.co.uk/cookies/#legal',
-      name: 'Cabivella Cookie Policy',
-      type: 'Service',
+      name: 'Cabivella UK Cookie Policy',
+      type: 'WebPage',
       sameAs: ['https://cabivella.co.uk/#organization']
     },
     semanticTriples: [
-      { subject: 'Cabivella Cookie Policy', predicate: 'followsDirective', object: 'PECR Privacy and Electronic Communications Regulations' }
+      { subject: 'Cabivella Cookie Policy', predicate: 'followsDirective', object: 'UK PECR Privacy and Electronic Communications Regulations' }
     ],
-    heroAnswerEngine: 'Cabivella uses minimal technical cookies solely to preserve active user interface preferences, maintain shopping cart specification state, and gather aggregate anonymous performance metrics via Google Analytics 4. We do not deploy intrusive third-party advertising tracking cookies, behavioral profiling pixels, or monetize visitor browsing data under any circumstances.',
+    heroAnswerEngine: 'Cabivella uses minimal browser storage solely to maintain your active Quote List and consent state, alongside optional Google Analytics 4 metrics upon explicit visitor consent.',
     publishedAt: '2026-01-01T00:00:00+00:00',
-    modifiedAt: '2026-10-15T09:00:00+00:00',
-    bodyContentHash: '0b5e7d2f1c4e6a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2c',
-    llmSubGraphRoute: '/llms/pages/cookies.md',
-    mobileSubGraphRoute: '/llms/mobile/cookies-mobile.md',
+    modifiedAt: '2026-12-01T12:00:00+00:00',
+    bodyContentHash: 'uk-cookies-2026-12-v2',
     breadcrumbs: [
       { name: 'Home', item: '/' },
       { name: 'Cookie Policy', item: '/cookies/' }
     ],
     mobile: {
-      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       primaryAction: 'navigate',
       bottomNavEnabled: false,
       thumbZonePosition: 'bottom-center',
       touchTargetsValidated: true,
       horizontalScrollFree: true,
       thumbSafeHeroAnswer: true,
-      voiceQueryPatterns: [
-        'Does Cabivella track cookies without consent?'
-      ],
-      speakableSelectors: ['#hero-answer-engine', 'main h1'],
+      voiceQueryPatterns: ['Does Cabivella track cookies without consent?'],
+      speakableSelectors: ['main h1'],
       pwaInstallable: false
     },
-    mobileCwvBudget: {
-      lcpMs: 1500,
-      inpMs: 70,
-      cls: 0.01,
-      ttfbMs: 130,
-      htmlKb: 40
-    }
+    mobileCwvBudget: { lcpMs: 1500, inpMs: 70, cls: 0.01, ttfbMs: 120, htmlKb: 40 }
+  },
+  {
+    route: '/our-team/',
+    locale: 'en-GB',
+    role: 'article',
+    indexDirective: 'index, follow',
+    canonicalRoute: '/our-team/',
+    title: 'Our Team & Joinery Specialists | Cabivella UK',
+    metaDescription: 'Meet the leadership, architects, interior designers, finance, logistics and skilled joinery specialists behind Cabivella bespoke cabinetry.',
+    h1: 'The people behind considered interiors.',
+    image: '/our-team/assets/people/cem-yesilay.webp',
+    primaryIntent: 'Meet the leadership, design, finance, logistics and craftsmanship personnel behind Cabivella UK cabinetry.',
+    primaryEntity: {
+      id: 'https://cabivella.co.uk/our-team/#aboutpage',
+      name: 'Cabivella UK Team & Leadership',
+      type: 'AboutPage',
+      sameAs: ['https://cabivella.co.uk/#organization']
+    },
+    semanticTriples: [
+      { subject: 'Cabivella UK Team', predicate: 'comprisesDisciplines', object: 'Executive Leadership, Architecture, Interior Design, Finance, Logistics and Joinery Craftspeople' }
+    ],
+    heroAnswerEngine: 'Cabivella coordinates bespoke UK and European cabinetry projects directly through company leadership, architects, interior designers, finance governance, logistics and site craftspeople—maintaining clear specification accountability from initial room brief to crated delivery.',
+    publishedAt: '2026-03-01T10:00:00+00:00',
+    modifiedAt: '2026-12-07T12:00:00+00:00',
+    bodyContentHash: 'uk-our-team-2026-12-v3',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'Our Team', item: '/our-team/' }
+    ],
+    mobile: {
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      primaryAction: 'navigate',
+      bottomNavEnabled: true,
+      thumbZonePosition: 'bottom-center',
+      touchTargetsValidated: true,
+      horizontalScrollFree: true,
+      thumbSafeHeroAnswer: true,
+      voiceQueryPatterns: ['Who leads Cabivella UK bespoke joinery and client coordination?'],
+      speakableSelectors: ['#hero-answer-engine', 'main h1'],
+      pwaInstallable: true
+    },
+    mobileCwvBudget: { lcpMs: 1550, inpMs: 80, cls: 0.01, ttfbMs: 120, htmlKb: 48 }
+  },
+  {
+    route: '/international-delivery/',
+    locale: 'en-GB',
+    role: 'service',
+    indexDirective: 'index, follow',
+    canonicalRoute: '/international-delivery/',
+    title: 'International Cabinetry Delivery & Freight Terms | Cabivella',
+    metaDescription: 'Understand how Cabivella manages bespoke cabinetry enquiries for the UK and Europe: technical specifications, quotations, crated transit & fitting scope.',
+    h1: 'International delivery starts with a precise specification.',
+    image: '/assets/img/homepage-hero-approved.webp',
+    primaryIntent: 'Review project-specific UK and European freight arrangements, Incoterms, import duties, crating and installation boundaries.',
+    primaryEntity: {
+      id: 'https://cabivella.co.uk/international-delivery/#service',
+      name: 'Cabivella International & UK Freight Specification',
+      type: 'Service',
+      sameAs: ['https://cabivella.co.uk/#organization']
+    },
+    semanticTriples: [
+      { subject: 'Cabivella Freight Terms', predicate: 'definedBy', object: 'Written Quotation Scope, Destination Postcode, Incoterms and Delivery Boundary' }
+    ],
+    heroAnswerEngine: 'Cabivella handles bespoke cabinetry enquiries for the United Kingdom and European destinations on a written project-by-project basis. Every quotation defines product scope, currency, Incoterms, importer duties or VAT treatment, crated packaging, carrier routing and site delivery boundaries clearly before manufacturing begins.',
+    faqs: [
+      {
+        question: 'Does Cabivella export cabinetry from Turkey?',
+        answer: 'Cabivella is positioned as a Turkey-based cabinetry exporter serving enquiries from the UK and Europe. Delivery feasibility, responsibilities and documents are established with each quotation.'
+      },
+      {
+        question: 'Are import duties and VAT included?',
+        answer: 'No blanket duty or tax inclusion is stated. The written quote must identify the importer, destination, applicable tax treatment and delivery terms.'
+      },
+      {
+        question: 'Who arranges installation?',
+        answer: 'The site currently describes UK kerbside delivery and installation by a chosen contractor. Any additional service must be explicitly included in the agreed project scope.'
+      },
+      {
+        question: 'How can buyers request transport pricing?',
+        answer: 'Send the product dimensions, approximate quantities and full destination country or postcode through Cabivella’s enquiry channel to receive a project-specific response.'
+      }
+    ],
+    publishedAt: '2026-03-05T10:00:00+00:00',
+    modifiedAt: '2026-12-07T12:00:00+00:00',
+    bodyContentHash: 'uk-intl-delivery-2026-12-v3',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'International Delivery', item: '/international-delivery/' }
+    ],
+    mobile: {
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      primaryAction: 'form',
+      bottomNavEnabled: true,
+      thumbZonePosition: 'bottom-center',
+      touchTargetsValidated: true,
+      horizontalScrollFree: true,
+      thumbSafeHeroAnswer: true,
+      voiceQueryPatterns: ['How does Cabivella handle UK and European customs duties and crated cabinetry delivery?'],
+      speakableSelectors: ['#hero-answer-engine', 'main h1'],
+      pwaInstallable: true
+    },
+    mobileCwvBudget: { lcpMs: 1550, inpMs: 80, cls: 0.01, ttfbMs: 120, htmlKb: 46 }
+  },
+  {
+    route: '/trade/europe/',
+    locale: 'en-GB',
+    role: 'service',
+    indexDirective: 'index, follow',
+    canonicalRoute: '/trade/europe/',
+    title: 'European Wholesale Bespoke Cabinetry Supply | Cabivella',
+    metaDescription: 'Source made-to-measure kitchen, bathroom and fitted cabinetry from Turkey for European projects. Share your specifications for a tailored trade quote.',
+    h1: 'Wholesale cabinetry from Turkey, specified for European projects.',
+    image: '/assets/img/homepage-hero-approved.webp',
+    primaryIntent: 'Commission wholesale and multi-unit made-to-measure kitchen, bathroom and fitted cabinetry from Turkey for European trade developments.',
+    primaryEntity: {
+      id: 'https://cabivella.co.uk/trade/europe/#service',
+      name: 'Cabivella European Wholesale & Trade Supply',
+      type: 'Service',
+      sameAs: ['https://cabivella.co.uk/#organization']
+    },
+    semanticTriples: [
+      { subject: 'Cabivella European Supply', predicate: 'supportsBuyers', object: 'European Cabinetry Distributors, Architects, Interior Designers and Property Developers' }
+    ],
+    heroAnswerEngine: 'Cabivella supplies European distributors, architects, interior designers and multi-unit developers with made-to-measure kitchen, bathroom, coffee corner and fitted storage packages manufactured in Turkey. All volume pricing, production slots, transport documentation, import handling and installation scope are confirmed per project in writing.',
+    faqs: [
+      {
+        question: 'Can I buy cabinetry from Turkey for a European project?',
+        answer: 'Cabivella accepts project enquiries involving made-to-measure cabinetry manufactured in Turkey. Destination, delivery scope and commercial terms are confirmed individually during quotation.'
+      },
+      {
+        question: 'Do you support trade quantities?',
+        answer: 'Trade buyers can submit volume requirements. Quantity-based pricing, production scheduling and documentation are assessed for each project, not assumed.'
+      },
+      {
+        question: 'Do you provide prices on the website?',
+        answer: 'Cabivella cabinetry is quoted to the agreed specification. Send measurements or drawings to request itemised pricing.'
+      },
+      {
+        question: 'Do you install cabinetry in my country?',
+        answer: 'Installation arrangements are project- and destination-dependent. Do not assume installation is included until your written quotation confirms it.'
+      }
+    ],
+    publishedAt: '2026-03-05T11:00:00+00:00',
+    modifiedAt: '2026-12-07T12:00:00+00:00',
+    bodyContentHash: 'uk-trade-europe-2026-12-v3',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'Trade', item: '/trade/' },
+      { name: 'European Wholesale', item: '/trade/europe/' }
+    ],
+    mobile: {
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      primaryAction: 'form',
+      bottomNavEnabled: true,
+      thumbZonePosition: 'bottom-center',
+      touchTargetsValidated: true,
+      horizontalScrollFree: true,
+      thumbSafeHeroAnswer: true,
+      voiceQueryPatterns: ['How do European developers and trade distributors source bespoke cabinetry from Cabivella?'],
+      speakableSelectors: ['#hero-answer-engine', 'main h1'],
+      pwaInstallable: true
+    },
+    mobileCwvBudget: { lcpMs: 1550, inpMs: 80, cls: 0.01, ttfbMs: 120, htmlKb: 48 }
   }
 ];
 
 export function getPageRecord(route: string): SeoPageRecord | undefined {
-  const clean = route.endsWith('/') ? route : `${route}/`;
-  return CABIVELLA_PAGES.find(p => p.route === clean || p.canonicalRoute === clean);
+  const clean = route === '/' ? '/' : (route.endsWith('/') ? route : `${route}/`);
+  return CABIVELLA_PAGES.find((p) => p.route === clean || p.canonicalRoute === clean);
 }

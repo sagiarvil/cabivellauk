@@ -1,1 +1,118 @@
-/index.html  /  301
+# Cabivella UK Cloudflare Pages 301 Redirects (Parity with firebase.json)
+/index.html / 301
+/contact /enquire/ 301
+/contact/ /enquire/ 301
+/quote /enquire/ 301
+/quote/ /enquire/ 301
+/products /collections/kitchens/ 301
+/products/ /collections/kitchens/ 301
+/pantry /collections/pantry-larder/ 301
+/pantry/ /collections/pantry-larder/ 301
+/kitchens /collections/kitchens/ 301
+/kitchens/ /collections/kitchens/ 301
+/bathrooms /collections/bathrooms/ 301
+/bathrooms/ /collections/bathrooms/ 301
+/coffee-stations /collections/coffee-stations/ 301
+/coffee-stations/ /collections/coffee-stations/ 301
+/storage /collections/fitted-storage/ 301
+/storage/ /collections/fitted-storage/ 301
+
+/ar / 301
+/ar/* / 301
+/fr / 301
+/fr/* / 301
+/de / 301
+/de/* / 301
+/nl / 301
+/nl/* / 301
+
+/mcp /llms.txt 301
+/mcp/* /llms.txt 301
+/llms/* /llms.txt 301
+/agent.txt /llms.txt 301
+/.well-known/agent.json /llms.txt 301
+
+/materials-supply/contact /enquire/ 301
+/materials-supply/contact/ /enquire/ 301
+/materials-supply /trade/ 301
+/materials-supply/* /trade/ 301
+/stone /materials/ 301
+/stone/* /materials/ 301
+/ceramics /materials/ 301
+/ceramics/* /materials/ 301
+/timber /materials/ 301
+/timber/* /materials/ 301
+/doors /collections/kitchen-doors/ 301
+/doors/* /collections/kitchen-doors/ 301
+/bathroom /collections/bathrooms/ 301
+/bathroom/* /collections/bathrooms/ 301
+/facades /trade/ 301
+/facades/* /trade/ 301
+/aluminium /trade/ 301
+/aluminium/* /trade/ 301
+/upvc /trade/ 301
+/upvc/* /trade/ 301
+/steel /trade/ 301
+/steel/* /trade/ 301
+/roofing /trade/ 301
+/roofing/* /trade/ 301
+/insulation /trade/ 301
+/insulation/* /trade/ 301
+/drainage /trade/ 301
+/drainage/* /trade/ 301
+/glazing /trade/ 301
+/glazing/* /trade/ 301
+/chemicals /trade/ 301
+/chemicals/* /trade/ 301
+/electrical /trade/ 301
+/electrical/* /trade/ 301
+/landscape /trade/ 301
+/landscape/* /trade/ 301
+/masonry /trade/ 301
+/masonry/* /trade/ 301
+/modular /trade/ 301
+/modular/* /trade/ 301
+
+/collections/wall-hung-vanities /collections/bathrooms/ 301
+/collections/wall-hung-vanities/* /collections/bathrooms/ 301
+/collections/fluted-vanities /collections/bathrooms/ 301
+/collections/fluted-vanities/* /collections/bathrooms/ 301
+/collections/tall-bathroom-storage /collections/bathrooms/ 301
+/collections/tall-bathroom-storage/* /collections/bathrooms/ 301
+
+/collections/compact-kitchens /collections/kitchens/ 301
+/collections/compact-kitchens/* /collections/kitchens/ 301
+/collections/contemporary-kitchens /collections/kitchens/ 301
+/collections/contemporary-kitchens/* /collections/kitchens/ 301
+/collections/shaker-kitchens /collections/kitchens/ 301
+/collections/shaker-kitchens/* /collections/kitchens/ 301
+
+/collections/alcove-cupboards /collections/fitted-storage/ 301
+/collections/alcove-cupboards/* /collections/fitted-storage/ 301
+/collections/utility-room-cabinets /collections/fitted-storage/ 301
+/collections/utility-room-cabinets/* /collections/fitted-storage/ 301
+
+/collections/corner-pantry-storage /collections/pantry-larder/ 301
+/collections/corner-pantry-storage/* /collections/pantry-larder/ 301
+/collections/tall-larder-cupboards /collections/pantry-larder/ 301
+/collections/tall-larder-cupboards/* /collections/pantry-larder/ 301
+
+/collections/open-shelf-coffee-cabinets /collections/coffee-stations/ 301
+/collections/open-shelf-coffee-cabinets/* /collections/coffee-stations/ 301
+/collections/pocket-door-coffee-stations /collections/coffee-stations/ 301
+/collections/pocket-door-coffee-stations/* /collections/coffee-stations/ 301
+
+/collections/handleless-cabinet-fronts /collections/kitchen-doors/ 301
+/collections/handleless-cabinet-fronts/* /collections/kitchen-doors/ 301
+/collections/shaker-replacement-doors /collections/kitchen-doors/ 301
+/collections/shaker-replacement-doors/* /collections/kitchen-doors/ 301
+
+/collections/coffee-stations/barnes-radiator-coffee-console-130 /collections/coffee-stations/ 301
+/collections/coffee-stations/barnes-radiator-coffee-console-130/ /collections/coffee-stations/ 301
+/collections/coffee-stations/chelsea-illuminated-coffee-armoire /collections/coffee-stations/ 301
+/collections/coffee-stations/chelsea-illuminated-coffee-armoire/ /collections/coffee-stations/ 301
+/collections/coffee-stations/caddebostan-architectural-barista-credenza /coffee-corners/ 301
+/collections/coffee-stations/caddebostan-architectural-barista-credenza/ /coffee-corners/ 301
+
+/collections/fitted-storage/mayfair-6door-wardrobe /collections/fitted-storage/ 301
+/collections/fitted-storage/mayfair-6door-wardrobe/ /collections/fitted-storage/ 301

@@ -1,59 +1,224 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://cabivella.co.uk/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://cabivella.co.uk/ar/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://cabivella.co.uk/fr/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://cabivella.co.uk/collections/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://cabivella.co.uk/materials/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://cabivella.co.uk/our-story/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://cabivella.co.uk/our-team/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://cabivella.co.uk/trade/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://cabivella.co.uk/trade/europe/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://cabivella.co.uk/international-delivery/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://cabivella.co.uk/enquire/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://cabivella.co.uk/image-credits/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://cabivella.co.uk/privacy/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/homepage-hero-approved.webp</image:loc>
+      <image:title>Cabivella bespoke cabinetry and coffee corner joinery in a contemporary UK home</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/models/kitchen_suites/belgravia-handleless_2.webp</image:loc>
+      <image:title>Belgravia Handleless - Cabivella Bespoke Kitchen Architecture</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/models/kitchen_suites/chelsea-architectural-glass_1.webp</image:loc>
+      <image:title>Kensington Fluted Oak - Cabivella Bespoke Kitchen Architecture</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/models/kitchen_suites/blenheim-grand-manor_1.webp</image:loc>
+      <image:title>Wimbledon In-Frame Shaker - Cabivella Bespoke Kitchen Architecture</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/concept-kitchen.webp</image:loc>
+      <image:title>Warm neutral kitchen joinery with sage cabinetry</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/kk-evsel/kk-ev-01-riva-90-kum-beji-01.webp</image:loc>
+      <image:title>RIVA 90 Arched Alcove Compact Station — Cabivella bespoke MDF coffee corner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/kk-evsel/kk-ev-04-riva-170-kum-beji-01.webp</image:loc>
+      <image:title>RIVA 170 Twin Glazed Vitrine Credenza — Cabivella bespoke MDF coffee corner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/kk-evsel/kk-ev-11-claro-170-beyaz-01.webp</image:loc>
+      <image:title>CLARO 170 Smoked Glass Barista Suite — Cabivella bespoke MDF coffee corner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/kk-evsel/kk-ev-19-terra-170-kum-beji-01.webp</image:loc>
+      <image:title>TERRA 170 Double Vitrine Dining Suite — Cabivella bespoke MDF coffee corner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/kk-evsel/kk-ev-23-natura-170-ahsap-01.webp</image:loc>
+      <image:title>NATURA 170 Natural Oak &amp;#38; Smoked Glass — Cabivella bespoke MDF coffee corner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/kk-evsel/kk-ev-26-toscana-140-01.webp</image:loc>
+      <image:title>TOSCANA 140 Wide Worktop &amp;#38; Dual Sockets — Cabivella bespoke MDF coffee corner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/images/coffee-stations/tmc_park_residences_1.webp</image:loc>
+      <image:title>Coffee Corners cabinetry by Cabivella</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/models/kitchen_suites/belgravia-handleless_1.webp</image:loc>
+      <image:title>Kitchens cabinetry by Cabivella</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/models/real_bathrooms/bath_5002572000_1.webp</image:loc>
+      <image:title>Bathrooms cabinetry by Cabivella</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/images/pantry-storage/pocket_system_1.webp</image:loc>
+      <image:title>Pantry &amp;#38; Larder cabinetry by Cabivella</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/models/real_fitted_storage/wardrobe_01_img1.webp</image:loc>
+      <image:title>Fitted Storage cabinetry by Cabivella</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/models/kitchen_suites/lea_1.webp</image:loc>
+      <image:title>Kitchen Doors cabinetry by Cabivella</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cabivella.co.uk/cookies/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/enquire/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/guides/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/models/kitchen_suites/blenheim-grand-manor_1.webp</image:loc>
+      <image:title>Traditional in-frame UK kitchen joinery painted in muted heritage tones by Cabivella</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/hero/cabivella-bespoke-fitted-storage-alcove-media-hero.webp</image:loc>
+      <image:title>Fitted alcove storage cabinetry alongside a UK period chimney breast</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/homepage-hero-approved.webp</image:loc>
+      <image:title>Cabivella bespoke wooden kitchen and architectural coffee corner installation in the UK</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/guides/bespoke-alcove-cupboards-fitted-storage-uk/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/hero/cabivella-bespoke-fitted-storage-alcove-media-hero.webp</image:loc>
+      <image:title>Bespoke fitted alcove cupboard and shelving framing a traditional British fireplace</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/guides/bespoke-kitchen-cost-guide-uk/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/models/kitchen_suites/blenheim-grand-manor_1.webp</image:loc>
+      <image:title>22 mm solid hardwood in-frame Shaker bespoke kitchen joinery crafted by Cabivella</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/guides/direct-workshop-delivery-uk-customs-fitting/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/homepage-hero-approved.webp</image:loc>
+      <image:title>Finished Cabivella kitchen and coffee corner project delivered to a UK home</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/image-credits/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/international-delivery/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/materials/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/our-story/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/istanbul-heritage-panorama@2x.webp</image:loc>
+      <image:title>Architectural line illustration of woodworking heritage, timber structures, and craftsmanship</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/our-team/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/cem-yesilay.webp</image:loc>
+      <image:title>Illustrative portrait of Cem Yeşilay, Company Owner at Cabivella</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/cansel-yesilay.webp</image:loc>
+      <image:title>Illustrative portrait of Cansel Yeşilay, Chief Financial Officer at Cabivella</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/tahsin-yavuz.webp</image:loc>
+      <image:title>Illustrative portrait of Tahsin Yavuz, Site Foreman at Cabivella</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/mehmet-yesilay.webp</image:loc>
+      <image:title>Illustrative portrait of Mehmet Yeşilay</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/elif-coskun.webp</image:loc>
+      <image:title>Illustrative portrait of Elif Coşkun</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/burcin-gocen.webp</image:loc>
+      <image:title>Illustrative portrait of Burçin Göçen</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/baris-bagirlar.webp</image:loc>
+      <image:title>Illustrative portrait of Barış Bağırlar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/aysegul-toker.webp</image:loc>
+      <image:title>Illustrative portrait of Ayşegül Toker</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/hatice-geziciler.webp</image:loc>
+      <image:title>Illustrative portrait of Hatice Geziciler</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/yusuf-ruzgar.webp</image:loc>
+      <image:title>Illustrative portrait of Yusuf Rüzgar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/kemal-sanal.webp</image:loc>
+      <image:title>Illustrative portrait of Kemal Sanal</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/semih-yuva.webp</image:loc>
+      <image:title>Illustrative portrait of Semih Yuva</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/cenk-karali.webp</image:loc>
+      <image:title>Illustrative portrait of Cenk Karali</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/aliyev-yakut.webp</image:loc>
+      <image:title>Illustrative portrait of Aliyev Yakut</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/our-team/assets/people/cemal-yesilyurt.webp</image:loc>
+      <image:title>Illustrative portrait of Cemal Yeşilyurt</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/privacy/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/trade/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://cabivella.co.uk/trade/europe/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://cabivella.co.uk/assets/img/homepage-hero-approved.webp</image:loc>
+      <image:title>Cabivella made-to-measure cabinetry design for architectural projects</image:title>
+    </image:image>
   </url>
 </urlset>

@@ -5,15 +5,17 @@ import ProductGallery from '../../../../components/ProductGallery.astro';
 import EnquiryForm from '../../../../components/EnquiryForm.astro';
 import { collectionsData } from '../../../../data/collections';
 import { modelsData, type ModelDetail } from '../../../../data/models';
-import { getBreadcrumbSchema, getProductSchema } from '../../../../lib/structured-data';
+import { getBreadcrumbSchema, getServiceItemPageSchema } from '../../../../lib/structured-data';
 
 export async function getStaticPaths() {
   const paths: any[] = [];
-  
+  const seenSlugs = new Set<string>();
+
   for (const category of Object.values(collectionsData)) {
     for (const modelSlug of category.modelSlugs) {
       const model = modelsData[modelSlug];
-      if (model) {
+      if (model && model.category === category.slug && !seenSlugs.has(model.slug)) {
+        seenSlugs.add(model.slug);
         paths.push({
           params: { category: category.slug, model: model.slug },
           props: { category, model }
@@ -35,18 +37,24 @@ const { category, model } = Astro.props;
 const canonicalPath = `/collections/${category.slug}/${model.slug}/`;
 
 const breadcrumbItems = [
+  { name: 'Home', url: '/' },
+  { name: 'Collections', url: '/collections/' },
   { name: category.title, url: `/collections/${category.slug}/` },
   { name: model.title, url: canonicalPath }
 ];
 
 const breadcrumbSchema = getBreadcrumbSchema(breadcrumbItems);
-const productSchema = getProductSchema(model, `https://cabivella.co.uk${canonicalPath}`);
-const schemas = [breadcrumbSchema, productSchema];
+const serviceSchema = getServiceItemPageSchema(model, `https://cabivella.co.uk${canonicalPath}`);
+const schemas = [breadcrumbSchema, serviceSchema];
 
-const cleanDescription = `${model.title} — fabricated to order with ${model.materials[0] || 'kiln-dried timber and moisture-resistant core substrates'}, ${model.materials[2] || 'soft-close European motion hardware'}, and custom millimetric sizing.`;
+const cleanDescription = model.description || `${model.title} — fabricated to order with ${model.materials[0] || 'kiln-dried timber and moisture-resistant core substrates'}, ${model.materials[2] || 'soft-close European motion hardware'}, and custom millimetric sizing.`;
 const cleanFeatures = model.keyFeatures.map((f) =>
   f.replace(/^Authentic British bespoke joinery engineering tailored around\s*/i, 'Precision joinery specification: ')
 );
+const companionModels = category.modelSlugs
+  .filter((s) => s !== model.slug && modelsData[s])
+  .slice(0, 3)
+  .map((s) => modelsData[s]);
 ---
 
 <SiteLayout 
@@ -54,7 +62,7 @@ const cleanFeatures = model.keyFeatures.map((f) =>
   description={model.metaDescription}
   canonicalPath={canonicalPath}
   image={model.image}
-  type="product"
+  type="website"
   structuredData={schemas}
 >
   <Breadcrumbs items={breadcrumbItems} />
@@ -112,6 +120,26 @@ const cleanFeatures = model.keyFeatures.map((f) =>
         </a>
       </div>
     </div>
+
+    {companionModels.length > 0 && (
+      <section class="model-companions" aria-labelledby="companion-models-heading">
+        <div class="companions-head">
+          <h2 id="companion-models-heading">Companion {category.title} Specifications</h2>
+          <a href={`/collections/${category.slug}/`}>Explore All {category.title} →</a>
+        </div>
+        <div class="companions-grid">
+          {companionModels.map((comp) => (
+            <a href={`/collections/${comp.category}/${comp.slug}/`} class="companion-card">
+              <img src={comp.image} alt={`${comp.title} — ${category.title}`} width="420" height="300" loading="lazy" decoding="async" />
+              <div class="companion-body">
+                <h3>{comp.title}</h3>
+                <span>{comp.dimensionsMm.split('(')[0].trim()}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </article>
 
   <!-- Interactive Project Enquiry Form with Pre-selected Model -->
@@ -231,10 +259,70 @@ const cleanFeatures = model.keyFeatures.map((f) =>
     white-space: normal;
   }
 
+  .model-companions {
+    margin-top: 56px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+  }
+  .companions-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .companions-head h2 {
+    font-size: 22px;
+    margin: 0;
+  }
+  .companions-head a {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    text-decoration: none;
+  }
+  .companions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .companion-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+  }
+  .companion-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+  }
+  .companion-body {
+    padding: 14px 16px;
+  }
+  .companion-body h3 {
+    font-size: 16px;
+    margin: 0 0 4px;
+    color: var(--text);
+  }
+  .companion-body span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
   @media (max-width: 960px) {
     .model-details-grid {
       grid-template-columns: 1fr;
       gap: 36px;
+    }
+    .companions-grid {
+      grid-template-columns: 1fr;
     }
   }
 

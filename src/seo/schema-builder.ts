@@ -1,72 +1,75 @@
 import type { SeoPageRecord } from './registry.types';
 
-export function buildCompleteJsonLdGraph(page: SeoPageRecord, domain = 'cabivella.co.uk'): string {
+export function buildCompleteJsonLdGraph(
+  page: SeoPageRecord,
+  domain = 'cabivella.co.uk',
+  extraItemList?: Record<string, any> | null,
+  pageImage?: string
+): string {
   const origin = `https://${domain}`;
   const pageUrl = `${origin}${page.route === '/' ? '/' : page.route}`;
+  const resolvedImage = pageImage
+    ? pageImage.startsWith('http')
+      ? pageImage
+      : `${origin}${pageImage}`
+    : `${origin}${page.image || '/assets/img/homepage-hero-approved.webp'}`;
 
   const graph: Record<string, any>[] = [
-    // 1. Organization (Wikidata & Google MID consensus + 3-node sameAs triangulation)
     {
       '@type': 'Organization',
       '@id': `${origin}/#organization`,
       name: 'Cabivella UK',
-      alternateName: ['Cabivella', 'Cabivella Cabinetry UK', 'Cabivella Architectural Joinery & Materials'],
-      url: origin,
+      alternateName: ['Cabivella', 'Cabivella Cabinetry UK'],
+      url: `${origin}/`,
       logo: {
         '@type': 'ImageObject',
         '@id': `${origin}/#logo`,
         url: `${origin}/assets/img/cabivella-crest-transparent.webp`,
-        width: '512',
-        height: '512'
+        width: '898',
+        height: '892'
       },
-      image: `${origin}/assets/img/cabivella-crest-transparent.webp`,
-      description: 'Bespoke architectural cabinetry, bespoke cupboards, fitted wooden storage, in-frame kitchens and specification-led MEP and building materials supplied direct to London and the UK.',
+      image: `${origin}/assets/img/homepage-hero-approved.webp`,
+      description:
+        'Bespoke architectural cabinetry, solid timber in-frame kitchens, home coffee corners, bathroom vanities, pantry larders and fitted wooden storage crafted for UK residences.',
       email: 'enquiries@cabivella.co.uk',
-      telephone: '+44 7898 262110',
-      areaServed: [
-        { '@type': 'Country', name: 'United Kingdom' },
-        { '@type': 'City', name: 'London' },
-        { '@type': 'Place', name: 'Wimbledon Village, London SW19' }
-      ],
+      telephone: '+447898262110',
+      areaServed: {
+        '@type': 'Country',
+        name: 'United Kingdom'
+      },
       address: {
         '@type': 'PostalAddress',
-        addressCountry: 'GB',
-        addressLocality: 'London'
+        addressLocality: 'London',
+        addressCountry: 'GB'
       },
-      sameAs: [
-        `https://www.wikidata.org/wiki/${page.primaryEntity.wikidataQid || 'Q11589432'}`,
-        'https://wa.me/447898262110',
-        `${origin}/our-story/`
-      ]
+      sameAs: ['https://wa.me/447898262110', `${origin}/our-story/`]
     },
-    // 2. WebSite + Google Site Names + SearchAction
     {
       '@type': 'WebSite',
       '@id': `${origin}/#website`,
-      url: origin,
+      url: `${origin}/`,
       name: 'Cabivella UK',
-      alternateName: ['Cabivella', 'cabivella.co.uk', 'Cabivella Bespoke Joinery'],
+      alternateName: ['Cabivella', 'cabivella.co.uk'],
       publisher: { '@id': `${origin}/#organization` },
       inLanguage: page.locale,
       potentialAction: {
         '@type': 'SearchAction',
         target: {
           '@type': 'EntryPoint',
-          urlTemplate: `${origin}/collections/?q={search_term_string}`
+          urlTemplate: `${origin}/search/?q={search_term_string}`
         },
         'query-input': 'required name=search_term_string'
       }
     },
-    // 3. WebPage + Speakable + Mobile Actions
     {
       '@type': 'WebPage',
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
       name: page.title,
       description: page.metaDescription,
-      ...(page.keywords && page.keywords.length > 0 ? { keywords: page.keywords.join(', ') } : {}),
       isPartOf: { '@id': `${origin}/#website` },
       about: { '@id': page.primaryEntity.id },
+      primaryImageOfPage: resolvedImage,
       datePublished: page.publishedAt,
       dateModified: page.modifiedAt,
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
@@ -80,7 +83,6 @@ export function buildCompleteJsonLdGraph(page: SeoPageRecord, domain = 'cabivell
         target: page.mobile.primaryAction === 'call' ? 'tel:+447898262110' : pageUrl
       }
     },
-    // 4. BreadcrumbList (SERP Hierarchy)
     {
       '@type': 'BreadcrumbList',
       '@id': `${pageUrl}#breadcrumb`,
@@ -93,26 +95,74 @@ export function buildCompleteJsonLdGraph(page: SeoPageRecord, domain = 'cabivell
     }
   ];
 
-  // 5. Primary Product / Service Entity Node (when page is not root Organization)
-  if (page.primaryEntity.type === 'Product' || page.primaryEntity.type === 'Service') {
-    graph.push({
-      '@type': page.primaryEntity.type,
+  if (page.primaryEntity.type === 'CollectionPage') {
+    const collectionNode: Record<string, any> = {
+      '@type': 'CollectionPage',
       '@id': page.primaryEntity.id,
-      name: page.primaryEntity.name,
-      description: page.heroAnswerEngine,
       url: pageUrl,
-      ...(page.primaryEntity.type === 'Product'
-        ? { brand: { '@type': 'Brand', name: 'Cabivella UK' }, manufacturer: { '@id': `${origin}/#organization` } }
-        : { provider: { '@id': `${origin}/#organization` }, areaServed: 'United Kingdom' })
+      name: page.title,
+      description: page.metaDescription,
+      isPartOf: { '@id': `${origin}/#website` }
+    };
+    if (extraItemList) {
+      collectionNode.mainEntity = extraItemList;
+    }
+    graph.push(collectionNode);
+  } else if (page.primaryEntity.type === 'Service') {
+    graph.push({
+      '@type': 'ItemPage',
+      '@id': `${pageUrl}#itempage`,
+      url: pageUrl,
+      name: page.h1,
+      mainEntity: {
+        '@type': 'Service',
+        '@id': page.primaryEntity.id,
+        name: page.primaryEntity.name,
+        description: page.heroAnswerEngine,
+        image: resolvedImage,
+        provider: { '@id': `${origin}/#organization` },
+        areaServed: {
+          '@type': 'Country',
+          name: 'United Kingdom'
+        }
+      }
+    });
+    } else if (page.primaryEntity.type === 'AboutPage') {
+    graph.push({
+      '@type': 'AboutPage',
+      '@id': page.primaryEntity.id,
+      url: pageUrl,
+      name: page.title,
+      description: page.metaDescription,
+      inLanguage: page.locale,
+      isPartOf: { '@id': `${origin}/#website` },
+      about: { '@id': `${origin}/#organization` },
+      mainEntityOfPage: { '@id': `${pageUrl}#webpage` }
+    });
+  } else if (page.primaryEntity.type === 'Article') {
+    graph.push({
+      '@type': 'Article',
+      '@id': page.primaryEntity.id,
+      headline: page.h1,
+      description: page.metaDescription,
+      image: [resolvedImage],
+      datePublished: page.publishedAt,
+      dateModified: page.modifiedAt,
+      author: {
+        '@type': 'Organization',
+        '@id': `${origin}/#organization`,
+        name: 'Cabivella UK Joinery & CAD Engineering Team'
+      },
+      publisher: { '@id': `${origin}/#organization` },
+      mainEntityOfPage: { '@id': `${pageUrl}#webpage` }
     });
   }
 
-  // 6. FAQPage Node for AEO / Google Rich Snippets / LLM Grounding
   if (page.faqs && page.faqs.length > 0) {
     graph.push({
       '@type': 'FAQPage',
       '@id': `${pageUrl}#faq`,
-      mainEntity: page.faqs.map(faq => ({
+      mainEntity: page.faqs.map((faq) => ({
         '@type': 'Question',
         name: faq.question,
         acceptedAnswer: {

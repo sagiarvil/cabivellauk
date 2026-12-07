@@ -27,9 +27,8 @@ jobs:
         run: npm run build
         env:
           PUBLIC_SITE_URL: https://cabivella.co.uk
-          LEAD_NOTIFICATION_EMAIL: barisbagirlar@gmail.com
+          LEAD_NOTIFICATION_EMAIL: enquiries@cabivella.co.uk
           WHATSAPP_NUMBER: "+447898262110"
-          LINKEDIN_URL: https://www.linkedin.com/in/barisbagirlar/
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
