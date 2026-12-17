@@ -4,7 +4,7 @@ import type { ModelDetail } from '../data/models';
 export function getOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': ['Organization', 'FurnitureStore', 'HomeGoodsStore'],
     '@id': `${siteConfig.siteUrl}/#organization`,
     'name': 'Cabivella UK',
     'alternateName': ['Cabivella', 'Cabivella Cabinetry UK'],
@@ -18,17 +18,63 @@ export function getOrganizationSchema() {
     'image': `${siteConfig.siteUrl}/assets/img/homepage-hero-approved.webp`,
     'email': siteConfig.email,
     'telephone': siteConfig.phoneClean,
+    'currenciesAccepted': 'GBP',
+    'priceRange': '£1,250 - £28,000+',
     'sameAs': [
       siteConfig.whatsappUrl
     ],
-    'areaServed': {
-      '@type': 'Country',
-      'name': 'United Kingdom'
-    },
+    'areaServed': [
+      {
+        '@type': 'Country',
+        'name': 'United Kingdom'
+      },
+      {
+        '@type': 'City',
+        'name': 'London'
+      }
+    ],
     'address': {
       '@type': 'PostalAddress',
       'addressLocality': 'London',
+      'addressRegion': 'Greater London',
       'addressCountry': 'GB'
+    },
+    'hasOfferCatalog': {
+      '@type': 'OfferCatalog',
+      '@id': `${siteConfig.siteUrl}/#uk-offer-catalog`,
+      'name': 'Cabivella UK Bespoke Cabinetry & Coffee Corners Catalogue (GBP)',
+      'itemListElement': [
+        {
+          '@type': 'Offer',
+          'url': `${siteConfig.siteUrl}/coffee-corners/`,
+          'priceCurrency': 'GBP',
+          'priceSpecification': {
+            '@type': 'PriceSpecification',
+            'priceCurrency': 'GBP',
+            'minPrice': 1250,
+            'maxPrice': 2950
+          },
+          'itemOffered': {
+            '@type': 'Service',
+            'name': 'Bespoke 18mm Full-MDF Home Coffee Corner Cabinets UK (32 Models, 90–170 cm)'
+          }
+        },
+        {
+          '@type': 'Offer',
+          'url': `${siteConfig.siteUrl}/collections/kitchens/`,
+          'priceCurrency': 'GBP',
+          'priceSpecification': {
+            '@type': 'PriceSpecification',
+            'priceCurrency': 'GBP',
+            'minPrice': 5500,
+            'maxPrice': 28000
+          },
+          'itemOffered': {
+            '@type': 'Service',
+            'name': 'Made-to-Measure In-Frame Shaker & Handleless Kitchens (London & UK)'
+          }
+        }
+      ]
     }
   };
 }

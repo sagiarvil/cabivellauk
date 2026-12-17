@@ -22,6 +22,7 @@ const flagshipCoffeeCorners = [
     title: 'RIVA 90',
     subtitle: 'Arched Alcove Compact Station',
     finish: 'Sand Beige 18 mm Full MDF · Hand-Wave LED',
+    priceBand: 'From £1,250 – £1,650 incl. UK DDP delivery',
     spec: 'Fluted arched preparation deck, damped accessory drawer and twin base cupboard.',
     image: '/assets/kk-evsel/kk-ev-01-riva-90-kum-beji-01.webp',
     link: '/coffee-corners/riva-90-sand-beige/'
@@ -31,6 +32,7 @@ const flagshipCoffeeCorners = [
     title: 'RIVA 170',
     subtitle: 'Twin Glazed Vitrine Credenza',
     finish: 'Sand Beige 18 mm Full MDF · 40 + 90 + 40 cm',
+    priceBand: 'From £2,350 – £2,950 incl. UK DDP delivery',
     spec: 'Twin full-height 6 mm tempered glass display columns flanking an arched barista bay.',
     image: '/assets/kk-evsel/kk-ev-04-riva-170-kum-beji-01.webp',
     link: '/coffee-corners/riva-170-sand-beige/'
@@ -40,6 +42,7 @@ const flagshipCoffeeCorners = [
     title: 'CLARO 170',
     subtitle: 'Smoked Glass Barista Suite',
     finish: 'Silk White 18 mm Full MDF · Smoked Vitrines',
+    priceBand: 'From £2,350 – £2,950 incl. UK DDP delivery',
     spec: 'Floor-to-ceiling LED-lit smoked glass display towers with an 86 cm preparation deck.',
     image: '/assets/kk-evsel/kk-ev-11-claro-170-beyaz-01.webp',
     link: '/coffee-corners/claro-170-white/'
@@ -49,6 +52,7 @@ const flagshipCoffeeCorners = [
     title: 'TERRA 170',
     subtitle: 'Double Vitrine Dining Suite',
     finish: 'Sand Beige 18 mm Full MDF · 5-Tier Vitrines',
+    priceBand: 'From £2,350 – £2,950 incl. UK DDP delivery',
     spec: 'Five-shelf illuminated smoked glass towers paired with telescopic soft-close storage.',
     image: '/assets/kk-evsel/kk-ev-19-terra-170-kum-beji-01.webp',
     link: '/coffee-corners/terra-170-sand-beige/'
@@ -58,6 +62,7 @@ const flagshipCoffeeCorners = [
     title: 'NATURA 170',
     subtitle: 'Natural Oak & Smoked Glass',
     finish: 'Natural Oak Grain 18 mm MDF · Twin Vitrines',
+    priceBand: 'From £2,350 – £2,950 incl. UK DDP delivery',
     spec: 'Warm timber-grain carcass with black-framed smoked glass columns and warm LED lighting.',
     image: '/assets/kk-evsel/kk-ev-23-natura-170-ahsap-01.webp',
     link: '/coffee-corners/natura-170-oak/'
@@ -67,6 +72,7 @@ const flagshipCoffeeCorners = [
     title: 'TOSCANA 140',
     subtitle: 'Wide Worktop & Dual Sockets',
     finish: 'Matt White 18 mm MDF · Timber Worktop',
+    priceBand: 'From £1,850 – £2,350 incl. UK DDP delivery',
     spec: 'Uninterrupted 140 cm preparation deck with 2 flush power sockets and 4 glazed upper doors.',
     image: '/assets/kk-evsel/kk-ev-26-toscana-140-01.webp',
     link: '/coffee-corners/toscana-140/'
@@ -240,6 +246,7 @@ const featuredKitchens = [
                 <span class="flagship-coffee-finish">{item.finish}</span>
                 <h3>{item.title} <span>{item.subtitle}</span></h3>
                 <p>{item.spec}</p>
+                <span class="flagship-coffee-price">{item.priceBand}</span>
                 <span class="flagship-coffee-more">View Dimensions &amp; Gallery →</span>
               </div>
             </a>
@@ -620,6 +627,19 @@ const featuredKitchens = [
     text-transform: uppercase;
     color: var(--gold-dark);
     margin-bottom: 6px;
+  }
+  .flagship-coffee-price {
+    display: inline-block;
+    margin-top: auto;
+    margin-bottom: 10px;
+    padding: 5px 10px;
+    background: #f5f2ea;
+    border: 1px solid #dfd8c8;
+    color: #0f3d30;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    width: fit-content;
   }
   .flagship-coffee-body h3 {
     font-size: 19px;

@@ -16,7 +16,7 @@ export function buildCompleteJsonLdGraph(
 
   const graph: Record<string, any>[] = [
     {
-      '@type': 'Organization',
+      '@type': ['Organization', 'FurnitureStore', 'HomeGoodsStore'],
       '@id': `${origin}/#organization`,
       name: 'Cabivella UK',
       alternateName: ['Cabivella', 'Cabivella Cabinetry UK'],
@@ -30,17 +30,107 @@ export function buildCompleteJsonLdGraph(
       },
       image: `${origin}/assets/img/homepage-hero-approved.webp`,
       description:
-        'Bespoke architectural cabinetry, solid timber in-frame kitchens, home coffee corners, bathroom vanities, pantry larders and fitted wooden storage crafted for UK residences.',
+        'UK bespoke cabinetry manufacturer supplying 18mm full-MDF home coffee corner cabinets, made-to-measure solid hardwood in-frame Shaker kitchens for London and the Home Counties, bathroom vanities, pantry larders, and fitted alcove wardrobes.',
       email: 'enquiries@cabivella.co.uk',
       telephone: '+447898262110',
-      areaServed: {
-        '@type': 'Country',
-        name: 'United Kingdom'
-      },
+      currenciesAccepted: 'GBP',
+      priceRange: '£1,250 - £28,000+',
+      areaServed: [
+        { '@type': 'Country', name: 'United Kingdom' },
+        { '@type': 'City', name: 'London' }
+      ],
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'London',
+        addressRegion: 'Greater London',
         addressCountry: 'GB'
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        '@id': `${origin}/#uk-offer-catalog`,
+        name: 'Cabivella UK Bespoke Cabinetry & Coffee Corners Catalogue (GBP)',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            url: `${origin}/coffee-corners/`,
+            priceCurrency: 'GBP',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              priceCurrency: 'GBP',
+              minPrice: 1250,
+              maxPrice: 1650
+            },
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Bespoke 18mm Full-MDF Home Coffee Corner Cabinet UK (90–93 cm Compact Series)',
+              description: 'Pre-assembled rigid 18mm Grade-A full-MDF coffee station with hand-wave daylight LED and UK DDP kerbside delivery.'
+            }
+          },
+          {
+            '@type': 'Offer',
+            url: `${origin}/coffee-corners/`,
+            priceCurrency: 'GBP',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              priceCurrency: 'GBP',
+              minPrice: 1750,
+              maxPrice: 2350
+            },
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Bespoke 18mm Full-MDF Home Coffee Corner Cabinet UK (130–140 cm Glazed Vitrine Series)',
+              description: 'Modular 18mm full-MDF coffee cabinet with 6mm tempered smoked glass vitrine, sensor LED, and UK DDP delivery.'
+            }
+          },
+          {
+            '@type': 'Offer',
+            url: `${origin}/coffee-corners/`,
+            priceCurrency: 'GBP',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              priceCurrency: 'GBP',
+              minPrice: 2350,
+              maxPrice: 2950
+            },
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Bespoke 18mm Full-MDF Home Coffee Corner Cabinet UK (170 cm Twin-Vitrine Suite)',
+              description: 'Wide 170 cm home coffee bar credenza with twin illuminated smoked-glass towers, soft-close drawers, and UK DDP delivery.'
+            }
+          },
+          {
+            '@type': 'Offer',
+            url: `${origin}/collections/kitchens/`,
+            priceCurrency: 'GBP',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              priceCurrency: 'GBP',
+              minPrice: 5500,
+              maxPrice: 28000
+            },
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Made-to-Measure In-Frame Shaker & Handleless Kitchens (London & UK)',
+              description: '22mm solid hardwood in-frame Shaker and Gola handleless rigid kitchens built to exact room dimensions with Blum hardware.'
+            }
+          },
+          {
+            '@type': 'Offer',
+            url: `${origin}/collections/fitted-storage/`,
+            priceCurrency: 'GBP',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              priceCurrency: 'GBP',
+              minPrice: 2400,
+              maxPrice: 9500
+            },
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Bespoke Alcove Cupboards, Fitted Wardrobes & Pantry Larders (UK)',
+              description: 'Floor-to-ceiling fitted alcove joinery and solid oak breakfast pantries with 60mm solid timber scribing fillets.'
+            }
+          }
+        ]
       },
       sameAs: ['https://wa.me/447898262110', `${origin}/our-story/`]
     },
