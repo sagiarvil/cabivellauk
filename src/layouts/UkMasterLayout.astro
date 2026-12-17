@@ -70,7 +70,9 @@ const { head } = Astro.props;
       type="application/ld+json"
       set:html={JSON.stringify(head.jsonLdGraph)}
     />
-  </head>
+    <link rel="llms-txt" href="https://cabivella.co.uk/llms.txt" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://cabivella.co.uk/sitemap.xml" />
+</head>
   <body class="min-h-screen flex flex-col bg-white text-[#1D1D1B]">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:p-3 focus:bg-[#1D1D1B] focus:text-white">
       Skip to main content
