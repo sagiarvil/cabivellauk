@@ -34,8 +34,6 @@
 
 /materials-supply https://cabivella.com/materials-supply/ 301
 /materials-supply/* https://cabivella.com/materials-supply/:splat 301
-/trade/europe https://cabivella.com/trade/europe/ 301
-/trade/europe/* https://cabivella.com/trade/europe/:splat 301
 /stone /materials/ 301
 /stone/* /materials/ 301
 /ceramics /materials/ 301
