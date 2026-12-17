@@ -142,6 +142,10 @@ export function buildCompleteJsonLdGraph(
       alternateName: ['Cabivella', 'cabivella.co.uk'],
       publisher: { '@id': `${origin}/#organization` },
       inLanguage: page.locale,
+      significantLink: [
+        `${origin}/llms.txt`,
+        `${origin}/sitemap.xml`
+      ],
       potentialAction: {
         '@type': 'SearchAction',
         target: {
