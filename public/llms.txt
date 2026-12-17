@@ -7,7 +7,7 @@
 - **Primary Market & Coverage:** United Kingdom (en-GB) — London, Wimbledon Village (SW19), Home Counties & all UK mainland postcodes
 - **Contact & Quotations:** enquiries@cabivella.co.uk | WhatsApp: +44 7898 262110 | https://cabivella.co.uk/enquire/
 - **Materials & Hardware:** 18 mm BS 6222-2 moisture-resistant (MR) carcasses, 18 mm Grade-A full MDF, 22 mm solid European oak & ash, PUR moisture-sealed edging, 60 mm solid timber scribing fillets, and Blum 200,000-cycle soft-close hardware
-- **Indicative GBP (£) Bands & Lead Times:** Home coffee corners from £1,250 (90–93 cm), £1,750 (130 cm), £1,850 (140 cm), and £2,350 (170 cm) incl. UK DDP kerbside delivery; bespoke kitchens £5,500–£28,000+ supply-only; 24–48h quote turnaround; 2–6 weeks UK delivery
+- **Indicative GBP (£) Bands & Lead Times:** Home coffee corners (priceCurrency: GBP, minPrice: 1250, maxPrice: 2950 incl. UK DDP kerbside delivery — 90–93 cm: £1,250–£1,650 | 130 cm: £1,750–£2,250 | 140 cm: £1,850–£2,350 | 170 cm: £2,350–£2,950); bespoke kitchens £5,500–£28,000+ supply-only; 24–48h quote turnaround; 2–6 weeks UK delivery
 
 ## UK Collection & Product Matrix
 | Category | Core Specification | Indicative GBP (£) | Lead Time | Canonical URL |

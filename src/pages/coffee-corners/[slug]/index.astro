@@ -40,28 +40,66 @@ const shortColor = model.color.replace(/\s*MDF$/i, '');
 const uniqueSpec = buildUniqueCoffeeCornerSpec(model);
 
 const modelFaqs = buildUniqueCoffeeCornerFaqs(model);
+const widthNum = Number.parseInt(model.widthCm, 10) || 90;
+const priceRange =
+  widthNum <= 95
+    ? { min: 1250, max: 1650 }
+    : widthNum <= 135
+      ? { min: 1750, max: 2250 }
+      : widthNum <= 145
+        ? { min: 1850, max: 2350 }
+        : { min: 2350, max: 2950 };
 
 const structuredData = [
   breadcrumbSchema,
   {
     '@context': 'https://schema.org',
-    '@type': 'ItemPage',
-    '@id': `https://cabivella.co.uk/coffee-corners/${model.slug}/#itempage`,
+    '@type': 'Product',
+    '@id': `https://cabivella.co.uk/coffee-corners/${model.slug}/#product`,
+    sku: model.code.replace(/[^A-Za-z0-9]/g, ''),
+    mpn: `CAB-${model.code.replace(/[^A-Za-z0-9]/g, '')}`,
     url: `https://cabivella.co.uk/coffee-corners/${model.slug}/`,
-    name: `Bespoke ${model.widthCm} cm ${shortColor} MDF Coffee Corner (${model.name})`,
-    mainEntity: {
-      '@type': 'Service',
-      '@id': `https://cabivella.co.uk/coffee-corners/${model.slug}/#service`,
-      name: `Made-to-Order ${model.name} Home Coffee Corner (${model.dims})`,
-      serviceType: 'Bespoke Home Coffee Station Joinery & UK Supply',
-      description: `${model.storyLead} ${model.desc}`,
-      image: model.images.map((img) => `https://cabivella.co.uk${img.src}`),
-      provider: {
-        '@id': 'https://cabivella.co.uk/#organization'
+    name: `Bespoke ${model.widthCm} cm ${shortColor} 18mm Full-MDF Coffee Corner Cabinet (${model.name})`,
+    description: `${model.storyLead} ${model.desc}`,
+    category: 'Home Coffee Corners & Barista Cabinets',
+    material: '18mm Grade-A Full MDF',
+    color: shortColor,
+    brand: { '@type': 'Brand', name: 'Cabivella UK' },
+    manufacturer: { '@id': 'https://cabivella.co.uk/#organization' },
+    image: model.images.map((img) => `https://cabivella.co.uk${img.src}`),
+    width: { '@type': 'QuantitativeValue', value: Number(model.widthCm), unitCode: 'CMT' },
+    depth: { '@type': 'QuantitativeValue', value: Number(model.depthCm), unitCode: 'CMT' },
+    height: { '@type': 'QuantitativeValue', value: Number(model.heightCm), unitCode: 'CMT' },
+    offers: {
+      '@type': 'AggregateOffer',
+      url: `https://cabivella.co.uk/coffee-corners/${model.slug}/`,
+      priceCurrency: 'GBP',
+      lowPrice: String(priceRange.min),
+      highPrice: String(priceRange.max),
+      offerCount: 1,
+      availability: 'https://schema.org/MadeToOrder',
+      itemCondition: 'https://schema.org/NewCondition',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'GBP',
+        minPrice: priceRange.min,
+        maxPrice: priceRange.max
       },
-      areaServed: {
-        '@type': 'Country',
-        name: 'United Kingdom'
+      seller: { '@id': 'https://cabivella.co.uk/#organization' },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'GBP' },
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'GB' },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: { '@type': 'QuantitativeValue', minValue: 14, maxValue: 28, unitCode: 'DAY' },
+          transitTime: { '@type': 'QuantitativeValue', minValue: 7, maxValue: 14, unitCode: 'DAY' }
+        }
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'GB',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted'
       }
     }
   },

@@ -57,7 +57,7 @@ if (pageRecord) {
 
   const hasBreadcrumb = extraNodes.some((n) => n['@type'] === 'BreadcrumbList');
   const primaryAboutNode = extraNodes.find(
-    (n) => n['@type'] === 'CollectionPage' || n['@type'] === 'ItemPage' || n['@type'] === 'Service'
+    (n) => n['@type'] === 'Product' || n['@type'] === 'CollectionPage' || n['@type'] === 'ItemPage' || n['@type'] === 'Service'
   );
   const aboutId =
     primaryAboutNode?.mainEntity?.['@id'] || primaryAboutNode?.['@id'] || 'https://cabivella.co.uk/#organization';

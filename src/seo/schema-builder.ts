@@ -248,6 +248,78 @@ export function buildCompleteJsonLdGraph(
     });
   }
 
+  if (page.route === '/' || page.route === '/coffee-corners/') {
+    graph.push({
+      '@type': 'Product',
+      '@id': `${origin}/coffee-corners/#product`,
+      name: 'Bespoke 18mm Full-MDF Home Coffee Corner Cabinet UK (32 Models, 90–170 cm)',
+      sku: 'CAB-UK-CC-SERIES',
+      category: 'Home Coffee Corners & Barista Cabinets',
+      description:
+        '32 made-to-measure 18mm Grade-A full-MDF home coffee corner cabinets (90–170 cm) with contactless daylight LED lighting, 6mm tempered smoked glass vitrines, soft-close drawers, and UK DDP kerbside delivery.',
+      brand: { '@type': 'Brand', name: 'Cabivella UK' },
+      manufacturer: { '@id': `${origin}/#organization` },
+      material: '18mm Grade-A Full MDF & 6mm Tempered Smoked Glass',
+      url: `${origin}/coffee-corners/`,
+      image: [
+        `${origin}/assets/kk-evsel/kk-ev-01-riva-90-kum-beji-01.webp`,
+        `${origin}/assets/kk-evsel/kk-ev-04-riva-170-kum-beji-01.webp`,
+        `${origin}/assets/kk-evsel/kk-ev-11-claro-170-beyaz-01.webp`,
+        `${origin}/assets/kk-evsel/kk-ev-26-toscana-140-01.webp`
+      ],
+      offers: {
+        '@type': 'AggregateOffer',
+        '@id': `${origin}/coffee-corners/#aggregate-offer`,
+        url: `${origin}/coffee-corners/`,
+        priceCurrency: 'GBP',
+        lowPrice: '1250',
+        highPrice: '2950',
+        offerCount: 32,
+        availability: 'https://schema.org/MadeToOrder',
+        itemCondition: 'https://schema.org/NewCondition',
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          priceCurrency: 'GBP',
+          minPrice: 1250,
+          maxPrice: 2950
+        },
+        seller: { '@id': `${origin}/#organization` },
+        shippingDetails: {
+          '@type': 'OfferShippingDetails',
+          shippingRate: {
+            '@type': 'MonetaryAmount',
+            value: '0',
+            currency: 'GBP'
+          },
+          shippingDestination: {
+            '@type': 'DefinedRegion',
+            addressCountry: 'GB'
+          },
+          deliveryTime: {
+            '@type': 'ShippingDeliveryTime',
+            handlingTime: {
+              '@type': 'QuantitativeValue',
+              minValue: 14,
+              maxValue: 28,
+              unitCode: 'DAY'
+            },
+            transitTime: {
+              '@type': 'QuantitativeValue',
+              minValue: 7,
+              maxValue: 14,
+              unitCode: 'DAY'
+            }
+          }
+        },
+        hasMerchantReturnPolicy: {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: 'GB',
+          returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted'
+        }
+      }
+    });
+  }
+
   if (page.faqs && page.faqs.length > 0) {
     graph.push({
       '@type': 'FAQPage',
