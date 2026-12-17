@@ -36,7 +36,37 @@
           },
           {
             "key": "Strict-Transport-Security",
-            "value": "max-age=31536000; includeSubDomains; preload"
+            "value": "max-age=63072000; includeSubDomains; preload"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+          }
+        ]
+      },
+      {
+        "source": "/api/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow, noarchive"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-store, max-age=0"
+          }
+        ]
+      },
+      {
+        "source": "/404.html",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
           }
         ]
       },
@@ -68,7 +98,16 @@
         ]
       },
       {
-        "source": "**/*.@(jpg|jpeg|gif|png|webp|avif|svg|ico)",
+        "source": "**/*.@(jpg|jpeg|gif|png|webp|avif|svg|ico|woff2)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(css|js)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -104,11 +143,11 @@
         ]
       },
       {
-        "source": "/llms.txt",
+        "source": "@(llms.txt|llms-en.txt|llms-full.txt|robots.txt)",
         "headers": [
           {
             "key": "Content-Type",
-            "value": "text/markdown; charset=utf-8"
+            "value": "text/plain; charset=utf-8"
           },
           {
             "key": "Access-Control-Allow-Origin",
@@ -116,16 +155,16 @@
           },
           {
             "key": "Cache-Control",
-            "value": "public, max-age=3600, must-revalidate"
+            "value": "public, max-age=86400, must-revalidate"
           }
         ]
       },
       {
-        "source": "/llms-full.txt",
+        "source": "/sitemap*.xml",
         "headers": [
           {
             "key": "Content-Type",
-            "value": "text/markdown; charset=utf-8"
+            "value": "application/xml; charset=utf-8"
           },
           {
             "key": "Access-Control-Allow-Origin",
@@ -133,7 +172,7 @@
           },
           {
             "key": "Cache-Control",
-            "value": "public, max-age=3600, must-revalidate"
+            "value": "public, max-age=86400, must-revalidate"
           }
         ]
       },
@@ -225,10 +264,10 @@
       { "source": "/storage", "destination": "/collections/fitted-storage/", "type": 301 },
       { "source": "/storage/", "destination": "/collections/fitted-storage/", "type": 301 },
 
-      { "source": "/ar", "destination": "/", "type": 301 },
-      { "source": "/ar/**", "destination": "/", "type": 301 },
-      { "source": "/fr", "destination": "/", "type": 301 },
-      { "source": "/fr/**", "destination": "/", "type": 301 },
+      { "source": "/ar", "destination": "https://cabivella.com/ar/", "type": 301 },
+      { "source": "/ar/:path*", "destination": "https://cabivella.com/ar/:path*", "type": 301 },
+      { "source": "/fr", "destination": "https://cabivella.com/fr/", "type": 301 },
+      { "source": "/fr/:path*", "destination": "https://cabivella.com/fr/:path*", "type": 301 },
       { "source": "/de", "destination": "/", "type": 301 },
       { "source": "/de/**", "destination": "/", "type": 301 },
       { "source": "/nl", "destination": "/", "type": 301 },
@@ -240,10 +279,10 @@
       { "source": "/agent.txt", "destination": "/llms.txt", "type": 301 },
       { "source": "/.well-known/agent.json", "destination": "/llms.txt", "type": 301 },
 
-      { "source": "/materials-supply/contact", "destination": "/enquire/", "type": 301 },
-      { "source": "/materials-supply/contact/", "destination": "/enquire/", "type": 301 },
-      { "source": "/materials-supply", "destination": "/trade/", "type": 301 },
-      { "source": "/materials-supply/**", "destination": "/trade/", "type": 301 },
+      { "source": "/materials-supply", "destination": "https://cabivella.com/materials-supply/", "type": 301 },
+      { "source": "/materials-supply/:path*", "destination": "https://cabivella.com/materials-supply/:path*", "type": 301 },
+      { "source": "/trade/europe", "destination": "https://cabivella.com/trade/europe/", "type": 301 },
+      { "source": "/trade/europe/:path*", "destination": "https://cabivella.com/trade/europe/:path*", "type": 301 },
       { "source": "/stone", "destination": "/materials/", "type": 301 },
       { "source": "/stone/**", "destination": "/materials/", "type": 301 },
       { "source": "/ceramics", "destination": "/materials/", "type": 301 },
@@ -321,6 +360,8 @@
       { "source": "/collections/coffee-stations/chelsea-illuminated-coffee-armoire/", "destination": "/collections/coffee-stations/", "type": 301 },
       { "source": "/collections/coffee-stations/caddebostan-architectural-barista-credenza", "destination": "/coffee-corners/", "type": 301 },
       { "source": "/collections/coffee-stations/caddebostan-architectural-barista-credenza/", "destination": "/coffee-corners/", "type": 301 },
+      { "source": "/collections/coffee-stations/belgravia-160cm-glass-vitrine-high-gloss-station-2/", "destination": "/coffee-corners/", "type": 301 },
+      { "source": "/collections/coffee-stations/belgravia-160cm-glass-vitrine-high-gloss-station-2", "destination": "/coffee-corners/", "type": 301 },
       { "source": "/collections/coffee-stations/*-station-*", "destination": "/coffee-corners/", "type": 301 },
 
       { "source": "/collections/fitted-storage/mayfair-6door-wardrobe", "destination": "/collections/fitted-storage/", "type": 301 },

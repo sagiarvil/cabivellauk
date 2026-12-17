@@ -562,7 +562,13 @@ const collectionSchema = getCollectionPageSchema(
         </section>
 
         {category.slug === 'coffee-stations' && (
-          <CoffeeCornersCatalog showHeadingH1={false} />
+          <div class="wrap" style="margin: 40px auto; padding: 28px; background: #f6f6f4; border: 1px solid #e2e2dd; border-radius: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+            <div>
+              <h2 style="margin: 0 0 6px; font-size: 20px;">Looking for Standalone 18mm Full-MDF Home Coffee Corners?</h2>
+              <p style="margin: 0; font-size: 14px; color: #434c44;">Browse our dedicated 32-model 90–170 cm range with contactless daylight LED sensors and rigid UK delivery.</p>
+            </div>
+            <a href="/coffee-corners/" class="solid-btn">Explore 32 Coffee Corners →</a>
+          </div>
         )}
       </>
     )}

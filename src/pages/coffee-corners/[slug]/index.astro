@@ -4,6 +4,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import EnquiryForm from '../../../components/EnquiryForm.astro';
 import { coffeeCornersModels, type CoffeeCornerModel } from '../../../data/coffee-corners-models';
 import { getBreadcrumbSchema } from '../../../lib/structured-data';
+import { buildUniqueCoffeeCornerSpec, buildUniqueCoffeeCornerFaqs } from '../../../lib/unique-spec-copy';
 
 export async function getStaticPaths() {
   return coffeeCornersModels.map((model, idx) => {
@@ -36,21 +37,9 @@ const breadcrumbItems = [
 
 const breadcrumbSchema = getBreadcrumbSchema(breadcrumbItems);
 const shortColor = model.color.replace(/\s*MDF$/i, '');
+const uniqueSpec = buildUniqueCoffeeCornerSpec(model);
 
-const modelFaqs = [
-  {
-    q: `What are the exact external dimensions and carcass specifications of the ${model.name} (${model.code}) coffee corner?`,
-    a: `The ${model.name} (${model.code}) measures ${model.widthCm} cm in overall width, ${model.depthCm} cm in external depth, and ${model.heightCm} cm in total height (${model.dims}). Both the structural carcass and fascia fronts are precision-machined from 18 mm Grade-A full MDF—never low-density particleboard—finished in ${model.finish.toLowerCase()}.`
-  },
-  {
-    q: `Does the ${model.name} include integrated LED lighting and sufficient clearance for British domestic espresso machines?`,
-    a: `Yes. ${model.name} is equipped with integrated warm daylight LED task illumination (${model.note}) and is specifically proportioned to house domestic espresso machines, conical burr grinders, pour-over kettles, and glassware within a dedicated British kitchen or dining alcove.`
-  },
-  {
-    q: `How do I add the ${model.name} to my Quote List and send my requirements via WhatsApp?`,
-    a: `Simply click the "Add ${model.name} to Quote List & Enquire" button on this page or complete the UK Specification & WhatsApp Quote Form below. Your selected model (${model.code} · ${model.name}), required quantity, UK delivery postcode, and project description notes will be transmitted directly to our UK WhatsApp specification desk (+44 7898 262110).`
-  }
-];
+const modelFaqs = buildUniqueCoffeeCornerFaqs(model);
 
 const structuredData = [
   breadcrumbSchema,
@@ -91,7 +80,8 @@ const structuredData = [
   }
 ];
 
-const metaTitle = `${model.widthCm}cm ${shortColor.replace(' & Timber Worktop', ' & Timber')} Coffee Corner (${model.name}) | Cabivella`;
+const rawMetaTitle = `${model.widthCm}cm ${shortColor.replace(' & Timber Worktop', ' & Timber')} Coffee Corner (${model.name}) | Cabivella`;
+const metaTitle = rawMetaTitle.length <= 62 ? rawMetaTitle : `${model.widthCm}cm ${model.name} MDF Coffee Corner | Cabivella UK`;
 const metaDescription = `Bespoke ${model.dims} 18mm full-MDF coffee corner in ${shortColor.toLowerCase()} (${model.name}) with sensor LED lighting & UK delivery.`;
 ---
 
@@ -229,6 +219,8 @@ const metaDescription = `Bespoke ${model.dims} 18mm full-MDF coffee corner in ${
           <div class="cc-highlights-card">
             <h3>Design &amp; Spatial Highlights</h3>
             <p class="cc-overview-copy">{model.desc}</p>
+            <p class="cc-overview-copy">{uniqueSpec.uniqueBrief}</p>
+            <p class="cc-overview-copy">{uniqueSpec.placementNote} {uniqueSpec.electricalNote}</p>
             <ul>
               {model.seoHighlights.map((hl) => (
                 <li>{hl}</li>

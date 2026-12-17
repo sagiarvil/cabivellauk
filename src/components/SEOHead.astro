@@ -227,10 +227,19 @@ const hreflangs = buildHreflangTags(currentPath);
 ))}
 
 {meta.noindex ? (
-  <meta name="robots" content="noindex,follow" />
+  <>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="googlebot" content="noindex, nofollow" />
+  </>
 ) : (
-  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  </>
 )}
+
+<meta name="geo.region" content="GB" />
+<meta name="content-language" content="en-GB" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

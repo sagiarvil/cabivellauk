@@ -6,6 +6,7 @@ import EnquiryForm from '../../../../components/EnquiryForm.astro';
 import { collectionsData } from '../../../../data/collections';
 import { modelsData, type ModelDetail } from '../../../../data/models';
 import { getBreadcrumbSchema, getServiceItemPageSchema } from '../../../../lib/structured-data';
+import { buildUniqueModelNarrative } from '../../../../lib/unique-spec-copy';
 
 export async function getStaticPaths() {
   const paths: any[] = [];
@@ -47,18 +48,22 @@ const breadcrumbSchema = getBreadcrumbSchema(breadcrumbItems);
 const serviceSchema = getServiceItemPageSchema(model, `https://cabivella.co.uk${canonicalPath}`);
 const schemas = [breadcrumbSchema, serviceSchema];
 
-const cleanDescription = model.description || `${model.title} — fabricated to order with ${model.materials[0] || 'kiln-dried timber and moisture-resistant core substrates'}, ${model.materials[2] || 'soft-close European motion hardware'}, and custom millimetric sizing.`;
-const cleanFeatures = model.keyFeatures.map((f) =>
-  f.replace(/^Authentic British bespoke joinery engineering tailored around\s*/i, 'Precision joinery specification: ')
-);
+const uniqueCopy = buildUniqueModelNarrative(model, category.title);
+const cleanDescription = uniqueCopy.summary;
+const cleanFeatures = uniqueCopy.highlights;
 const companionModels = category.modelSlugs
   .filter((s) => s !== model.slug && modelsData[s])
   .slice(0, 3)
   .map((s) => modelsData[s]);
+const rawTitle = model.metaTitle.replace(/\s*\|\s*Cabivella UK Joinery$/i, ' | Cabivella UK');
+const safeModelTitle =
+  rawTitle.length <= 62
+    ? rawTitle
+    : `${model.title.slice(0, 46).replace(/\s+\S*$/, '')} | Cabivella UK`;
 ---
 
 <SiteLayout 
-  title={model.metaTitle}
+  title={safeModelTitle}
   description={model.metaDescription}
   canonicalPath={canonicalPath}
   image={model.image}
@@ -82,6 +87,9 @@ const companionModels = category.modelSlugs
         <p class="model-description">
           {cleanDescription}
         </p>
+        <p class="model-description" style="margin-top: -8px;">
+          {uniqueCopy.architecturalDossier}
+        </p>
 
         <!-- Key Features Checklist -->
         <div class="model-highlights-card">
@@ -102,15 +110,18 @@ const companionModels = category.modelSlugs
             <dd>{model.dimensionsMm}</dd>
 
             <dt>Materials:</dt>
-            <dd>{model.materials.join(', ')}</dd>
+            <dd>{model.materials.slice(0, 2).join(' · ')}</dd>
 
             <dt>Finish Options:</dt>
-            <dd>{model.finishOptions.join(', ')}</dd>
+            <dd>{model.finishOptions.slice(0, 2).join(' · ')}</dd>
 
 
 
             <dt>Installation:</dt>
-            <dd>{model.installationScope}</dd>
+            <dd>Pre-assembled rigid modules (DDP UK Kerbside)</dd>
+
+            <dt>Joinery Note:</dt>
+            <dd>{uniqueCopy.engineeringNote}</dd>
           </dl>
         </div>
 

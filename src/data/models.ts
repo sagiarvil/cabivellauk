@@ -2012,7 +2012,7 @@ export const modelsData: Record<string, ModelDetail> = {
     "category": "pantry-larder",
     "title": "Full-Extension Carousel Blind Corner",
     "metaTitle": "Carousel Blind Corner Pantry | Smart Corner Units | Cabivella UK",
-    "metaDescription": "360-degree rotating corner carousel storage unit with sturdy metal railings and non-slip surfaces.",
+    "metaDescription": "360-degree rotating corner carousel storage unit with heavy-gauge steel railings, non-slip composite trays and direct UK delivery.",
     "dimensionsMm": "900x900mm L-corner or 1050mm blind base unit",
     "materials": [
       "Heavy-gauge central steel pole",
@@ -2654,7 +2654,7 @@ export const modelsData: Record<string, ModelDetail> = {
     "category": "kitchen-doors",
     "title": "Axis Minimal Shadow-Profile Fronts",
     "metaTitle": "Axis Minimal Shadow Fronts | Handleless Doors | Cabivella UK",
-    "metaDescription": "Pure flush cabinet fronts with bevelled shadow profile for integrated channel handleless kitchens.",
+    "metaDescription": "Pure flush 18mm and 22mm MR-MDF cabinet fronts with bevelled shadow profile for integrated channel handleless kitchens across the UK.",
     "dimensionsMm": "Made-to-measure width and height increments",
     "materials": [
       "18mm or 22mm dense MR-MDF",

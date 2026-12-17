@@ -17,10 +17,10 @@
 /storage /collections/fitted-storage/ 301
 /storage/ /collections/fitted-storage/ 301
 
-/ar / 301
-/ar/* / 301
-/fr / 301
-/fr/* / 301
+/ar https://cabivella.com/ar/ 301
+/ar/* https://cabivella.com/ar/:splat 301
+/fr https://cabivella.com/fr/ 301
+/fr/* https://cabivella.com/fr/:splat 301
 /de / 301
 /de/* / 301
 /nl / 301
@@ -32,10 +32,10 @@
 /agent.txt /llms.txt 301
 /.well-known/agent.json /llms.txt 301
 
-/materials-supply/contact /enquire/ 301
-/materials-supply/contact/ /enquire/ 301
-/materials-supply /trade/ 301
-/materials-supply/* /trade/ 301
+/materials-supply https://cabivella.com/materials-supply/ 301
+/materials-supply/* https://cabivella.com/materials-supply/:splat 301
+/trade/europe https://cabivella.com/trade/europe/ 301
+/trade/europe/* https://cabivella.com/trade/europe/:splat 301
 /stone /materials/ 301
 /stone/* /materials/ 301
 /ceramics /materials/ 301

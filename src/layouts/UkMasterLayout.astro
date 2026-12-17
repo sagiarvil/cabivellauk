@@ -1,0 +1,157 @@
+---
+import type { HeadPayload } from '../seo/head-and-graph';
+
+interface Props {
+  head: HeadPayload;
+}
+
+const { head } = Astro.props;
+---
+<!doctype html>
+<html lang={head.lang} class="bg-white text-[#1D1D1B] antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{head.title}</title>
+    <meta name="description" content={head.description} />
+    <meta name="robots" content={head.robots} />
+    <meta name="googlebot" content={head.robots} />
+    <link rel="canonical" href={head.canonicalUrl} />
+    <link rel="alternate" hreflang="en-GB" href={head.canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={head.canonicalUrl} />
+
+    <!-- UK Geographic Signal -->
+    <meta name="geo.region" content="GB" />
+    <meta name="content-language" content="en-GB" />
+
+    <!-- OpenGraph & Social Cards -->
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="Cabivella UK" />
+    <meta property="og:type" content={head.ogType} />
+    <meta property="og:title" content={head.title} />
+    <meta property="og:description" content={head.description} />
+    <meta property="og:url" content={head.canonicalUrl} />
+    <meta property="og:image" content={head.ogImage} />
+    <meta property="og:image:alt" content={head.ogImageAlt} />
+    <meta property="og:image:width" content={String(head.ogImageWidth)} />
+    <meta property="og:image:height" content={String(head.ogImageHeight)} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Hero AVIF & Font Preload for LCP <= 1.2s and CLS = 0.000 -->
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    {head.preloadHeroAvif && (
+      <link
+        rel="preload"
+        as="image"
+        href={head.preloadHeroAvif}
+        type="image/avif"
+        fetchpriority="high"
+      />
+    )}
+
+    <style is:inline>
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+        font-weight: 400 700;
+        font-display: swap;
+        size-adjust: 100%;
+      }
+      body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(head.jsonLdGraph)}
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-[#1D1D1B]">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:p-3 focus:bg-[#1D1D1B] focus:text-white">
+      Skip to main content
+    </a>
+
+    <!-- SINGLE UK HEADER -->
+    <header class="border-b border-neutral-200 bg-white sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <a href="/" class="font-semibold tracking-[0.18em] text-sm uppercase">
+          CABIVELLA <span class="text-neutral-500 font-normal">CO.UK</span>
+        </a>
+
+        <nav aria-label="Primary UK Navigation" class="hidden lg:flex items-center gap-7 text-sm font-medium">
+          <a href="/coffee-corners/" class="hover:underline">Coffee Corners (32)</a>
+          <a href="/collections/kitchens/" class="hover:underline">Kitchens</a>
+          <a href="/collections/bathrooms/" class="hover:underline">Bathrooms</a>
+          <a href="/collections/fitted-storage/" class="hover:underline">Fitted Storage</a>
+          <a href="/collections/pantry-larder/" class="hover:underline">Pantry &amp; Larder</a>
+          <a href="/guides/" class="hover:underline">UK Cost &amp; Fitting Guides</a>
+          <a href="/trade/" class="hover:underline">UK Trade</a>
+        </nav>
+
+        <div class="flex items-center gap-4 text-sm">
+          <a href="tel:+447898262110" class="hidden sm:inline text-neutral-700 hover:text-black">
+            +44 7898 262110
+          </a>
+          <a
+            href="/enquire/"
+            class="bg-[#1D1D1B] text-white px-4 py-2 text-xs font-semibold tracking-wider uppercase hover:bg-neutral-800"
+          >
+            Request UK Quote →
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-neutral-200 bg-[#F6F6F6] text-sm text-neutral-700 mt-20">
+      <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="space-y-2">
+          <div class="font-semibold tracking-widest uppercase text-[#1D1D1B]">Cabivella UK</div>
+          <p class="text-xs leading-relaxed">
+            Direct workshop-to-UK bespoke kitchens, 18mm Grade-A full-MDF coffee corners, and period alcove joinery. Priced in GBP (£).
+          </p>
+          <p class="text-xs font-medium text-[#1D1D1B]">enquiries@cabivella.co.uk · +44 7898 262110</p>
+        </div>
+        <div>
+          <div class="font-semibold text-[#1D1D1B] mb-3">Collections</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/coffee-corners/" class="hover:underline">18mm MDF Coffee Corners</a></li>
+            <li><a href="/collections/kitchens/" class="hover:underline">In-Frame &amp; Handleless Kitchens</a></li>
+            <li><a href="/collections/bathrooms/" class="hover:underline">AquaShield Bathroom Vanities</a></li>
+            <li><a href="/collections/fitted-storage/" class="hover:underline">Alcove Wardrobes &amp; Storage</a></li>
+            <li><a href="/collections/pantry-larder/" class="hover:underline">Breakfast Pantries &amp; Larders</a></li>
+            <li><a href="/collections/kitchen-doors/" class="hover:underline">Replacement 22mm Doors</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold text-[#1D1D1B] mb-3">Specification &amp; Proof</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/guides/bespoke-kitchen-cost-guide-uk/" class="hover:underline">Bespoke Kitchen Cost Guide (UK)</a></li>
+            <li><a href="/guides/bespoke-alcove-cupboards-fitted-storage-uk/" class="hover:underline">Victorian Alcove Scribing Guide</a></li>
+            <li><a href="/international-delivery/" class="hover:underline">UK DDP Delivery &amp; Customs Scope</a></li>
+            <li><a href="/materials/" class="hover:underline">Materials &amp; BS 6222-2 Specs</a></li>
+            <li><a href="/our-story/" class="hover:underline">Izmir Workshop &amp; Provenance</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold text-[#1D1D1B] mb-3">Governance</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/our-story/" class="hover:underline">Izmir Workshop &amp; Provenance</a></li>
+            <li><a href="/our-team/" class="hover:underline">Leadership &amp; Joinery Team</a></li>
+            <li><a href="/image-credits/" class="hover:underline">Photography &amp; Render Transparency</a></li>
+            <li><a href="/privacy/" class="hover:underline">UK GDPR Privacy Policy</a></li>
+            <li><a href="/cookies/" class="hover:underline">PECR Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
